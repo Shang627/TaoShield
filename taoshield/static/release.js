@@ -78,7 +78,7 @@ export function releaseUI({ esc, btn, icon, short, note, date }) {
       <div id="gateStrict">
         ${field('共同集中度上限（%）','gatePct',p.max_common_pct,0,100)}
         <small>0 表示不允许共享。即使上限为 100%，共用唯一身份也会阻断。</small>
-        <label class="check"><input type="checkbox" id="gateTrial" ${p.benchmark==='tickets-v1'?'checked':''}>采用客服工单实测作为备用验收条件</label>
+        <label class="check"><input type="checkbox" id="gateTrial" ${p.benchmark==='tickets-v1'?'checked':''}>启用工单验收（动态路由检查每个成员）</label>
         <div id="gateMetrics">
           ${field('最低按时正确率（%）','gateMin',p.min_pass_pct,0,100)}
           ${field('P95 上限（ms）','gateLatency',p.max_p95_ms,1,3600000)}

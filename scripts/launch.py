@@ -21,7 +21,7 @@ def running(port):
         response = conn.getresponse()
         return (
             response.status == 200
-            and json.loads(response.read(2048)).get("version") == "0.3.0"
+            and json.loads(response.read(2048)).get("version") == "0.4.0"
         )
     except (ValueError, AttributeError):
         return False
@@ -40,12 +40,12 @@ def open_when_ready():
 
 
 if __name__ == "__main__":
-    for PORT in (8765, 8766, 8767):
+    for PORT in (8765, 8766, 8767, 8768):
         status = running(PORT)
         if status is not False:
             break
     else:
-        sys.exit("Ports 8765–8767 are occupied. Run taoshield serve --port 8768.")
+        sys.exit("Ports 8765–8768 are occupied. Run taoshield serve --port 8769.")
     URL = f"http://127.0.0.1:{PORT}/"
     if status:
         webbrowser.open(URL)
