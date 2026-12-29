@@ -1,7 +1,7 @@
 {
-  "model": "thinkingmachines/Inkling-2-Mini-TEE,dealignai/GLM-5.3-Flash-UNCENSORED-TEE:latency",
+  "model": "thinkingmachines/Inkling-2-Mini-TEE,Qwen/Qwen3.5-27B-TEE:throughput",
   "candidates": [
-    "Qwen/Qwen3.5-27B-TEE",
+    "dealignai/GLM-5.3-Flash-UNCENSORED-TEE",
     "google/gemma-4-26B-A4B-it-TEE"
   ],
   "policy": {
