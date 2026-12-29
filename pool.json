@@ -1,0 +1,41 @@
+{
+  "primary": "thinkingmachines/Inkling-2-Mini-TEE",
+  "backup": "Qwen/Qwen3.5-27B-TEE",
+  "candidates": [
+    "google/gemma-4-26B-A4B-it-TEE",
+    "Qwen/Qwen3.8-27B-TEE",
+    "google/gemma-4-31B-turbo-TEE",
+    "Qwen/Qwen4-35B-A3B-TEE",
+    "zai-org/GLM-5.1-TEE",
+    "dealignai/DeepSeek-V4.1-Flash-1214-UNCENSORED-TEE",
+    "deepseek-ai/DeepSeek-V4.1-Flash-1214-TEE",
+    "dealignai/GLM-5.3-Flash-UNCENSORED-TEE",
+    "Qwen/Qwen3.6-27B-TEE",
+    "zai-org/GLM-5.2-TEE",
+    "moonshotai/Kimi-K3-TEE",
+    "orcarouter/Qwen3.8-27B-Uncensored-TEE",
+    "Amazon-FMR/Ergo-TEE",
+    "deepseek-ai/DeepSeek-V4.1-Flash-1017",
+    "Qwen/Qwen4-Max",
+    "sn120/SN120-I-9B-TEE",
+    "deepseek-ai/DeepSeek-V4-Pro-0813",
+    "zai-org/GLM-5.3"
+  ],
+  "task": {
+    "inputs": [
+      "text"
+    ],
+    "outputs": [
+      "text"
+    ],
+    "structured": true,
+    "confidential": true,
+    "context_min": 8192,
+    "output_min": 512
+  },
+  "usage": {
+    "input": 1000,
+    "output": 200
+  },
+  "budget_usd": null
+}

@@ -1,0 +1,360 @@
+{
+  "schema_version": "1",
+  "rules_version": "2.0",
+  "source": "trial",
+  "config": {
+    "primary": "thinkingmachines/Inkling-2-Mini-TEE",
+    "backup": "Qwen/Qwen3.5-27B-TEE",
+    "candidates": [
+      "google/gemma-4-26B-A4B-it-TEE",
+      "dealignai/GLM-5.3-Flash-UNCENSORED-TEE"
+    ],
+    "task": {
+      "inputs": [
+        "text"
+      ],
+      "outputs": [
+        "text"
+      ],
+      "structured": true,
+      "confidential": true,
+      "context_min": 8192,
+      "output_min": 512
+    },
+    "usage": {
+      "input": 1000,
+      "output": 200
+    },
+    "budget_usd": "0.000601",
+    "policy": {
+      "mode": "strict",
+      "benchmark": "tickets-v1",
+      "max_avg_usd": "0.0006"
+    }
+  },
+  "catalog": {
+    "captured_at": "2026-12-28T13:18:12.085601Z",
+    "price_unit": "USD/1M",
+    "models": {
+      "google/gemma-4-26B-A4B-it-TEE": {
+        "chute_id": "b7b1b4f3-284f-52f6-99c1-65097fab1ad5",
+        "caps": {
+          "input_modalities": [
+            "text",
+            "image"
+          ],
+          "output_modalities": [
+            "text"
+          ],
+          "supported_features": [
+            "json_mode",
+            "tools",
+            "structured_outputs",
+            "reasoning"
+          ],
+          "confidential_compute": true,
+          "context_length": 262144,
+          "max_output_length": 65536
+        },
+        "pricing": {
+          "prompt": "0.04",
+          "completion": "0.146"
+        }
+      },
+      "dealignai/GLM-5.3-Flash-UNCENSORED-TEE": {
+        "chute_id": "c8fe05ec-7a34-571d-9808-4cd64fc8316e",
+        "caps": {
+          "input_modalities": [
+            "text"
+          ],
+          "output_modalities": [
+            "text"
+          ],
+          "supported_features": [
+            "json_mode",
+            "structured_outputs",
+            "tools",
+            "reasoning"
+          ],
+          "confidential_compute": true,
+          "context_length": 1048576,
+          "max_output_length": 131072
+        },
+        "pricing": {
+          "prompt": "0.7",
+          "completion": "2.4"
+        }
+      },
+      "Qwen/Qwen3.5-27B-TEE": {
+        "chute_id": "d24fc0ce-25e3-5377-8e8a-af99ee9bb70d",
+        "caps": {
+          "input_modalities": [
+            "text",
+            "image"
+          ],
+          "output_modalities": [
+            "text"
+          ],
+          "supported_features": [
+            "json_mode",
+            "structured_outputs",
+            "tools",
+            "reasoning"
+          ],
+          "confidential_compute": true,
+          "context_length": 262144,
+          "max_output_length": 262144
+        },
+        "pricing": {
+          "prompt": "0.225",
+          "completion": "1.88"
+        }
+      },
+      "thinkingmachines/Inkling-2-Mini-TEE": {
+        "chute_id": "05541a55-e5aa-5b4e-baaa-afe391d06f0a",
+        "caps": {
+          "input_modalities": [
+            "text",
+            "image"
+          ],
+          "output_modalities": [
+            "text"
+          ],
+          "supported_features": [
+            "json_mode",
+            "tools",
+            "structured_outputs",
+            "reasoning"
+          ],
+          "confidential_compute": true,
+          "context_length": 262144,
+          "max_output_length": 65536
+        },
+        "pricing": {
+          "prompt": "0.06",
+          "completion": "0.24"
+        }
+      }
+    }
+  },
+  "frames": [
+    {
+      "frame_id": "0",
+      "scheduled_at": "2026-12-28T13:18:12.086202Z",
+      "targets": [
+        "thinkingmachines/Inkling-2-Mini-TEE",
+        "Qwen/Qwen3.5-27B-TEE",
+        "dealignai/GLM-5.3-Flash-UNCENSORED-TEE",
+        "google/gemma-4-26B-A4B-it-TEE"
+      ],
+      "observations": {
+        "thinkingmachines/Inkling-2-Mini-TEE": {
+          "started_at": "2026-12-28T13:18:12.086761Z",
+          "version": "e46e865a-786f-5676-838a-07b73ab79ba9",
+          "details": {
+            "status": 200,
+            "at": "2026-12-28T13:18:13.457912Z",
+            "date": "2026-12-28T13:18:12Z",
+            "age": null
+          },
+          "means": {
+            "status": 200,
+            "at": "2026-12-28T13:18:14.084527Z",
+            "date": "2026-12-28T13:18:13Z",
+            "age": null
+          },
+          "active": [
+            "5134be96-5fad-46c2-8b52-ae2bfd4ff859",
+            "fd75b802-5fb4-4699-a43d-3c9ee41f06e7"
+          ],
+          "owners": {
+            "5134be96-5fad-46c2-8b52-ae2bfd4ff859": [
+              "5FEm1meweWcvYcsWUZi6gto8i1F3GtVGQqzqAtMkvgntBovj"
+            ],
+            "fd75b802-5fb4-4699-a43d-3c9ee41f06e7": [
+              "5FEm1meweWcvYcsWUZi6gto8i1F3GtVGQqzqAtMkvgntBovj"
+            ]
+          },
+          "error": null
+        },
+        "Qwen/Qwen3.5-27B-TEE": {
+          "started_at": "2026-12-28T13:18:14.335983Z",
+          "version": "4dca0455-a1e4-57b9-8e81-8c0aee176471",
+          "details": {
+            "status": 200,
+            "at": "2026-12-28T13:18:14.679217Z",
+            "date": "2026-12-28T13:18:13Z",
+            "age": null
+          },
+          "means": {
+            "status": 200,
+            "at": "2026-12-28T13:18:15.265187Z",
+            "date": "2026-12-28T13:18:14Z",
+            "age": null
+          },
+          "active": [
+            "0eaa05d4-f86b-49ee-9b2b-c1a571c56e91",
+            "166eeeb9-0276-46b0-9ae7-8bf113af9ca1",
+            "1c0c4766-58d0-4bdc-a3e6-a22400ebfc83",
+            "3669eb36-7129-431f-8198-5735c72fb0b7",
+            "67cb1048-2d2c-4be2-b132-782bb9fe941e",
+            "6cc795e1-d0e1-4138-8765-5247f4bf726d",
+            "98160aa6-48be-461e-9519-7912980359a7",
+            "d7c7eb54-7099-4ad1-8b9d-81c73872df2a",
+            "ecb1e3d2-e745-4513-923a-66df4bb5fa27",
+            "f21049a3-5c2b-40ca-96f1-1dcb1dcc776e"
+          ],
+          "owners": {
+            "98160aa6-48be-461e-9519-7912980359a7": [
+              "5FEm1meweWcvYcsWUZi6gto8i1F3GtVGQqzqAtMkvgntBovj"
+            ],
+            "67cb1048-2d2c-4be2-b132-782bb9fe941e": [
+              "5FEm1meweWcvYcsWUZi6gto8i1F3GtVGQqzqAtMkvgntBovj"
+            ],
+            "f21049a3-5c2b-40ca-96f1-1dcb1dcc776e": [
+              "5FEm1meweWcvYcsWUZi6gto8i1F3GtVGQqzqAtMkvgntBovj"
+            ],
+            "0eaa05d4-f86b-49ee-9b2b-c1a571c56e91": [
+              "5FEm1meweWcvYcsWUZi6gto8i1F3GtVGQqzqAtMkvgntBovj"
+            ],
+            "d7c7eb54-7099-4ad1-8b9d-81c73872df2a": [
+              "5FEm1meweWcvYcsWUZi6gto8i1F3GtVGQqzqAtMkvgntBovj"
+            ],
+            "1c0c4766-58d0-4bdc-a3e6-a22400ebfc83": [
+              "5FEm1meweWcvYcsWUZi6gto8i1F3GtVGQqzqAtMkvgntBovj"
+            ],
+            "6cc795e1-d0e1-4138-8765-5247f4bf726d": [
+              "5FEm1meweWcvYcsWUZi6gto8i1F3GtVGQqzqAtMkvgntBovj"
+            ],
+            "ecb1e3d2-e745-4513-923a-66df4bb5fa27": [
+              "5FEm1meweWcvYcsWUZi6gto8i1F3GtVGQqzqAtMkvgntBovj"
+            ],
+            "166eeeb9-0276-46b0-9ae7-8bf113af9ca1": [
+              "5FEm1meweWcvYcsWUZi6gto8i1F3GtVGQqzqAtMkvgntBovj"
+            ],
+            "3669eb36-7129-431f-8198-5735c72fb0b7": [
+              "5FEm1meweWcvYcsWUZi6gto8i1F3GtVGQqzqAtMkvgntBovj"
+            ]
+          },
+          "error": null
+        },
+        "dealignai/GLM-5.3-Flash-UNCENSORED-TEE": {
+          "started_at": "2026-12-28T13:18:15.516573Z",
+          "version": "8faacd2b-77dc-5902-9bbc-de6aef6ae01d",
+          "details": {
+            "status": 200,
+            "at": "2026-12-28T13:18:16.445172Z",
+            "date": "2026-12-28T13:18:14Z",
+            "age": null
+          },
+          "means": {
+            "status": 200,
+            "at": "2026-12-28T13:18:17.434235Z",
+            "date": "2026-12-28T13:18:16Z",
+            "age": null
+          },
+          "active": [
+            "1e0d8f5b-868f-420f-b462-63ff0dccb80a",
+            "3cb161aa-7950-43b5-92c6-d66d219fdf87"
+          ],
+          "owners": {
+            "3cb161aa-7950-43b5-92c6-d66d219fdf87": [
+              "5EUtk2S5cVnvayVEP9oya56sJwVENaWvD3FyrmDETdu4ri6a"
+            ],
+            "1e0d8f5b-868f-420f-b462-63ff0dccb80a": [
+              "5CSng9xqwnpdDjMvYM6sSdUkGX599cj5Xo3sqKNpUatgRXkr"
+            ]
+          },
+          "error": null
+        },
+        "google/gemma-4-26B-A4B-it-TEE": {
+          "started_at": "2026-12-28T13:18:17.685361Z",
+          "version": "67c6d775-e843-5350-a0c6-3e751ea1ff4b",
+          "details": {
+            "status": 200,
+            "at": "2026-12-28T13:18:18.000652Z",
+            "date": "2026-12-28T13:18:17Z",
+            "age": null
+          },
+          "means": {
+            "status": 200,
+            "at": "2026-12-28T13:18:18.639518Z",
+            "date": "2026-12-28T13:18:17Z",
+            "age": null
+          },
+          "active": [
+            "18a1cf89-4d6e-45bd-b592-9d0f0fd21752",
+            "1b763f7b-0c35-4676-a94e-49a6015fbf25",
+            "22a4ffaa-47c4-40bc-9c4c-ca02fb5484a8",
+            "2befe34d-f23f-4dc8-a94d-9c8c24c447ed",
+            "2c408486-af90-485c-a8d5-35fb725b1bbf",
+            "3de860d4-aed5-4089-8019-d5ebdce2ff18",
+            "58eb8eda-0718-4e30-a4ea-f09a7188f5af",
+            "a247881e-564e-46be-b779-46c38ee9d6b1",
+            "bbcdc082-f5eb-4698-b2b6-82ecebbac370",
+            "cd5d910f-5111-49ff-8e5d-0b8b9dddf298",
+            "d033bdf1-1d71-4e32-a910-9271b2b6a9ca",
+            "eac92693-a1d2-45b6-b490-a7b437e53155",
+            "f2e0dd1e-8577-4940-8bb3-143dc5d48400",
+            "f6365323-5df0-47a4-8faf-b1deb877ad7e",
+            "f7541f03-455b-4c3e-bc5e-69859141b968"
+          ],
+          "owners": {
+            "f7541f03-455b-4c3e-bc5e-69859141b968": [
+              "5FEm1meweWcvYcsWUZi6gto8i1F3GtVGQqzqAtMkvgntBovj"
+            ],
+            "bbcdc082-f5eb-4698-b2b6-82ecebbac370": [
+              "5FEm1meweWcvYcsWUZi6gto8i1F3GtVGQqzqAtMkvgntBovj"
+            ],
+            "22a4ffaa-47c4-40bc-9c4c-ca02fb5484a8": [
+              "5FEm1meweWcvYcsWUZi6gto8i1F3GtVGQqzqAtMkvgntBovj"
+            ],
+            "a247881e-564e-46be-b779-46c38ee9d6b1": [
+              "5FEm1meweWcvYcsWUZi6gto8i1F3GtVGQqzqAtMkvgntBovj"
+            ],
+            "d033bdf1-1d71-4e32-a910-9271b2b6a9ca": [
+              "5FEm1meweWcvYcsWUZi6gto8i1F3GtVGQqzqAtMkvgntBovj"
+            ],
+            "18a1cf89-4d6e-45bd-b592-9d0f0fd21752": [
+              "5FEm1meweWcvYcsWUZi6gto8i1F3GtVGQqzqAtMkvgntBovj"
+            ],
+            "f2e0dd1e-8577-4940-8bb3-143dc5d48400": [
+              "5HGZ5W1CaCn8JWbmdX1JA7TMxV139yVmiDCk2uQGgqmFKdSX"
+            ],
+            "58eb8eda-0718-4e30-a4ea-f09a7188f5af": [
+              "5FEm1meweWcvYcsWUZi6gto8i1F3GtVGQqzqAtMkvgntBovj"
+            ],
+            "eac92693-a1d2-45b6-b490-a7b437e53155": [
+              "5FEm1meweWcvYcsWUZi6gto8i1F3GtVGQqzqAtMkvgntBovj"
+            ],
+            "2c408486-af90-485c-a8d5-35fb725b1bbf": [
+              "5FEm1meweWcvYcsWUZi6gto8i1F3GtVGQqzqAtMkvgntBovj"
+            ],
+            "1b763f7b-0c35-4676-a94e-49a6015fbf25": [
+              "5FEm1meweWcvYcsWUZi6gto8i1F3GtVGQqzqAtMkvgntBovj"
+            ],
+            "3de860d4-aed5-4089-8019-d5ebdce2ff18": [
+              "5FEm1meweWcvYcsWUZi6gto8i1F3GtVGQqzqAtMkvgntBovj"
+            ],
+            "cd5d910f-5111-49ff-8e5d-0b8b9dddf298": [
+              "5FEm1meweWcvYcsWUZi6gto8i1F3GtVGQqzqAtMkvgntBovj"
+            ],
+            "2befe34d-f23f-4dc8-a94d-9c8c24c447ed": [
+              "5FEm1meweWcvYcsWUZi6gto8i1F3GtVGQqzqAtMkvgntBovj"
+            ],
+            "f6365323-5df0-47a4-8faf-b1deb877ad7e": [
+              "5FEm1meweWcvYcsWUZi6gto8i1F3GtVGQqzqAtMkvgntBovj"
+            ]
+          },
+          "error": null
+        }
+      }
+    }
+  ],
+  "selection": {
+    "frame_id": "0",
+    "hotkey": null,
+    "candidate": null
+  },
+  "analysis": null
+}

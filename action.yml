@@ -1,0 +1,50 @@
+name: TaoShield Chutes pool check
+description: Block unsafe or unverifiable Chutes model pools and upload replayable evidence
+inputs:
+  config:
+    description: Path to a strict TaoShield native model configuration in the workspace
+    default: chutes.json
+  mode:
+    description: live for release checks, sample or trial for offline demonstrations
+    default: live
+  artifact-name:
+    description: Unique artifact name within this workflow run
+    default: taoshield-evidence
+outputs:
+  exit-code:
+    description: "0 = pass, 1 = blocked, 2 = unknown"
+    value: ${{ steps.audit.outputs.exit-code }}
+  verdict:
+    description: pass, blocked, or unknown
+    value: ${{ steps.audit.outputs.verdict }}
+  source:
+    description: Source of observations
+    value: ${{ steps.audit.outputs.source }}
+runs:
+  using: composite
+  steps:
+    - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7
+      with:
+        python-version: '3.12'
+    - id: audit
+      name: Inspect all routing pairs
+      shell: bash
+      env:
+        ACTION_DIR: ${{ github.action_path }}
+        CONFIG_PATH: ${{ inputs.config }}
+        CHECK_MODE: ${{ inputs.mode }}
+      run: |
+        set -euo pipefail
+        work="$(mktemp -d "$RUNNER_TEMP/taoshield.XXXXXXXX")"
+        echo "directory=$work/report" >> "$GITHUB_OUTPUT"
+        python -m venv "$work/env"
+        "$work/env/bin/python" -m pip install --disable-pip-version-check --quiet "$ACTION_DIR"
+        "$work/env/bin/python" -I -m taoshield.ci --config="$CONFIG_PATH" --mode="$CHECK_MODE" --out="$work/report"
+    - name: Save report and available evidence
+      if: ${{ always() && steps.audit.outputs.directory != '' }}
+      uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
+      with:
+        name: ${{ inputs.artifact-name }}
+        path: ${{ steps.audit.outputs.directory }}
+        if-no-files-found: warn
+        retention-days: 7

@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>TaoShield · 主备检查</title>
+    <link rel="icon" href="/mark.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="/style.css" />
+    <link rel="stylesheet" href="/inference.css" />
+    <link rel="stylesheet" href="/release.css" />
+    <link rel="stylesheet" href="/pool.css" />
+    <script type="module" src="/app.js"></script>
+  </head>
+  <body>
+    <header>
+      <div class="wrap bar">
+        <button class="brand" data-act="home">
+          <img src="/mark.svg" width="35" height="39" alt="" />TaoShield</button
+        ><span class="network">SN64 <b>/</b> Chutes　v0.3</span>
+        <div id="stamp"></div>
+      </div>
+    </header>
+    <div class="wrap">
+      <div id="messages" aria-live="polite"></div>
+      <main id="view"><h1>正在读取本地样例…</h1></main>
+      <footer>
+        <span>只读检查　/　不发起推理请求</span>
+        <div>
+          <button class="link" data-act="sample">恢复离线样例</button
+          ><button class="link" data-act="import">导入证据包</button
+          ><button class="link" data-act="help">判定说明</button>
+        </div>
+      </footer>
+    </div>
+    <dialog id="sheet" aria-labelledby="sheetTitle"></dialog>
+    <input type="file" id="upload" accept=".json,application/json" hidden />
+    <div class="sr" id="announce" aria-live="polite"></div>
+  </body>
+</html>

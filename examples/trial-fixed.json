@@ -1,0 +1,34 @@
+{
+  "primary": "thinkingmachines/Inkling-2-Mini-TEE",
+  "backup": "dealignai/GLM-5.3-Flash-UNCENSORED-TEE",
+  "candidates": [
+    "Qwen/Qwen3.5-27B-TEE",
+    "google/gemma-4-26B-A4B-it-TEE"
+  ],
+  "task": {
+    "inputs": [
+      "text"
+    ],
+    "outputs": [
+      "text"
+    ],
+    "structured": true,
+    "confidential": true,
+    "context_min": 8192,
+    "output_min": 512
+  },
+  "usage": {
+    "input": 1000,
+    "output": 200
+  },
+  "budget_usd": "0.00118",
+  "policy": {
+    "mode": "strict",
+    "max_common_pct": 0,
+    "benchmark": "tickets-v1",
+    "min_pass_pct": 90,
+    "max_p95_ms": 6000,
+    "max_avg_usd": "0.0006",
+    "max_age_hours": 168
+  }
+}

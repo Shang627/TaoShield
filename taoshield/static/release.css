@@ -1,0 +1,70 @@
+.gate { font-variant-numeric: tabular-nums; }
+.gateHead, .gateLine, .gateNext {
+  display: flex; align-items: center; justify-content: space-between; gap: 10px;
+}
+.gateHead { flex-wrap: wrap; }
+.gate > .gateHead > .actions { gap: 18px; }
+.gateReason { margin-top: 7px; font-size: 14px; color: var(--muted); overflow-wrap: anywhere; }
+.gateSummary {
+  display: grid; grid-template-columns: 1fr 1.38fr 1fr 1fr;
+  background: #f1f8f7; border: 1px solid #d8ebe8;
+  padding: 17px 18px; margin: 16px 0 9px; border-radius: 10px;
+}
+.gateMetric { display: grid; gap: 3px; align-content: center; min-width: 0; }
+.gateMetric + .gateMetric { padding-left: 20px; border-left: 1px solid #d2e3e2; }
+.gateMetric b { font-size: 17px; overflow-wrap: anywhere; }
+.gateMetric:first-child b { color: var(--teal); font-size: 23px; line-height: 1.2; }
+.gateLimits, .gateFoot { font-size: 13px; color: var(--muted); margin-top: 8px; }
+.gateChoices { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: 14px; margin: 17px 0 12px; }
+.gateColumn {
+  border: 1px solid var(--line); border-radius: 12px; padding: 16px 18px;
+  display: flex; flex-direction: column; overflow-wrap: anywhere; min-width: 0;
+}
+.gateColumn:first-child { background: #f9fbfc; }
+.gateColumn .tag { padding: 3px 9px; font-size: 13px; }
+.gateColumn .gateHead small { font-weight: 600; }
+.gateColumn h3:not(:first-child) { font-size: 19px; margin: 6px 0 11px; }
+.gateLine { font-size: 14px; margin: 4px 0; }
+.gateLine small { font-size: 13px; }
+.gateLine b { font-weight: 600; text-align: right; }
+.gateBar { display: block; width: 100%; height: 6px; border-radius: 4px; margin: 3px 0 9px; }
+.trialMissing, .gateMeasured { margin: 6px 0 8px; border-top: 1px solid var(--line); padding: 6px 0 0; }
+.trialMissing { font-size: 13px; color: var(--muted); padding-top: 10px; }
+.gateWhy { font-size: 13px; font-weight: 600; margin-top: auto; padding-top: 6px; }
+.gateNext { background: var(--paper); padding: 15px 18px; margin-top: 18px; border-radius: 10px; }
+.gateNext p { color: var(--muted); font-size: 14px; margin-top: 3px; }
+.gateNext strong { overflow-wrap: anywhere; }
+.gateFoot { margin-top: 12px; }
+.gateFields { border: 1px solid var(--line); padding: 16px; margin: 18px 0; border-radius: 12px; min-width: 0; }
+.gateFields legend { font-weight: 700; padding: 0 8px; }
+.gateFields small { display: block; margin-top: 8px; }
+.gateFields label + label, #gateStrict, #gateTrial, #gateMetrics { margin-top: 12px; }
+.gateFields label.check { margin-top: 15px; }
+#gateStrict .check input { flex-shrink: 0; margin-top: 0; }
+#policyEditor button { width: 100%; margin: 14px 0; }
+#config .gateFields { margin: 22px 0; }
+#config #gateMetrics { display: grid; grid-template-columns: 1fr 1fr; gap: 15px; }
+#config #gateMetrics small { grid-column: 1/-1; }
+#config #gateMetrics label { margin-top: 0; }
+@media (max-width: 980px) {
+  .gateColumn { padding: 12px; }
+  .gateLine { gap: 5px; flex-wrap: wrap; }
+  .gateChoices { gap: 8px; }
+  .gateMetric + .gateMetric { padding-left: 12px; }
+  .gateMetric b { font-size: 15px; }
+  .gateColumn h3:not(:first-child) { font-size: 17px; }
+}
+@media (max-width: 760px) {
+  .gateSummary { grid-template-columns: 1fr 1fr; padding: 12px; row-gap: 14px; }
+  .gateMetric:nth-child(3) { border: none; padding-left: 0; }
+  .gateMetric b { font-size: 14px; }
+  .gateChoices, #config #gateMetrics { grid-template-columns: minmax(0,1fr); }
+  .gateNext { align-items: stretch; flex-direction: column; padding: 13px; }
+  .gate > .gateHead > .actions { gap: 4px 12px; }
+  .gate > .gateHead button { font-size: 14px; }
+  .gateColumn h3:not(:first-child) { margin: 2px 0 5px; }
+  .gate > .gateHead .actions:last-child { width: 100%; justify-content: space-between; }
+  .gate > .gateHead .actions:last-child button:last-child { width: 100%; }
+  .gateFields { padding: 12px; }
+  .gateMetric small { font-size: 12px; }
+}

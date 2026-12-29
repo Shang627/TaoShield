@@ -1,0 +1,56 @@
+name: TaoShield
+on:
+  pull_request:
+  push:
+    branches: [main, master]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  regression:
+    name: Offline regression and repair
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7
+        with:
+          python-version: '3.12'
+      - name: Test routing and policy
+        run: |
+          python -m pip install -e '.[test]'
+          python -m pytest -q tests evaluation/test_run90.py
+      - name: Verify the historical block
+        id: before
+        continue-on-error: true
+        uses: ./
+        with:
+          config: examples/native-blocked.json
+          mode: trial
+          artifact-name: demo-before
+      - name: Require policy rejection, not an infrastructure failure
+        env:
+          EXIT_CODE: ${{ steps.before.outputs.exit-code }}
+          OUTCOME: ${{ steps.before.outcome }}
+        run: test "$EXIT_CODE" = 1 && test "$OUTCOME" = failure || exit 1
+      - name: Verify the fixed pool against the same evidence
+        uses: ./
+        with:
+          config: examples/native-fixed.json
+          mode: trial
+          artifact-name: demo-after
+  release:
+    name: Live Chutes pool gate
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          persist-credentials: false
+      - name: Require fresh evidence for the proposed pool
+        uses: ./
+        with:
+          mode: live
+          config: chutes.json
