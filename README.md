@@ -1,4 +1,27 @@
-# TaoShield v0.4
+# TaoShield v0.5 · Interactive demo
+
+[Try the English demo](https://shang627.github.io/TaoShield/) · [Real pull request](https://github.com/Shang627/TaoShield/pull/1) · [Example app](https://github.com/Shang627/TaoShield-Ticket-Demo)
+
+Select **Run interactive demo**, then **Apply & recheck** and **Simulate miner exit**. Compare both pools, adjust ticket benchmarks, or download the recorded results. No API key is required. The demo runs in the browser with a frozen dataset. The CLI and GitHub Action retain the v0.4 quality gate.
+
+| Recording (UTC) | Scope |
+| --- | --- |
+| Dec 29, 2026 · PR #1 | Two real CI checks. The interactive repair holds the first snapshot constant. |
+| Dec 26–27 · 24 hours | 25 hourly samples, 21 comparable. Simulating the exit of Inkling’s largest miner leaves zero visible instances in 12 original and 0 repaired samples. |
+| Dec 29 · 15:36 | Opening snapshot of the 72-hour campaign. 91 of 190 pairs have sufficient evidence. This snapshot does not update automatically. |
+| Ticket benchmarks | 120 recorded requests, 114 on-time matches. Historical scores do not establish current eligibility. |
+
+Miner identity overlap measures exposure to one public identity. It does not establish common infrastructure, traffic share, or real outages. See [measurement details](QUALITY.md).
+
+Serve the checked-in static files from the repository root with `python -m http.server 8770 --bind 127.0.0.1 --directory demo`. Run `node --test tests/demo.test.cjs` to check the calculations. With Playwright CLI open on the demo, run `playwright-cli run-code --filename=tests/demo.browser.js` to test the interactions.
+
+`demo/records.js` contains the public replay with miner pseudonyms. Rebuilding with `python scripts/build_demo.py` additionally requires the original local artifacts in `output/pr1/{before,after}/artifact/evidence.json`, `output/watch72/samples/000.json` and `output/v04-cloud/report.json`. Only the contents of `demo/` are deployed.
+
+### Optional Windows observation campaign
+
+With the project installed into `.venv`, run `.\scripts\start72.ps1` once. Task Scheduler samples 20 public Chutes deployments every 15 minutes for 288 slots. Keep Windows signed in, awake and online. Late slots beyond five minutes are skipped. Check `output/watch72/status.md` and `output/watch72/pairs.csv`. Blank percentages indicate insufficient evidence. The collector makes no paid inference calls.
+
+## TaoShield core
 
 发布前检查 Chutes（Bittensor SN64）模型池中哪些组合共用矿工身份，按任务要求、预算与历史实测筛选替代模型。网页、命令行与 GitHub Actions 共用同一套规则。网页默认离线，实时采集只读公开接口，无需密钥，不发起付费推理。
 
