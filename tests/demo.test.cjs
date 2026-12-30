@@ -61,3 +61,36 @@ test('ticket totals and adjustable thresholds', () => {
   assert.equal(assess(D.metrics[INK],{...policy,accuracy:100})[0],'Accuracy');
   assert.equal(assess(D.metrics[GLM],{...policy,cost:0.0005})[0],'Cost');
 });
+
+const demo = vm.runInNewContext(
+  ['records','engine','study','contract','demo','monitor','router','overview','pool','bench']
+    .map(name => readFileSync(join(__dirname,'..','demo',name+'.js'),'utf8')).join('\n')+
+    '\n({STUDY,CONTRACT,retryCheck,totals,transitions,home,riskMonitor,routerDemo,routerView})',
+  {document:{querySelector:()=>({addEventListener(){}}),addEventListener(){}},window:{addEventListener(){}}}
+);
+test('campaign comparisons preserve gaps, ties and regressions',()=>{
+  const rows=[[1,100,0],[2,0,0],[3,null,0],[4,0,null],[5,0,20]];
+  assert.deepEqual({...demo.totals(rows)},{valid:3,lower:1,higher:1,equal:1,unknown:2,before:1,after:1});
+  assert.equal(demo.transitions(rows).filter(e=>e.current==='Unknown').length,2);
+  const {STUDY:s}=demo;
+  assert.equal(s.slots,288);
+  assert.ok(s.rows.length>0 && s.rows.length<=s.slots);
+  s.rows.forEach(([t,a,b],i)=>{
+    assert.equal(Math.floor((t-s.start)/s.interval),i);
+    for(const v of [a,b])assert.ok(v===null || Number.isFinite(v)&&v>=0&&v<=100);
+  });
+  assert.match(demo.home(),/href="#monitor"/);
+  assert.match(demo.riskMonitor(),/Excluded from comparison/);
+});
+test('router replay independently verifies the observed header, calls and response',()=>{
+  for(const [i,record] of demo.CONTRACT.entries()){
+    assert.equal(demo.retryCheck(record).backup,[QWEN,GLM][i]);
+    assert.equal(demo.retryCheck(record).matches,true);
+    for(const change of [{header:''},{calls:[INK]},{served:INK}]){
+      assert.equal(demo.retryCheck({...record,...change}).matches,false);
+    }
+    Object.assign(demo.routerView,{order:i,played:true});
+    assert.ok(demo.routerDemo().includes(record.header));
+    assert.equal(record.pct,[100,0][i]);
+  }
+});

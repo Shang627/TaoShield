@@ -10,7 +10,9 @@ Install this checkout with `python -m pip install .` and run the following from 
 python -m taoshield monitor --config chutes.json --out output/watch --interval 900
 ```
 
-Open `output/watch/index.html` locally. The monitor tracks changes, missing observations and recovery, with replayable evidence and a rolling event log. Ctrl+C stops it. [Monitor guide and Subnet Router adapter](docs/monitor.md) · [Offline integration example](examples/subnet-router/). The hosted v0.5 demo below replays an earlier recording.
+Open `output/watch/index.html` locally. The monitor tracks changes, missing observations and recovery, with replayable evidence and a rolling event log. Ctrl+C stops it. [Monitor guide and Subnet Router adapter](docs/monitor.md) · [Offline integration example](examples/subnet-router/).
+
+**Explore v0.6 online** · [Risk monitor](https://shang627.github.io/TaoShield/#monitor) compares matched 15-minute observations from the 72-hour study. [Subnet Router replay](https://shang627.github.io/TaoShield/#router) lets you switch catalog order and verify the recorded retry header. The 90-second video covers v0.5.
 
 [Try the interactive demo](https://shang627.github.io/TaoShield/) · [Watch the 90-second walkthrough](https://shang627.github.io/TaoShield/watch.html) · [Inspect PR #1](https://github.com/Shang627/TaoShield/pull/1) · [中文指南](README.zh-CN.md)
 

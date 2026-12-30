@@ -1,0 +1,80 @@
+nav{gap:clamp(12px,1.8vw,26px)}
+nav a{white-space:nowrap}
+.intro p{max-width:770px}
+.highlights{margin:0 0 38px}
+.highlights .card{background:linear-gradient(115deg,#11262a,#101a22);border-color:#2c494b}
+.highlights .card:hover{border-color:var(--mint)}
+.highlights b{color:var(--ink)}
+.highlights .mini{margin-top:13px;font-size:14px;flex-wrap:wrap;gap:8px}
+.highlights .ticks{margin-top:16px;height:11px;gap:1px}
+.lavender{color:#c9bbff}
+.gapSlot{background:repeating-linear-gradient(135deg,#655c83 0 3px,#342f4a 3px 6px)!important}
+.figures,.traceSteps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px;margin:25px 0;padding:22px 0;border-block:1px solid var(--line)}
+.figures strong,.trace strong{display:block;font-size:31px;font-variant-numeric:tabular-nums}
+.figures strong small{font-size:17px}
+.key,.controls,.catalogRows li,.changeList button,.routePath{display:flex;align-items:center;gap:14px}
+.key{justify-content:flex-end;font-size:13px;flex-wrap:wrap}
+.plots{margin-top:10px}
+.lane b{font-size:14px}
+.columns{display:grid;position:relative;grid-template-columns:repeat(var(--count),minmax(0,1fr));align-items:end;height:74px;cursor:crosshair;background:linear-gradient(#24333e 1px,transparent 1px) 0 0 / 100% 50%,#0b141b;margin:7px 0 13px}
+.columns i{border-right:1px solid #0a1319;opacity:.88}
+.columns i:hover{opacity:1;outline:1px solid white}
+.columns:after{content:"";display:block;position:absolute;top:-3px;bottom:-3px;left:var(--cursor);width:2px;background:white;box-shadow:0 0 0 1px #08111588;pointer-events:none}
+#scrub{margin:6px 0 13px;height:30px;padding:0}
+#reading{padding:13px 17px;font-variant-numeric:tabular-nums}
+.controls{margin-top:10px}
+.study+.split .block{margin-top:0}
+.changeList{max-height:250px;overflow:auto;margin-top:16px}
+.changeList button{width:100%;padding:12px 4px;border-top:1px solid var(--line);font-size:14px;text-align:left;flex-wrap:wrap;gap:6px 14px}
+.changeList button:hover,.changeList button:focus-visible{background:#182933;outline-offset:-2px}
+.changeList span{margin-left:auto}
+.routerGrid{grid-template-columns:4fr 6fr}
+.routerGrid .block{margin:0}
+.routerGrid .muted{margin-top:7px}
+.orders{margin:20px 0 10px}
+.orders button{flex:1;padding-block:9px}
+.catalogRows{padding:0;list-style:none;margin:0}
+.catalogRows li{min-height:50px;padding:8px;border-bottom:1px solid var(--line)}
+.catalogRows li.candidate{background:#192832;border-radius:7px}
+.catalogRows b{font-size:14px;margin-right:auto}
+.routerGrid p{font-size:14px;margin-bottom:0}
+.routePath{margin:27px 0 16px;background:radial-gradient(#87b0bf24 .8px,transparent 1px) 0 0 / 14px 14px,#0b151d;border-radius:13px;padding:27px 22px}
+.routePath h3,.traceSteps h3{margin-top:5px}
+.wire{display:flex;align-items:center;flex:auto;color:var(--mint)}
+.wire:before{content:"";width:100%;border-bottom:2px dashed #3c7b70}
+.wire svg{flex-shrink:0}
+.traceSteps{grid-template-columns:repeat(3,minmax(0,1fr))}
+.receipt .mono{font-size:14px;overflow-wrap:anywhere}
+.receipt .actions{gap:18px}
+@media(max-width:1120px){
+ .top{flex-wrap:wrap;padding-top:13px;gap:5px}
+ nav{order:3;width:100%;justify-content:space-between;height:48px;gap:4px}
+}
+@media(max-width:850px){
+ .routerGrid,.traceSteps{grid-template-columns:1fr}
+ .figures{grid-template-columns:1fr 1fr}
+ .highlights .mini{font-size:13px}
+ .highlights .ticks{gap:0}
+ .highlights .ticks i{border-radius:0}
+ .intro .row{gap:2px}
+}
+@media(max-width:680px){
+ nav{display:grid;grid-template-columns:repeat(3,1fr);height:84px;gap:0;font-size:clamp(11px,3.25vw,14px)}
+ nav a{justify-content:center}
+ .key{justify-content:start;gap:9px;font-size:12px}
+ .lane{margin-top:13px}
+ .columns i{border:0}
+ .figures{gap:14px;margin:18px 0;padding:15px 0}
+ .figures strong{font-size:25px}
+ .figures small{font-size:12px}
+ .study .switch,.trace .btn{width:100%}
+ .study .switch button{flex:1;padding-block:7px}
+ .catalogRows li{gap:8px;padding-inline:3px}
+ .catalogRows b,.routerGrid p{font-size:13px}
+ .routePath{gap:6px;padding:16px 9px}
+ .routePath h3{font-size:14px}
+ .receipt .mono{font-size:12px}
+ .changeList button{font-size:12px}
+ .changeList small{font-size:11px}
+ .changeList{max-height:200px}
+}

@@ -47,10 +47,11 @@ function home(){
  const h=timeline(), valid=h.filter(t=>t.valid), lost=valid.filter(t=>t.beforeLoss).length;
  return `<section class="hero"><div class="heroCopy"><div class="eyebrow"><i></i>Bittensor SN64 <span>/</span> Chutes</div>
  <h1>Two models.<br><em>One shared miner.</em></h1>
- <p>Catch hidden dependencies in your Chutes model pool before merging a change. Simulate a miner exit and test a safer pairing.</p>
+ <p>Check your Chutes fallback before merge. Track shared miner risk after release and see how a catalog change affects retries.</p>
  <div class="actions">${button('demo',icon('play')+'Run interactive demo','btn primary')}<a class="btn plain" href="./watch.html">Watch 90s video</a></div>
  <div class="privacy">${icon('lock')} Recorded data · No API key or paid calls</div></div>
  <div class="panel diagram" id="topology" aria-live="polite">${topology()}</div></section>
+ ${studyPreview()}
  <section><div class="row sectionTitle"><h2>Evidence at a glance</h2>${button('method','How it’s measured ⓘ','link')}</div>
  <div class="stats">
  <a class="card" href="#analyzer"><div class="row">${icon('grid')}<h3>Pool coverage</h3>${icon('arrow')}</div>
