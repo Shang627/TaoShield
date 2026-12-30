@@ -10,8 +10,13 @@ from .storage import TRIAL, atomic_write, load
 
 
 def main(argv=None):
+    from . import monitor
+
     parser = argparse.ArgumentParser(prog="taoshield")
     sub = parser.add_subparsers(dest="cmd", required=True)
+    monitor.arguments(
+        sub.add_parser("monitor", help="Watch a Chutes pool or Subnet Router fallback")
+    )
     server = sub.add_parser("serve")
     server.add_argument("--port", type=int, default=8765)
     replay = sub.add_parser("replay")
@@ -54,6 +59,8 @@ def main(argv=None):
         return 0
     if hasattr(sys.stdout, "reconfigure"):
         sys.stdout.reconfigure(encoding="utf-8")
+    if args.cmd == "monitor":
+        return monitor.main(args)
     try:
         cfg = None
         if args.cmd == "replay":

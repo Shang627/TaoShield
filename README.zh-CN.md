@@ -1,4 +1,12 @@
-# TaoShield v0.5 中文使用指南
+# TaoShield v0.6 中文使用指南
+
+在仓库根目录运行 `python -m pip install .` 后，执行以下命令，每 15 分钟自动检查一次模型池。用 Ctrl+C 停止。
+
+```sh
+python -m taoshield monitor --config chutes.json --out output/watch --interval 900
+```
+
+打开 `output/watch/index.html` 查看趋势。监测器把风险变化、证据缺失与恢复写入本地日志。查看[监测与 Subnet Router 接入指南](docs/monitor.md)。在线演示仍使用 v0.5 历史快照。
 
 [English](README.md) · [交互演示](https://shang627.github.io/TaoShield/) · [90 秒视频](https://shang627.github.io/TaoShield/watch.html)
 
