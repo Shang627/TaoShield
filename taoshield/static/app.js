@@ -121,7 +121,7 @@ function render(focus = true) {
       ? historyView()
       : title(sim ? '模拟身份退出' : '主备检查结果', controls) +
         (sim ? simulation(a) : banner(a)) +
-        (data.config.route === undefined ? '<div class="message">当前服务为旧版本。<a href="http://127.0.0.1:8768/">打开 v0.4 →</a></div>' : '') +
+        (data.config.route === undefined ? '<div class="message">当前服务为旧版本。<a href="http://127.0.0.1:8768/">打开 v0.5 →</a></div>' : '') +
         (data.config.policy ? release.panel(data) : '') +
         (sim ? '' : dependency(a)) +
         candidates(a) +
@@ -627,7 +627,7 @@ async function qualityDemo(){
     const bundle=await request('/quality-example.json');
     await check({mode:'offline',bundle});
   } catch {
-    message('当前服务缺少质量样例，请打开 v0.4 服务。',true);
+    message('当前服务缺少质量样例，请打开 v0.5 服务。',true);
   }
 }
 const actions = {

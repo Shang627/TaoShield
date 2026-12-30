@@ -17,7 +17,7 @@ from .models import Bundle, Model, Name, PoolConfig, Selection, Policy
 from .service import prepare, report
 from .storage import TRIAL, load
 
-app = FastAPI(version="0.4.0", docs_url=None, redoc_url=None, openapi_url=None)
+app = FastAPI(version="0.5.0", docs_url=None, redoc_url=None, openapi_url=None)
 checks = OrderedDict()
 previews = OrderedDict()
 guard = Lock()
