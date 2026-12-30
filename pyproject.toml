@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "taoshield"
-version = "0.5.0"
+version = "0.6.0"
 readme = "README.md"
 license = {file = "LICENSE"}
 description = "Reproducible SN64 Chutes model pool preflight checks"
@@ -16,6 +16,9 @@ test = ["httpx>=0.27,<1", "pytest>=8,<10"]
 
 [project.scripts]
 taoshield = "taoshield.__main__:main"
+
+[tool.pytest.ini_options]
+testpaths = ["tests", "evaluation"]
 
 [tool.setuptools]
 packages = ["taoshield"]

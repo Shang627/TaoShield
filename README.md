@@ -1,6 +1,16 @@
 # TaoShield
 
-**Catch shared miner dependencies before merging a Chutes model pool.**
+**Catch shared miner dependencies before merge and watch the pool after release.**
+
+### v0.6 · Continuous monitoring
+
+Install this checkout with `python -m pip install .` and run the following from the repository root.
+
+```sh
+python -m taoshield monitor --config chutes.json --out output/watch --interval 900
+```
+
+Open `output/watch/index.html` locally. The monitor tracks changes, missing observations and recovery, with replayable evidence and a rolling event log. Ctrl+C stops it. [Monitor guide and Subnet Router adapter](docs/monitor.md) · [Offline integration example](examples/subnet-router/). The hosted v0.5 demo below replays an earlier recording.
 
 [Try the interactive demo](https://shang627.github.io/TaoShield/) · [Watch the 90-second walkthrough](https://shang627.github.io/TaoShield/watch.html) · [Inspect PR #1](https://github.com/Shang627/TaoShield/pull/1) · [中文指南](README.zh-CN.md)
 

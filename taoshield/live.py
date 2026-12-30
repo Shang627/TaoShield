@@ -42,9 +42,9 @@ def cooldown():
 
 
 @contextmanager
-def lease():
-    STATE.mkdir(parents=True, exist_ok=True)
-    with (STATE / "live.lock").open("a+b") as f:
+def exclusive(path):
+    path.parent.mkdir(parents=True, exist_ok=True)
+    with path.open("a+b") as f:
         f.seek(0)
         try:
             if os.name == "nt":
@@ -57,6 +57,12 @@ def lease():
                 fcntl.flock(f, fcntl.LOCK_EX | fcntl.LOCK_NB)
         except OSError as exc:
             raise ValueError("已有本机采集任务，请稍后再试") from exc
+        yield
+
+
+@contextmanager
+def lease():
+    with exclusive(STATE / "live.lock"):
         if cooldown():
             raise ValueError("接口限流，请等待冷却结束")
         yield
