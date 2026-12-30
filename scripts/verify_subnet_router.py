@@ -22,6 +22,7 @@ EXAMPLE = ROOT / "examples" / "native-blocked.json"
 
 
 async def verify(checkout, out):
+    results = []
     # Keep the upstream module's default app from loading credentials.
     os.environ.clear()
     os.environ["PYTHON_DOTENV_DISABLED"] = "1"
@@ -99,9 +100,26 @@ async def verify(checkout, out):
                 row = tick(args)
                 if row["status"] != expected or row["model"] != pair.model_string:
                     raise AssertionError("Unexpected trial policy result")
+                results.append(
+                    dict(
+                        order=order,
+                        header=observed,
+                        served=reply.json()["model"],
+                        calls=list(calls),
+                        pct=row["pairs"][0]["pct"],
+                        observed_at=row["observed_at"],
+                        status=row["status"],
+                    )
+                )
                 print(
                     f"{observed} · {row['status']} · {row['pairs'][0]['pct']}% · {row['events']}"
                 )
+
+    (out / "contract.js").write_text(
+        "const CONTRACT = " + json.dumps(results, indent=2) + ";\n",
+        encoding="utf8",
+        newline="\n",
+    )
 
 
 if __name__ == "__main__":
