@@ -4,6 +4,7 @@ from decimal import Decimal
 from itertools import combinations
 
 from .models import PoolConfig, Selection
+from .policy import quality_check
 
 
 def full_pool(frame, cfg, entries, source, focus, analyze):
@@ -75,6 +76,18 @@ def full_pool(frame, cfg, entries, source, focus, analyze):
         unknown=sum(p["exit_code"] == 2 for p in pairs),
         change=None,
     )
+    if cfg.policy.benchmark == "tickets-v1":
+        report["quality"] = []
+        for n in members if dynamic else members[1:]:
+            scores, flags = quality_check(cfg, frame, entries[n], source)
+            report["quality"].append(
+                dict(
+                    name=n,
+                    metrics=scores,
+                    issues=flags,
+                    exit_code=2 if scores["error"] else int(bool(flags)),
+                )
+            )
     suggested = None
     if failed and limit is not None:
         # A single replacement can only repair edges that share the same endpoint.

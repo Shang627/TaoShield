@@ -1,10 +1,34 @@
-# TaoShield v0.3
+# TaoShield v0.4
 
 发布前检查 Chutes（Bittensor SN64）模型池中哪些组合共用矿工身份，按任务要求、预算与历史实测筛选替代模型。网页、命令行与 GitHub Actions 共用同一套规则。网页默认离线，实时采集只读公开接口，无需密钥，不发起付费推理。
 
+## v0.4 · Reproduce the quality gate
+
+[Standalone app](https://github.com/Shang627/TaoShield-Ticket-Demo) · [Quality policy](examples/quality.json) · [Recorded Inkling results](taoshield/data/inkling.json)
+
+TaoShield scores real Chutes responses to synthetic support tickets and checks the current deployment for each member of a dynamic model pool. Python 3.11+ is required. These commands never send billable inference requests.
+
+```sh
+python -m pip install -e ".[test]"
+python -m pytest -q tests evaluation/test_run90.py
+python -m taoshield replay taoshield/static/quality-example.json
+python -m taoshield.ci --mode live --config examples/quality.json --quality-prompt evaluation/prompt.txt --out reports/new-check
+```
+
+The replay uses a frozen public snapshot. The live check reads Chutes public metadata, matches each deployment ID and version, checks evidence age, and rejects a changed prompt. A green live result is time-limited. After 168 hours or a version change it must fail closed until matching measurements are recorded and reviewed. Costs are based on platform totals at the displayed precision. The two recorded batches ran at different times.
+
+| Dynamic member | 10 s exact match | End-to-end P95 | Metered total | Last response UTC |
+|---|---:|---:|---:|---|
+| Inkling 2 Mini | 29/30 | 4,656 ms | $0.0017 | 2026-12-29 10:14 |
+| GLM 5.3 Flash | 28/30 | 5,749 ms | $0.0155 | 2026-12-28 13:23 |
+
+**Try a rejection.** Run `python -m taoshield serve --port 8768`, open [the offline quality demo](http://127.0.0.1:8768/?demo=quality), select 调整策略 and change P95 from 6,000 to 5,000 ms. GLM misses the new limit even though shared concentration remains zero. Reopen the demo to reset. The original PR demo and the default `chutes.json` remain infrastructure-only checks. Use `examples/quality.json` and the Action's `quality-prompt` input to require the quality gate.
+
+[Quality methodology / 质量验收说明](QUALITY.md)
+
 ## 本机启动
 
-已配置好的 Windows 工作目录可以双击 [start.cmd](start.cmd)。启动脚本依次尝试 8765、8766、8767，遇到正在运行的 v0.3 即复用，遇到空闲端口即启动。默认只绑定回环地址。手动启动的终端按 Ctrl+C 停止服务。
+已配置好的 Windows 工作目录可以双击 [start.cmd](start.cmd)。启动脚本依次尝试 8765、8766、8767、8768，遇到正在运行的 v0.4 即复用，遇到空闲端口即启动。默认只绑定回环地址。手动启动的终端按 Ctrl+C 停止服务。
 
 首次在新环境安装需要 Python 3.11 或以上版本。解压后在项目根目录打开 PowerShell，运行以下命令。
 

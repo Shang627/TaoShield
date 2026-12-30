@@ -52,6 +52,26 @@ export function poolUI({esc,btn,note,title,icon,short,release,modal,check,view,f
     focusTitle();
   }
 
+  function quality(p,policy){
+    if(!p.quality) return '';
+    const rows=p.quality.map(q=>{
+      const m=q.metrics;
+      const measured=m.error?`<p class="bad">${esc(m.error)}</p>`:
+        `<div class="gateLine"><small>10 秒内答对</small><b>${m.passed} / ${m.n} · ${(100*m.passed/m.n).toFixed(1)}%</b></div>
+        <div class="gateLine"><small>P95 总延迟</small><b>${m.p95_ms} ms</b></div>
+        <div class="gateLine"><small>实测均费 / 次</small><b>≈ $${esc(m.avg_usd)}</b></div>
+        <small>实测截至 ${esc(m.end.slice(0,16).replace('T',' '))} UTC</small>
+        ${q.issues.map(i=>`<p class="bad">${esc(i.message)}</p>`).join('')}`;
+      return `<article class="gateColumn"><div class="gateHead"><h3>${name(q.name)}</h3>${badge(q.exit_code)}</div>${measured}</article>`;
+    }).join('');
+    return `<section class="card">
+      <div class="poolHeader"><h2>工单推理实测验收</h2><small>tickets-v1 · 每款 30 条模拟工单</small></div>
+      <p class="gateLimits">按时正确率 ≥ ${policy.min_pass_pct}%　·　P95 ≤ ${policy.max_p95_ms} ms　·　均费 ${policy.max_avg_usd===null?'不限':'≤ $'+esc(policy.max_avg_usd)}　·　有效期 ${policy.max_age_hours} 小时</p>
+      <div class="qualityGrid">${rows}</div>
+      <small>${p.strategy==='ordered'?'按序模式只验收备用成员。':'动态路由逐个验收所有成员。'}按快照时间核对版本。使用记录的真实推理结果，未发起新请求。</small>
+    </section>`;
+  }
+
   function panel(data){
     const a=data.analysis, p=a.pool, cfg=data.config, code=a.decision.exit_code;
     const reasons=pair=>pair.reasons.map(i=>esc(i.message)).join(' · ');
@@ -76,6 +96,7 @@ export function poolUI({esc,btn,note,title,icon,short,release,modal,check,view,f
         ${[['路由策略',strategies[p.strategy]],['池成员',p.members.length+' 个'],['通过组合',(n-fail)+' / '+n],['阻断 / 未知',p.blocked+' / '+p.unknown]].map(([k,v])=>`<div class="gateMetric"><small>${k}</small><b>${v}</b></div>`).join('')}
         </div><small>${info}　·　${cfg.policy.benchmark==='off'?'不使用实测门槛':'已启用工单验收'}　·　退出码 ${code}</small>
       </section>
+      ${quality(p,cfg.policy)}
       <section class="card">
         <div class="poolHeader sectionHead"><h2>逐对检查</h2>${fail&&n>1?'<label class="check"><input type="checkbox" id="onlyRisk">只看未通过</label>':''}</div>
         <div class="poolPair poolHeading"><span>模型组合</span><span>共同集中度</span><span>同一矿工占双方的实例数</span><span>判定</span></div>

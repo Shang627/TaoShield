@@ -1,34 +1,19 @@
 """Release policy for one observed pair. No network, wall clock or deployment writes."""
 
-import json
 from datetime import datetime, timedelta
-from decimal import Decimal
+from decimal import Decimal, InvalidOperation
 from fractions import Fraction
 from functools import lru_cache
-from pathlib import Path
 
 from .models import PoolConfig
+from .quality import fixtures
 
 
 @lru_cache(maxsize=1)
 def trial_data():
-    # Read only the packaged, metered trial. Uploaded analyses never supply scores.
     try:
-        data = json.loads(
-            (Path(__file__).parent / "static/inference.json").read_text("utf8")
-        )
-        end = datetime.fromisoformat(data["ended"])
-        start = datetime.fromisoformat(data["snapshot"]["at"].replace("Z", "+00:00"))
-        if end < start or end - start > timedelta(hours=1):
-            return None
-        models = {m["name"]: m for m in data["models"]}
-        if len(models) != 3 or any(
-            m["requests"] != 30 or not m["version"] or not m["chute_id"]
-            for m in models.values()
-        ):
-            return None
-        return start, end, models
-    except (OSError, ValueError, KeyError, TypeError):
+        return fixtures()
+    except (OSError, ValueError, KeyError, TypeError, AttributeError, InvalidOperation):
         return None
 
 
@@ -40,10 +25,11 @@ def measured(cfg, frame, entry, source):
     m = models.get(entry["name"])
     if m is None:
         return {"error": "未参加工单实测"}
+    end = datetime.fromisoformat(m["ended"])
     obs = (frame.observations or {}).get(entry["name"])
     at = frame.scheduled_at
     # Only the paired preflight may look at the results at batch completion.
-    if source == "trial" and at == start:
+    if source == "trial" and at == start and end == data[1]:
         at = end
     if at < end:
         return {"error": "该时点尚无已完成的工单实测"}
@@ -130,7 +116,22 @@ def check_row(row, left, right, cfg, frame, source, limit, timing_ok):
             flag("evidence", "单价或预算依据缺失")
         elif Decimal(row["cost"]) > limit:
             flag("budget", f"目录估价超支 {Decimal(row['cost']) - limit:f} 美元/次")
-    metric = row["trial"] = measured(cfg, frame, row, source)
+    row["trial"], quality_issues = quality_check(cfg, frame, row, source)
+    issues.extend(quality_issues)
+    row["issues"] = issues
+    row["exit_code"] = (
+        2 if any(i["code"] == "evidence" for i in issues) else int(bool(issues))
+    )
+
+
+def quality_check(cfg, frame, row, source):
+    policy = cfg.policy
+    metric = measured(cfg, frame, row, source)
+    issues = []
+
+    def flag(code, message):
+        issues.append(dict(code=code, message=message, evidence_ref=row["name"]))
+
     if policy.benchmark == "tickets-v1":
         if metric["error"]:
             flag("evidence", metric["error"])
@@ -149,10 +150,7 @@ def check_row(row, left, right, cfg, frame, source, limit, timing_ok):
                 and Decimal(metric["metered_usd"]) > policy.max_avg_usd * metric["n"]
             ):
                 flag("cost", f"实测平均费用超过 {policy.max_avg_usd:f} 美元/次")
-    row["issues"] = issues
-    row["exit_code"] = (
-        2 if any(i["code"] == "evidence" for i in issues) else int(bool(issues))
-    )
+    return metric, issues
 
 
 def alternatives(right, candidates, hotkey):

@@ -6,6 +6,7 @@ import os
 from pathlib import Path
 
 from .live import collect
+from .quality import validate_prompt
 from .models import PoolConfig
 from .service import prepare
 from .storage import TRIAL, load
@@ -42,6 +43,32 @@ def summary(report):
         *_pairs(pool["pairs"]),
         "",
     ]
+    if report.get("prompt_verified"):
+        lines.extend(["Application prompt matched the recorded tickets-v1 system prompt.", ""])
+    if pool.get("quality"):
+        policy = report["policy"]
+        lines.extend(
+            [
+                "### Ticket acceptance · tickets-v1",
+                "Scored from recorded Chutes responses. Live checks verify deployment version and age.",
+                f"Within 10 s ≥ {policy['min_pass_pct']}% · P95 ≤ {policy['max_p95_ms']} ms · mean USD ≤ {policy['max_avg_usd'] or 'unlimited'} · age ≤ {policy['max_age_hours']} h",
+                "",
+                "| Model | Correct in time | P95 (ms) | Mean USD | Tested through (UTC) | Verdict |",
+                "|---|---:|---:|---:|---|---|",
+            ]
+        )
+        for q in pool["quality"]:
+            m = q["metrics"]
+            flags = ", ".join(i["code"] for i in q["issues"])
+            if m["error"]:
+                lines.append(
+                    f"| `{q['name']}` | — | — | — | — | unknown · {m['error']} |"
+                )
+            else:
+                lines.append(
+                    f"| `{q['name']}` | {m['passed']}/{m['n']} | {m['p95_ms']} | {m['avg_usd']} | {m['end'][:19]} | {STATUS[q['exit_code']]} {flags} |"
+                )
+        lines.append("")
     if report["unavailable_candidates"]:
         lines.append("Some optional candidates were unavailable. See report.json.")
     if pool["change"]:
@@ -57,7 +84,7 @@ def summary(report):
     return "\n".join(lines) + "\n"
 
 
-def check(config, mode, directory):
+def check(config, mode, directory, quality_prompt=None):
     if mode not in ("live", "trial", "sample"):
         raise ValueError("invalid source")
     if config.stat().st_size > 65536:
@@ -68,6 +95,17 @@ def check(config, mode, directory):
     cfg = PoolConfig.model_validate(raw)
     if cfg.policy.mode != "strict":
         raise ValueError("strict policy required")
+    if quality_prompt is not None:
+        validate_prompt(quality_prompt)
+        if (
+            mode != "live"
+            or cfg.route not in ("latency", "throughput")
+            or cfg.policy.benchmark != "tickets-v1"
+            or cfg.policy.max_avg_usd is None
+            or cfg.budget_usd is None
+            or cfg.policy.min_pass_pct == 0
+        ):
+            raise ValueError("quality configuration required")
     base = (
         collect(cfg) if mode == "live" else load(TRIAL) if mode == "trial" else load()
     )
@@ -79,6 +117,7 @@ def check(config, mode, directory):
     frame = next(f for f in bundle.frames if f.frame_id == bundle.selection.frame_id)
     report = dict(
         mode=mode,
+        prompt_verified=quality_prompt is not None,
         exit_code=a["decision"]["exit_code"],
         pool=pool,
         policy=cfg.policy.model_dump(mode="json"),
@@ -101,6 +140,7 @@ def main(argv=None):
     parser.add_argument("--config", type=Path, required=True)
     parser.add_argument("--out", type=Path, required=True)
     parser.add_argument("--mode", choices=("live", "trial", "sample"), default="live")
+    parser.add_argument("--quality-prompt", type=Path)
     args = parser.parse_args(argv)
     directory = args.out
     if directory.exists() and (not directory.is_dir() or any(directory.iterdir())):
@@ -108,10 +148,12 @@ def main(argv=None):
         return 2
     directory.mkdir(parents=True, exist_ok=True)
     try:
-        report = check(args.config, args.mode, directory)
+        report = check(args.config, args.mode, directory, args.quality_prompt)
     except (ValueError, KeyError, OSError, TypeError, AttributeError) as exc:
         # Validation exceptions may contain untrusted raw input, including accidental secrets.
         detail = "Cannot read the pool or verify evidence. Use a strict native model config with 2–20 members."
+        if args.quality_prompt is not None:
+            detail = "Verify the tickets-v1 prompt, dynamic pool, explicit cost limits, strict policy and live data."
         if isinstance(exc, ValueError) and str(exc).startswith(
             (
                 "当前目录未收录",

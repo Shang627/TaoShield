@@ -10,3 +10,7 @@ output/
 .playwright-cli/
 .taoshield/
 *.tmp
+
+reports/
+.env
+.env.*

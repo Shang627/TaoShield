@@ -1,0 +1,178 @@
+{
+  "schema_version": "1",
+  "rules_version": "3.0",
+  "source": "live",
+  "config": {
+    "primary": "thinkingmachines/Inkling-2-Mini-TEE",
+    "backup": "dealignai/GLM-5.3-Flash-UNCENSORED-TEE",
+    "route": "throughput",
+    "extra_members": [],
+    "candidates": [],
+    "task": {
+      "inputs": [
+        "text"
+      ],
+      "outputs": [
+        "text"
+      ],
+      "structured": true,
+      "confidential": true,
+      "context_min": 8192,
+      "output_min": 512
+    },
+    "usage": {
+      "input": 1000,
+      "output": 200
+    },
+    "budget_usd": "0.00118",
+    "policy": {
+      "mode": "strict",
+      "max_common_pct": 0,
+      "benchmark": "tickets-v1",
+      "min_pass_pct": 90,
+      "max_p95_ms": 6000,
+      "max_avg_usd": "0.0006",
+      "max_age_hours": 168
+    }
+  },
+  "catalog": {
+    "captured_at": "2026-12-29T10:17:07.289370Z",
+    "unavailable_candidates": [],
+    "price_unit": "USD/1M",
+    "models": {
+      "dealignai/GLM-5.3-Flash-UNCENSORED-TEE": {
+        "chute_id": "c8fe05ec-7a34-571d-9808-4cd64fc8316e",
+        "caps": {
+          "input_modalities": [
+            "text"
+          ],
+          "output_modalities": [
+            "text"
+          ],
+          "supported_features": [
+            "json_mode",
+            "structured_outputs",
+            "tools",
+            "reasoning"
+          ],
+          "confidential_compute": true,
+          "context_length": 1048576,
+          "max_output_length": 131072
+        },
+        "pricing": {
+          "prompt": "0.7",
+          "completion": "2.4"
+        }
+      },
+      "thinkingmachines/Inkling-2-Mini-TEE": {
+        "chute_id": "05541a55-e5aa-5b4e-baaa-afe391d06f0a",
+        "caps": {
+          "input_modalities": [
+            "text",
+            "image"
+          ],
+          "output_modalities": [
+            "text"
+          ],
+          "supported_features": [
+            "json_mode",
+            "tools",
+            "structured_outputs",
+            "reasoning"
+          ],
+          "confidential_compute": true,
+          "context_length": 262144,
+          "max_output_length": 65536
+        },
+        "pricing": {
+          "prompt": "0.06",
+          "completion": "0.24"
+        }
+      }
+    }
+  },
+  "frames": [
+    {
+      "frame_id": "0",
+      "scheduled_at": "2026-12-29T10:17:07.289661Z",
+      "targets": [
+        "thinkingmachines/Inkling-2-Mini-TEE",
+        "dealignai/GLM-5.3-Flash-UNCENSORED-TEE"
+      ],
+      "observations": {
+        "thinkingmachines/Inkling-2-Mini-TEE": {
+          "started_at": "2026-12-29T10:17:07.290013Z",
+          "version": "e46e865a-786f-5676-838a-07b73ab79ba9",
+          "details": {
+            "status": 200,
+            "at": "2026-12-29T10:17:08.291631Z",
+            "date": "2026-12-29T10:17:07Z",
+            "age": null
+          },
+          "means": {
+            "status": 200,
+            "at": "2026-12-29T10:17:08.842440Z",
+            "date": "2026-12-29T10:17:07Z",
+            "age": null
+          },
+          "active": [
+            "3f48712c-acb4-4fe4-bbf7-397146dd8a43",
+            "4cdd2c1e-11c8-43ee-9104-451e689297e7",
+            "8cbb3243-a835-4d20-8cca-a048e9fc7111",
+            "b1059662-2416-4a05-936e-abfc9112362a"
+          ],
+          "owners": {
+            "3f48712c-acb4-4fe4-bbf7-397146dd8a43": [
+              "5FEm1meweWcvYcsWUZi6gto8i1F3GtVGQqzqAtMkvgntBovj"
+            ],
+            "8cbb3243-a835-4d20-8cca-a048e9fc7111": [
+              "5FEm1meweWcvYcsWUZi6gto8i1F3GtVGQqzqAtMkvgntBovj"
+            ],
+            "4cdd2c1e-11c8-43ee-9104-451e689297e7": [
+              "5FEm1meweWcvYcsWUZi6gto8i1F3GtVGQqzqAtMkvgntBovj"
+            ],
+            "b1059662-2416-4a05-936e-abfc9112362a": [
+              "5FEm1meweWcvYcsWUZi6gto8i1F3GtVGQqzqAtMkvgntBovj"
+            ]
+          },
+          "error": null
+        },
+        "dealignai/GLM-5.3-Flash-UNCENSORED-TEE": {
+          "started_at": "2026-12-29T10:17:09.097106Z",
+          "version": "8faacd2b-77dc-5902-9bbc-de6aef6ae01d",
+          "details": {
+            "status": 200,
+            "at": "2026-12-29T10:17:09.511141Z",
+            "date": "2026-12-29T10:17:08Z",
+            "age": null
+          },
+          "means": {
+            "status": 200,
+            "at": "2026-12-29T10:17:11.316810Z",
+            "date": "2026-12-29T10:17:10Z",
+            "age": null
+          },
+          "active": [
+            "1e0d8f5b-868f-420f-b462-63ff0dccb80a",
+            "3cb161aa-7950-43b5-92c6-d66d219fdf87"
+          ],
+          "owners": {
+            "3cb161aa-7950-43b5-92c6-d66d219fdf87": [
+              "5EUtk2S5cVnvayVEP9oya56sJwVENaWvD3FyrmDETdu4ri6a"
+            ],
+            "1e0d8f5b-868f-420f-b462-63ff0dccb80a": [
+              "5CSng9xqwnpdDjMvYM6sSdUkGX599cj5Xo3sqKNpUatgRXkr"
+            ]
+          },
+          "error": null
+        }
+      }
+    }
+  ],
+  "selection": {
+    "frame_id": "0",
+    "hotkey": null,
+    "candidate": null
+  },
+  "analysis": null
+}
