@@ -44,6 +44,7 @@ nav a{white-space:nowrap}
 .wire:before{content:"";width:100%;border-bottom:2px dashed #3c7b70}
 .wire svg{flex-shrink:0}
 .traceSteps{grid-template-columns:repeat(3,minmax(0,1fr))}
+.trace .bar .amberFill{background:var(--orange)!important}
 .receipt .mono{font-size:14px;overflow-wrap:anywhere}
 .receipt .actions{gap:18px}
 @media(max-width:1120px){
