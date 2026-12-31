@@ -6,7 +6,9 @@
 
 The [dedicated GitHub Action](actions/subnet-router/action.yml) resolves the first Chutes retry from catalog order. Start with an advisory check and inspect the downloadable report. [Pilot kit and live configuration](docs/v07.md).
 
-Run `python -m taoshield study --follow` alongside an existing local watch72 campaign. Open `output/v07/study/index.html` for matched comparisons, a 190-pair heatmap, coverage and CSV downloads. The local study stays separate from the hosted v0.6 demo.
+Run `python -m taoshield study --follow` alongside an existing local watch72 campaign. Open `output/v07/study/index.html` for matched comparisons, a 190-pair heatmap, coverage and CSV downloads.
+
+**Explore v0.7 online** · [PR #8 evidence](https://shang627.github.io/TaoShield/#evidence) · [72-hour report](https://shang627.github.io/TaoShield/#report) · [190-pair heatmap](https://shang627.github.io/TaoShield/#heatmap). The public report combines the two fallback traces with aggregate counts. The full observation files stay local.
 
 ### Continuous monitoring
 
@@ -18,7 +20,7 @@ python -m taoshield monitor --config chutes.json --out output/watch --interval 9
 
 Open `output/watch/index.html` locally. The monitor tracks changes, missing observations and recovery, with replayable evidence and a rolling event log. Ctrl+C stops it. [Monitor guide and Subnet Router adapter](docs/monitor.md) · [Offline integration example](examples/subnet-router/).
 
-**Explore v0.6 online** · [Risk monitor](https://shang627.github.io/TaoShield/#monitor) compares matched 15-minute observations from the 72-hour study. [Subnet Router replay](https://shang627.github.io/TaoShield/#router) lets you switch catalog order and verify the recorded retry header. The v0.6 video covers the first 96 checks and two offline router retries.
+The [risk monitor](https://shang627.github.io/TaoShield/#monitor) compares matched 15-minute observations. [Subnet Router replay](https://shang627.github.io/TaoShield/#router) lets you switch catalog order and verify the recorded retry header. The v0.6 video covers the first 96 checks and two offline router retries.
 
 [Try the interactive demo](https://shang627.github.io/TaoShield/) · [Watch the 90-second walkthrough](https://shang627.github.io/TaoShield/watch.html) · [Inspect PR #1](https://github.com/Shang627/TaoShield/pull/1) · [中文指南](README.zh-CN.md)
 

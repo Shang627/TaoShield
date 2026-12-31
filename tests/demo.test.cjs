@@ -63,11 +63,27 @@ test('ticket totals and adjustable thresholds', () => {
 });
 
 const demo = vm.runInNewContext(
-  ['records','engine','study','contract','demo','monitor','router','overview','pool','bench']
+  ['records','engine','study','contract','demo','monitor','router','report','overview','pool','bench']
     .map(name => readFileSync(join(__dirname,'..','demo',name+'.js'),'utf8')).join('\n')+
-    '\n({STUDY,CONTRACT,retryCheck,totals,transitions,home,riskMonitor,routerDemo,routerView})',
+    '\n({STUDY,CONTRACT,retryCheck,totals,transitions,home,riskMonitor,routerDemo,routerView,prEvidence,studyReport,heatmap,publicReport,ranked,matrixColor})',
   {document:{querySelector:()=>({addEventListener(){}}),addEventListener(){}},window:{addEventListener(){}}}
 );
+test('the 190-pair aggregate preserves unavailable evidence and cloud run links',()=>{
+  const r=demo.publicReport();
+  assert.equal(r.pairs.length,190);
+  assert.equal(new Set(r.pairs.map(p=>p.left+'|'+p.right)).size,190);
+  for(const pair of r.pairs){
+    assert.ok(pair.valid<=r.slots-r.missed && pair.shared<=pair.valid && pair.high<=pair.shared);
+    assert.equal(pair.overlap_pct,pair.valid?100*pair.shared/pair.valid:null);
+  }
+  for(const p of demo.ranked) assert.ok(p.coverage>=80 && p.high>0);
+  assert.notEqual(demo.matrixColor(null),demo.matrixColor(0));
+  assert.notEqual(demo.matrixColor(0),demo.matrixColor(100));
+  assert.equal((demo.heatmap().match(/data-do="cellPick"/g)||[]).length,380);
+  assert.match(demo.studyReport(),/Daily overlap/);
+  assert.match(demo.prEvidence(),/52950118235/);
+  assert.match(demo.prEvidence(),/52950296205/);
+});
 test('campaign comparisons preserve gaps, ties and regressions',()=>{
   const rows=[[1,100,0],[2,0,0],[3,null,0],[4,0,null],[5,0,20]];
   assert.deepEqual({...demo.totals(rows)},{valid:3,lower:1,higher:1,equal:1,unknown:2,before:1,after:1});
