@@ -1,0 +1,35 @@
+async page => {
+ const errors=[];
+ page.on('pageerror',e=>errors.push(e.message));
+ await page.reload();
+ const expect=async(selector,text)=>{
+   await page.locator(selector).filter({hasText:text}).first().waitFor({timeout:5000});
+   if(await page.evaluate(()=>document.documentElement.scrollWidth>innerWidth))throw Error('overflow on '+page.url());
+ };
+ const go=async name=>page.locator('nav a[href="#'+name+'"]').click();
+ for(const width of [390,1366]){
+   await page.setViewportSize({width,height:900});
+   await go('overview');await expect('.brand','v0.7');await expect('.v7Preview','190 pairs');
+   await go('evidence');await expect('.receipts','100%');
+   if(await page.locator('.receipts a[href*="/actions/runs/"]').count()!==2)throw Error('missing runs');
+   await go('report');await expect('.daily','Day 1');
+   for(const action of ['pairCSV','reportJSON']){
+     const [file]=await Promise.all([page.waitForEvent('download',{timeout:5000}),page.locator('[data-do="'+action+'"]').click()]);
+     if(await file.failure())throw Error('download failed');
+   }
+   await page.locator('.rankRow').first().click();await expect('#pairDetails','Coverage');
+   if(await page.locator('.heatGrid button').count()!==380)throw Error('missing pair');
+   for(const metric of ['overlap','severe','coverage']){
+     await page.selectOption('#matrixMetric',metric);
+     const colors=await page.locator('.heatGrid button').evaluateAll(btns=>[...new Set(btns.map(b=>b.style.backgroundColor))]);
+     if(colors.includes('')||colors.length<3)throw Error('colors '+metric);
+     await page.locator('.heatGrid button').first().click();
+     await expect('#pairDetails','01 / 02');
+     await page.locator('.heatGrid button').first().press('ArrowRight');
+     await expect('#pairDetails','01 / 03');
+     await page.selectOption('[data-model="j"]','7');await expect('#pairDetails','01 / 08');
+   }
+ }
+ if(errors.length)throw Error(errors.join(' '));
+ return {version:await page.locator('.brand').innerText(), status:await page.locator('.intro .badge').innerText(),errors};
+}

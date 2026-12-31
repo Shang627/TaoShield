@@ -33,12 +33,14 @@ function method(){
  <div class="row">${ext(pr,'PR #1')} ${ext(source.replace('/tree/','/blob/')+'/QUALITY.md','Test method')} ${ext(run,'Quality run')}</div>`);
 }
 function draw(){
- const routes={overview:home,monitor:riskMonitor,router:routerDemo,analyzer:analyzer,simulator:simulator,benchmarks:benchmarks};
+ const routes={overview:home,evidence:prEvidence,report:studyReport,heatmap:heatmap,monitor:riskMonitor,router:routerDemo,analyzer:analyzer,simulator:simulator,benchmarks:benchmarks};
  const slug=location.hash.slice(1);
  const route=Object.hasOwn(routes,slug)?slug:'overview';
  document.querySelectorAll('nav a').forEach(a=>a.hash==='#'+route?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));
  document.title='TaoShield · '+$('nav [aria-current]').textContent;
- main.innerHTML=routes[route]();main.focus({preventScroll:true});window.scrollTo(0,0);
+ main.innerHTML=routes[route]();
+ if(route==='heatmap')syncPickers();
+ main.focus({preventScroll:true});window.scrollTo(0,0);
 }
 function go(hash){if(location.hash==='#'+hash)draw();else location.hash=hash}
 let notification;

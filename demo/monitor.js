@@ -56,13 +56,13 @@ function readSlot(){
 function riskMonitor(){
  const start=windowStart(),rows=series.slice(start),s=totals(rows);
  const end=STUDY.start+STUDY.interval*STUDY.slots;
- const label=series.length===STUDY.slots?'Complete':Date.now()/1000>=end?'Partial archive':'Partial snapshot';
+ const label=STUDY.report.final?'Window closed':Date.now()/1000>=end?'Partial archive':'Partial snapshot';
  const changes=transitions(series).filter(e=>e.i>=start);
  const stat=(label,value,note,tone='')=>`<div><small>${label}</small><strong class="${tone}">${value} <small>/ ${s.valid}</small></strong><small>${note}</small></div>`;
  return `<section class="intro"><div class="eyebrow">Chutes / 72-hour study</div>
  <div class="row"><h1>Continuous risk monitor</h1>${dot(label+' · '+series.length+' / '+STUDY.slots+' slots')}</div>
  <p>Does replacing Qwen with GLM reduce Inkling’s shared miner exposure over time?</p>
- <div class="muted">Last slot ${studyTime(series.at(-1)[0])} · 15-minute cadence · Recorded public metadata</div></section>
+ <div class="muted">Last slot ${studyTime(series.at(-1)[0])} · 15-minute cadence · <a class="link" href="#report">Read the 72h report →</a></div></section>
  <section class="panel block study">
  <div class="row"><h2>Shared concentration</h2>
  <div class="switch" aria-label="Time window">${[6,12,24,0].map(h=>button('windowSize',h?h+'h':'All','',`data-hours="${h}" aria-pressed="${watchView.hours===h}"`)).join('')}</div></div>
