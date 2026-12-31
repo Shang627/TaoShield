@@ -24,7 +24,7 @@ function topology(){
  <path d="M-11-6 0-12 11-6V6L0 12 -11 6Z M-11-6 0 0 11-6 M0 0V12" fill="${color}" fill-opacity=".13" stroke="${color}" stroke-width="1.7"/>
  <text x="41" y="-3" class="nodeTitle">${k}</text><text x="41" y="15" font-size="12" fill="${color}">${desc}</text></g>`;
  const v=fixed?62:87;
- return `<div class="row diagTop"><div class="mini">${icon('layers')} Pool topology</div><div class="switch">${button('showOriginal','Before','',`aria-pressed="${!fixed}"`)}${button('showRepair','After','',`aria-pressed="${fixed}"`)}</div></div>
+ return `<div class="row diagTop"><div class="mini">${icon('layers')} PR #1 · Topology</div><div class="switch">${button('showOriginal','Before','',`aria-pressed="${!fixed}"`)}${button('showRepair','After','',`aria-pressed="${fixed}"`)}</div></div>
  <svg class="network" viewBox="0 0 550 285" role="img" aria-label="${fixed?'Inkling and GLM have no overlapping miner identities':'Five of five Inkling and nine of ten Qwen instances share a miner'}">
  <defs><radialGradient id="haze"><stop stop-color="${glowing}" stop-opacity=".24"/><stop offset="1" stop-color="${glowing}" stop-opacity="0"/></radialGradient></defs>
  <text x="13" y="21" class="nodeCap">MODELS</text><text x="376" y="21" class="nodeCap">MINER IDENTITIES</text>
@@ -51,6 +51,7 @@ function home(){
  <div class="actions">${button('demo',icon('play')+'Run interactive demo','btn primary')}<a class="btn plain" href="./watch.html">Watch 90s video</a></div>
  <div class="privacy">${icon('lock')} Recorded data · No API key or paid calls</div></div>
  <div class="panel diagram" id="topology" aria-live="polite">${topology()}</div></section>
+ ${reportPreview()}
  ${studyPreview()}
  <section><div class="row sectionTitle"><h2>Evidence at a glance</h2>${button('method','How it’s measured ⓘ','link')}</div>
  <div class="stats">

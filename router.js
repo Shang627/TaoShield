@@ -42,8 +42,8 @@ function routerDemo(){
  <p>The router retried the request. TaoShield checks the pair independently and never changes the router configuration.</p>`:
  '<p>Replay the recorded POST /v1/chat/completions call to compare the prediction with the router’s X-Model-Fallback header.</p>'}
  <div class="note">${icon('lock')}<div>The upstream router ran locally with two synthetic catalogs and a mock provider. The overlap calculation uses Chutes metadata from ${date(record.observed_at)}. PR #1 used a different snapshot. No paid inference or production traffic is involved.</div></div>
- <div class="actions">${ext(git+'/releases/download/v0.6.0/TaoShield-v0.6.0-Subnet-Router.zip','Download test kit','btn small')}
- ${ext(git+'/blob/v0.6.0/docs/monitor.md','Reproduce test')} ${ext(upstream,'Router f26781e')}<a href="#monitor" class="link">View risk monitor →</a></div></section>`;
+ <div class="actions"><a href="#evidence" class="btn small">Inspect PR #8 →</a>${ext(git+'/releases/download/v0.7.0/TaoShield-v0.7.0-Subnet-Router.zip','Get CI kit','btn small')}
+ ${ext(git+'/blob/v0.7.0/docs/v07.md','Action guide')} ${ext(upstream,'Router f26781e')}<a href="#monitor" class="link">View risk monitor →</a></div></section>`;
 }
 function updateRouter(order,played,focus){
  Object.assign(routerView,{order,played});
