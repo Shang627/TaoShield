@@ -1,4 +1,8 @@
-# TaoShield v0.6 中文使用指南
+# TaoShield v0.7 中文使用指南
+
+新版提供 [Subnet Router 专属 Action](actions/subnet-router/action.yml) 和 [试用接入说明](docs/v07.md)。在仓库根目录运行 `python scripts/build_router_kit.py` 生成试用包。默认工作流只警告，使用离线目录和历史数据。在线检查需配置可信路由地址。启用阻断后，还需要仓库将检查设为必需项才能限制合并。
+
+已有 watch72 采集时，运行 `python -m taoshield study --follow` 生成英文分析报告。打开 `output/v07/study/index.html` 查看 190 个组合的热力图、持续高集中度排名和匹配时点对比。窗口结束前均为阶段结果。报告只在本地更新，刷新查看新数据。需要提前停止时，在报告目录创建名为 `STOP` 的空文件。
 
 在仓库根目录运行 `python -m pip install .` 后，执行以下命令，每 15 分钟自动检查一次模型池。用 Ctrl+C 停止。
 

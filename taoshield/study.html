@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer"><link rel="icon" href="data:,"><title>TaoShield · SN64 study</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#07151c;color:#e7f1f3;font:15px/1.48 system-ui,sans-serif;font-variant-numeric:tabular-nums}
+main{width:min(1160px,94%);margin:auto;padding:30px 0 60px}header,.row,.legend,nav{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px}
+header{border-bottom:1px solid #24404a;padding-bottom:18px}header strong{font-size:21px;display:flex;gap:10px;align-items:center}
+svg{color:#65e6bf}nav{gap:8px}a,button,select{font:inherit;color:inherit;background:#122b35;border:1px solid #35505b;padding:8px 13px;border-radius:8px;cursor:pointer;text-decoration:none}
+a:hover,button:hover,select:hover{border-color:#75e7c6}a:first-child{color:#73e7c7}
+h1,h2,h3,p{margin:0}h1{font-size:clamp(30px,4vw,48px);letter-spacing:-.045em;line-height:1.12;margin:10px 0 14px}
+h2{font-size:22px;letter-spacing:-.025em}h3{font-size:17px}p,small,footer,.muted{color:#a4bdc6}
+small,.tag,.legend{font-size:13px}.tag{font-weight:650;color:#75e7c6;letter-spacing:.11em;text-transform:uppercase}
+.intro{margin:32px 0 22px}.highlight{color:#f9b270}.mint{color:#63e4c0}
+section{background:#0b202a;border:1px solid #223e49;border-radius:15px;padding:24px;min-width:0}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}.metric{font-weight:650;font-size:clamp(34px,4vw,50px);letter-spacing:-.045em}
+.track{margin:12px 0;background:#233b45;height:6px;border-radius:4px;overflow:hidden}.track div{height:100%;background:currentColor}
+.grid+section{margin-top:16px}.grid section{margin:0}
+.legend{justify-content:flex-start;gap:18px;margin:15px 0 6px}.legend span:before{content:"";display:inline-block;border-radius:2px;background:currentColor;width:9px;height:9px;margin-right:6px}
+#trend{width:100%;display:block;height:170px;cursor:crosshair}.axis{font:12px monospace;margin-top:5px;color:#a4bdc6}
+output{font:14px/1.6 monospace;color:#d4e4e8;display:block;margin-top:8px;overflow-wrap:anywhere}input{width:100%;margin:9px 0 0;accent-color:#63e4c0}
+table{border-collapse:collapse;width:100%;font-size:14px;margin-top:10px}th,td{text-align:right;border-bottom:1px solid #25414c;padding:9px 4px}
+th:first-child,td:first-child{text-align:left}th{color:#a4bdc6;font-weight:500}tr:last-child td{border:0}
+aside{display:flex;gap:16px;margin:16px 0;flex-wrap:wrap}aside div{flex:1;min-width:150px;padding:10px 16px;border-left:2px solid #34505b}
+aside b{font-size:22px;display:block}.heat{display:grid;grid-template-columns:repeat(21,1fr);gap:2px;margin:15px auto;width:min(100%,500px)}
+.heat>*{display:grid;place-items:center;aspect-ratio:1;font:11px monospace;color:#b7cbd1}
+.heat button{padding:0;border-radius:3px;border:1px solid transparent;min-width:0}
+.heat button:is(:focus-visible,:hover,[aria-pressed=true]){outline:2px solid white;z-index:1}
+#detail{min-height:6em;overflow-wrap:anywhere}#detail b{color:#ecf6f5}.rank button{color:#eaf4f6;text-align:left;border:none;padding:3px 0;background:none;font-size:13px;overflow-wrap:anywhere}
+.rank button:hover{color:#62e2c5}.rank td:first-child{width:60%}.rank td:nth-child(2){color:#f9b270}
+.rank th{font-size:12px}select{max-width:100%;min-width:0}footer{margin-top:22px;font-size:13px;overflow-wrap:anywhere}footer p{margin:8px 0}
+@media(max-width:840px){.grid{grid-template-columns:1fr}section{padding:16px}.heat>*{font-size:9px}aside{gap:4px}aside div{min-width:40%}table{font-size:12px}.legend{gap:10px}.axis{font-size:11px}nav{font-size:13px}.intro{margin:22px 0}}
+@media print{body{background:white;color:black}main{width:100%;padding:0}nav,input,select{display:none}section,.grid,aside{break-inside:avoid}section{background:#0b202a;color:#eef8fa}*{print-color-adjust:exact}p,footer,small{color:#526472}section p,section small{color:#aecbd6}.grid{grid-template-columns:1fr 1fr}section{padding:12px}.rank button{font-size:11px}}
+</style></head><body><main>
+<header><strong><svg width="27" height="30" viewBox="0 0 28 32" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M14 2L26 7V15Q26 24 14 30Q2 24 2 15V7Z"/><path d="M8 15l4 4 8-9"/></svg>TaoShield <small>v0.7</small></strong>
+<nav><a href="TaoShield-study.zip" download>Report + CSV ↓</a><a href="pairs.csv" download>Pair data ↓</a><button id="print">Print / PDF</button></nav></header>
+<div class="intro"><div class="tag" id="state"></div><h1>Do fallback models share miners?</h1><p id="intro"></p></div>
+<div class="grid" id="cards"></div>
+<section><div class="row"><h2>Concentration over time</h2><small>15-minute intervals · 0–100%</small></div>
+<div class="legend"><span class="highlight">Inkling + Qwen</span><span class="mint">Inkling + GLM</span><span style="color:#bcabde">Excluded</span><span style="color:#95b5c2">Pending</span></div>
+<canvas id="trend" aria-label="Largest shared miner concentration for each matched slot"></canvas>
+<div class="row axis"><span>Start</span><span>24 h</span><span>48 h</span><span>72 h</span></div>
+<input id="scrub" type="range" min="0" value="0" aria-label="Inspect a scheduled sample"><output id="reading" for="scrub"></output>
+<table><thead><tr><th>Window</th><th>Matched</th><th>Excluded</th><th>Qwen shared</th><th>GLM shared</th></tr></thead><tbody id="days"></tbody></table></section>
+<aside id="stats"></aside>
+<div class="grid">
+<section><div class="row"><h2>All 190 pairs</h2><select id="metric" aria-label="Heatmap measure"><option value="shared_pct">Any overlap</option><option value="high_pct">At least 80%</option><option value="coverage_pct">Coverage</option></select></div>
+<div id="heat" class="heat"></div><small>Teal 0% · amber 100% · gray unknown. Select a cell for model IDs.</small>
+<output id="detail" aria-live="polite"></output></section>
+<section><h2>Persistent concentration</h2><p>Top pairs by share of valid observations at or above 80% concentration. At least 80% coverage required.</p>
+<table class="rank"><thead><tr><th>Model pair</th><th>High</th><th>Valid</th><th>Longest run¹</th></tr></thead><tbody id="ranking"></tbody></table>
+<small>¹ Consecutive high observations, in slots. A gap ends a run. Select a pair to locate it in the matrix.</small></section>
+</div>
+<footer><h3>Study design &amp; limits</h3><p id="window"></p><p id="focus"></p>
+<p>For each public SN64 model pair, take each common miner identity’s smaller share of verified instances, then take the largest such share. A positive value means visible overlap. The cards count its frequency. The chart shows its magnitude.</p>
+<p>Missing, stale, ambiguous or unsynchronized evidence is excluded. Pair timestamps must be within 120 seconds. Each pair in the matrix uses its own valid observations. Coverage uses all elapsed slots. The two headline rates use only matched slots. Repeated observations may be correlated and missing data can bias the comparison.</p>
+<p>This study measures public identity concentration. It cannot establish independent hardware, simultaneous failures, routing quality or outage probability. No inference requests are made by this report.</p></footer>
+</main><script>
+const {report:r,times,rows}=/*DATA*/;
+const $=id=>document.getElementById(id), c=r.comparison, pct=v=>v==null?'—':v.toFixed(2)+'%', stamp=s=>new Date(s).toISOString().slice(0,19).replace('T',' ')+' UTC';
+$('print').onclick=()=>window.print();
+$('state').textContent='SN64   /   72-hour study   /   '+(r.final?'Window closed':'Interim results')+'   ·   '+r.recorded+' of '+r.planned+' recorded';
+$('intro').textContent='Both pairs were observable in '+c.comparable+' slots. '+c.excluded+' excluded. '+(r.final?'':'Next update after new local evidence. ')+'Snapshot '+stamp(r.as_of)+'.';
+$('cards').innerHTML=['original','repaired'].map((k,i)=>'<section><h3>Inkling + '+(i?'GLM':'Qwen')+'</h3><div class="row '+(i?'mint':'highlight')+'"><b class="metric">'+pct(c[k+'_pct'])+'</b><span>'+c[k+'_shared']+' / '+c.comparable+' with overlap</span></div><div class="track '+(i?'mint':'highlight')+'"><div style="width:'+(c[k+'_pct']||0)+'%"></div></div><small>'+(i?'Alternative':'Original')+' fallback · matched slots only</small></section>').join('');
+$('days').innerHTML=r.days.map((d,i)=>'<tr><td>Day '+(i+1)+(d.slots<96?' *':'')+'</td><td>'+d.comparable+'/'+d.slots+'</td><td>'+d.excluded+'</td><td>'+pct(d.original_pct)+'</td><td>'+pct(d.repaired_pct)+'</td></tr>').join('');
+$('stats').innerHTML=[[r.valid_pairs.toLocaleString('en-US'),'Valid pair observations'],[r.unknown_pairs.toLocaleString('en-US'),'Unknown in recorded slots'],[r.missed,'Missed slots'],[pct(r.missing_pct),'Missing across all pairs']].map(([v,s])=>'<div><b>'+v+'</b><small>'+s+'</small></div>').join('');
+$('window').textContent=stamp(r.start)+' to '+stamp(r.end)+' (planned). Days start at the first scheduled slot. * Partial day. Missing share includes all 190 pairs in each missed slot.';
+$('focus').textContent='Requested model: '+r.pairs[r.original_index].left+' · Original: '+r.pairs[r.original_index].right+' · Alternative: '+r.pairs[r.repaired_index].right+'.';
+const canvas=$('trend'),scrub=$('scrub'), indexes=[r.original_index,r.repaired_index];
+scrub.max=Math.max(0,rows.length-1);scrub.value=scrub.max;scrub.disabled=!rows.length;
+function draw(){
+ const w=canvas.clientWidth,h=canvas.clientHeight,d=window.devicePixelRatio||1;
+ canvas.width=w*d;canvas.height=h*d;
+ const g=canvas.getContext('2d'), step=w/r.planned;
+ g.scale(d,d);g.fillStyle='#132e3a';g.fillRect(0,0,w,h);
+ g.fillStyle='#081921';g.fillRect(0,0,rows.length*step,h);
+ g.fillStyle='#34505b';for(const x of [96,192])g.fillRect(x*step,0,1,h);
+ for(const y of [6,h/2,h-6])g.fillRect(0,y,w,1);
+ const current=+scrub.value;
+ rows.forEach((row,i)=>{
+   const v=indexes.map(k=>row[k]),x=i*step;
+   if(v.includes(null)){g.fillStyle='#695987';g.fillRect(x,0,step,h);return}
+   v.forEach((n,j)=>{
+     g.fillStyle=j?'#63e4c0':'#f9b270';
+     const y=h-6-(h-12)*n/100;
+     if(!j){g.globalAlpha=.23;g.fillRect(x,y,step,h-y);g.globalAlpha=1}
+     if(j && v[0]===v[1])return;
+     g.fillRect(x,y-2,Math.max(1,step),4);
+   })
+   if(v[0]===v[1])g.fillRect(x,h-6-(h-12)*v[0]/100,Math.max(1,step),2);
+ });
+ if(!rows.length){$('reading').textContent='Waiting for the first sample.';return}
+ g.fillStyle='white';g.fillRect((current+.5)*step,0,1,h);
+ const row=rows[current],v=indexes.map(k=>row[k]);
+ $('reading').textContent='Slot '+(current+1)+' · '+stamp(times[current]||Date.parse(r.start)+current*900000)+' · '+(!times[current]?'Missed':('Qwen '+pct(v[0])+'  /  GLM '+pct(v[1])+(v.includes(null)?' · Excluded':'')));
+}
+scrub.oninput=draw;window.addEventListener('resize',draw);
+canvas.onclick=e=>{scrub.value=Math.floor(e.offsetX/canvas.clientWidth*r.planned);draw()};draw();
+const matrix=new Map(),number=i=>String(i+1).padStart(2,'0');
+r.pairs.forEach((p,i)=>{const a=r.models.indexOf(p.left),b=r.models.indexOf(p.right);matrix.set(a+','+b,i);matrix.set(b+','+a,i)});
+let selected=r.original_index;
+function select(i){
+ selected=i;
+ for(const btn of $('heat').querySelectorAll('button'))btn.setAttribute('aria-pressed',String(+btn.dataset.index===i));
+ const p=r.pairs[i];
+ $('detail').textContent=p.left+' × '+p.right+' — '+p.valid+'/'+c.slots+' valid · overlap '+pct(p.shared_pct)+' · high '+pct(p.high_pct)+' · coverage '+pct(p.coverage_pct);
+}
+function heat(){
+ const area=$('heat'),metric=$('metric').value;area.replaceChildren();
+ for(let y=-1;y<20;y++)for(let x=-1;x<20;x++){
+   const i=matrix.get(y+','+x);
+   if(i===undefined){const el=document.createElement('span');el.textContent=x===y?'':number(Math.max(x,y));area.append(el);continue}
+   const p=r.pairs[i],v=p[metric],b=document.createElement('button');
+   b.style.background=v==null?'#374755':'rgb('+[0,1,2].map(j=>Math.round([24,149,144][j]+v/100*[225,29,-32][j])).join(',')+')';
+   b.title=p.left+' × '+p.right+' · '+pct(v);b.setAttribute('aria-label',b.title);b.dataset.index=i;
+   b.onclick=()=>select(i);area.append(b)
+ }
+ select(selected)
+}
+$('metric').onchange=heat;heat();
+for(const i of r.ranking.slice(0,8)){
+ const p=r.pairs[i],tr=$('ranking').insertRow(),b=document.createElement('button');
+ b.textContent=[p.left,p.right].map(n=>n.split('/').pop().replace(/-TEE$/,'')).join(' × ');
+ b.onclick=()=>{select(i);$('detail').scrollIntoView({block:'nearest'})};
+ tr.insertCell().append(b);
+ for(const v of [pct(p.high_pct),p.valid,p.longest_high_slots])tr.insertCell().textContent=v;
+}
+if(!r.ranking.length)$('ranking').insertRow().insertCell().textContent='No eligible pairs yet.';
+</script></body></html>

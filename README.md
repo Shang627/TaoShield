@@ -2,7 +2,13 @@
 
 **Catch shared miner dependencies before merge and watch the pool after release.**
 
-### v0.6 · Continuous monitoring
+### v0.7 · Subnet Router and the 72-hour study
+
+The [dedicated GitHub Action](actions/subnet-router/action.yml) resolves the first Chutes retry from catalog order. Start with an advisory check and inspect the downloadable report. [Pilot kit and live configuration](docs/v07.md).
+
+Run `python -m taoshield study --follow` alongside an existing local watch72 campaign. Open `output/v07/study/index.html` for matched comparisons, a 190-pair heatmap, coverage and CSV downloads. The local study stays separate from the hosted v0.6 demo.
+
+### Continuous monitoring
 
 Install this checkout with `python -m pip install .` and run the following from the repository root.
 
@@ -91,7 +97,7 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
         with:
           persist-credentials: false
-      - uses: Shang627/TaoShield@v0.5.0
+      - uses: Shang627/TaoShield@v0.7.0
         with:
           config: chutes.json
           mode: live
