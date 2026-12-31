@@ -8,7 +8,7 @@ python -m taoshield monitor --config chutes.json --out output/watch --interval 9
 
 打开 `output/watch/index.html` 查看趋势。监测器把风险变化、证据缺失与恢复写入本地日志。查看[监测与 Subnet Router 接入指南](docs/monitor.md)。
 
-在线体验 v0.6 的[持续风险监测看板](https://shang627.github.io/TaoShield/#monitor)和 [Subnet Router 集成回放](https://shang627.github.io/TaoShield/#router)。看板使用 72 小时采集的已发布快照，每 15 分钟一个时间点。回放可切换两种模型顺序，核对离线测试实测的重试响应头。90 秒视频仍为 v0.5 录制版。
+在线体验 v0.6 的[持续风险监测看板](https://shang627.github.io/TaoShield/#monitor)和 [Subnet Router 集成回放](https://shang627.github.io/TaoShield/#router)。看板使用 72 小时采集的已发布快照，每 15 分钟一个时间点。回放可切换两种模型顺序，核对离线测试实测的重试响应头。v0.6 英文视频展示采集首日的 96 次检查和两次离线路由重试。
 
 [English](README.md) · [交互演示](https://shang627.github.io/TaoShield/) · [90 秒视频](https://shang627.github.io/TaoShield/watch.html)
 
