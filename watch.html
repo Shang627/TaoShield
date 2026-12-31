@@ -4,13 +4,14 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#090f14">
-<meta name="description" content="See a real Chutes model pool fail a GitHub check, test a repair and inspect 120 recorded requests in 90 seconds.">
-<meta property="og:title" content="TaoShield · 90-second walkthrough">
-<meta property="og:image" content="https://shang627.github.io/TaoShield/cover.png">
+<meta name="description" content="Watch TaoShield compare 96 Chutes checks and verify two Subnet Router retries in a 90-second English demo.">
+<meta property="og:title" content="TaoShield v0.6 · 90-second walkthrough">
+<meta property="og:image" content="https://shang627.github.io/TaoShield/cover.png?v=06">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline'; object-src 'none'; base-uri 'none'; form-action 'none'">
-<title>TaoShield · 90-second walkthrough</title>
+<title>TaoShield v0.6 · 90-second walkthrough</title>
 <link rel="icon" href="./mark.svg">
 <link rel="stylesheet" href="./demo.css">
+<script defer src="./watch.js?v=06"></script>
 <style>
 .wrap{max-width:1040px}
 header .top{height:72px;min-height:0;padding:0}
@@ -20,35 +21,48 @@ video{display:block;width:100%;aspect-ratio:16/9;border:1px solid #334b55;border
 .actions{margin-top:18px;gap:20px}
 .actions a:first-child{margin-right:auto}
 details{margin:26px 0 50px;padding:18px 22px}
+.chapters{display:flex;flex-wrap:wrap;gap:8px;margin:17px 0}
+.chapters button{flex:1 1 180px;height:44px}
+.chapters span{font-family:var(--mono);color:var(--mint)}
+.chapters button[aria-current]{background:#15332e;border-color:#528578}
+.studyNote{font-size:14px}
 summary{cursor:pointer;font-weight:600}
 @media(max-width:540px){.actions{gap:13px}.actions a:first-child{flex-basis:100%}.top .btn{padding:0 11px;font-size:12px}.brand span{display:none}}
 </style>
 </head>
 <body>
 <header><div class="wrap top">
-<a class="brand" href="./"><img alt="" src="./mark.svg" width="31" height="34">TaoShield <span>v0.5 recording</span></a>
+<a class="brand" href="./"><img alt="" src="./mark.svg" width="31" height="34">TaoShield <span>v0.6</span></a>
 <a class="btn small" href="https://github.com/Shang627/TaoShield">GitHub ↗</a>
 </div></header>
 <main class="wrap">
 <div class="intro"><div class="eyebrow"><i></i> Bittensor SN64 &nbsp; / &nbsp; 90 seconds</div>
-<h1>Would your fallback survive a miner exit?</h1></div>
-<video controls playsinline preload="metadata" poster="./cover.png" aria-label="TaoShield product walkthrough with English narration and open captions">
-<source src="./walkthrough.mp4" type="video/mp4">
-<a href="./walkthrough.mp4">Download the video</a>
+<h1>Does your fallback share the same miner?</h1></div>
+<video controls playsinline preload="metadata" poster="./cover.png?v=06" aria-label="TaoShield product walkthrough with English narration and open captions">
+<source src="./walkthrough.mp4?v=06" type="video/mp4">
+<a href="./walkthrough.mp4?v=06">Download the video</a>
 </video>
+<div class="chapters" role="group" aria-label="Jump to chapter">
+<button class="chip" data-start="0"><span>00:00</span> Shared miner</button>
+<button class="chip" data-start="20"><span>00:20</span> Risk monitor</button>
+<button class="chip" data-start="50"><span>00:50</span> Subnet Router</button>
+<button class="chip" data-start="65"><span>01:05</span> Retry headers</button>
+</div>
+<p class="studyNote">The video uses the first 24 hours of a 72-hour study. The dashboard may show newer data. The router replay uses the upstream code with a simulated provider and a separate trial snapshot.</p>
 <div class="actions">
-<a href="./" class="btn primary">Try the interactive demo →</a>
+<a href="./#monitor" class="btn primary">Explore risk monitor →</a>
+<a class="link" href="./#router">Replay Subnet Router →</a>
 <a class="link" href="https://github.com/Shang627/TaoShield/pull/1">Inspect PR #1 ↗</a>
-<a class="link" download href="./walkthrough.mp4">MP4 ↓</a>
-<a class="link" download href="./english.srt">English SRT ↓</a>
+<a class="link" download href="./walkthrough.mp4?v=06">MP4 ↓</a>
+<a class="link" download href="./english.srt?v=06">English SRT ↓</a>
 </div>
 <details class="panel"><summary>English transcript</summary>
-<p>Your app has a backup model. What if both models depend on the same miner? TaoShield checks for that risk on Chutes, Bittensor’s subnet 64. Here’s a real pull request. Let’s replay the check.</p>
-<p>One miner identity appears on all five Inkling instances, and nine of the ten for Qwen. That’s 90% shared concentration. The check blocked the pull request. TaoShield suggests GLM. It costs more, but fits our budget. Apply the change, and the same snapshot shows zero visible overlap.</p>
-<p>Now let’s take that miner offline in the simulator. With the original pair, just one of fifteen instances survives. Switch to the repaired pool, and both GLM instances remain available.</p>
-<p>We repeated the simulation across 24 hours of public data. In 12 of 21 comparable snapshots, the original pair lost every instance. The repaired pair kept at least one instance in all 21 simulations.</p>
-<p>What about quality? We sent four models the same 30 support tickets. Of 120 real requests, 114 matched the expected answer on time. Tighten the P95 limit to five seconds, and GLM fails.</p>
-<p>Set the limits that matter to your app. On GitHub, the repaired configuration passed the check. Try TaoShield in your browser. No sign-up or API key required.</p>
+<p>Your app has a backup model. What if both models depend on the same miner? TaoShield checks for that risk on Chutes, Bittensor’s subnet 64. One miner covered all 5 Inkling instances and 9 of 10 for Qwen. Switching to GLM cleared the check. But would that fix hold up?</p>
+<p>TaoShield checks both pairs every 15 minutes using public miner data. Here are all 96 checks from day one of our study. See these stripes? We excluded 7 checks because the evidence was incomplete. That leaves 89 matched observations.</p>
+<p>Inkling and Qwen shared a miner in 81 of them. With GLM, we saw no overlap in any of the 89. We’re measuring miner identities. Hardware ownership remains unknown.</p>
+<p>Now, which backup will your app actually use? We tested Subnet Router locally with a simulated provider. Watch what happens when Inkling returns a model error. The router retries the first different model in the catalog.</p>
+<p>The response header confirms Qwen. In this test, both models rely on one miner. Move GLM to the front and replay the error. The header now confirms GLM. Visible overlap drops to zero.</p>
+<p>TaoShield flags the risk. You control the routing change. Try both tests in your browser. No sign-up or API key required.</p>
 </details>
 </main>
 </body>
