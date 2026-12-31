@@ -12,6 +12,7 @@ nav{font-size:13px;gap:clamp(12px,1.3vw,21px)}
 .receipts .checkPath{margin:28px 0 20px;font-size:26px}
 .ciMetric{margin-bottom:8px}
 .ciMetric b{font-size:30px}
+.bar b.amberFill{background:var(--orange)!important}
 .receipts .row:last-child{margin-top:17px;padding-top:15px;border-top:1px solid var(--line);flex-wrap:wrap}
 .diff{background:#091218;padding:14px 18px;border-radius:10px;margin-top:17px;line-height:1.8}
 .reportPanel,.mapLayout,.receipts{font-variant-numeric:tabular-nums}

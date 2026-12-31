@@ -11,8 +11,14 @@ async page => {
    await page.setViewportSize({width,height:900});
    await go('overview');await expect('.brand','v0.7');await expect('.v7Preview','190 pairs');
    await go('evidence');await expect('.receipts','100%');
+   const checkRiskBar = async selector=>{
+     const color=await page.locator(selector+' .amberFill').first().evaluate(b=>getComputedStyle(b).backgroundColor);
+     if(color!=='rgb(255, 173, 106)')throw Error('risk bar color '+color);
+   };
+   await checkRiskBar('.receipts .bar');
    if(await page.locator('.receipts a[href*="/actions/runs/"]').count()!==2)throw Error('missing runs');
    await go('report');await expect('.daily','Day 1');
+   await checkRiskBar('.reportPanel .bar');
    for(const action of ['pairCSV','reportJSON']){
      const [file]=await Promise.all([page.waitForEvent('download',{timeout:5000}),page.locator('[data-do="'+action+'"]').click()]);
      if(await file.failure())throw Error('download failed');
