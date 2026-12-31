@@ -12,7 +12,7 @@ python -m taoshield monitor --config chutes.json --out output/watch --interval 9
 
 Open `output/watch/index.html` locally. The monitor tracks changes, missing observations and recovery, with replayable evidence and a rolling event log. Ctrl+C stops it. [Monitor guide and Subnet Router adapter](docs/monitor.md) · [Offline integration example](examples/subnet-router/).
 
-**Explore v0.6 online** · [Risk monitor](https://shang627.github.io/TaoShield/#monitor) compares matched 15-minute observations from the 72-hour study. [Subnet Router replay](https://shang627.github.io/TaoShield/#router) lets you switch catalog order and verify the recorded retry header. The 90-second video covers v0.5.
+**Explore v0.6 online** · [Risk monitor](https://shang627.github.io/TaoShield/#monitor) compares matched 15-minute observations from the 72-hour study. [Subnet Router replay](https://shang627.github.io/TaoShield/#router) lets you switch catalog order and verify the recorded retry header. The v0.6 video covers the first 96 checks and two offline router retries.
 
 [Try the interactive demo](https://shang627.github.io/TaoShield/) · [Watch the 90-second walkthrough](https://shang627.github.io/TaoShield/watch.html) · [Inspect PR #1](https://github.com/Shang627/TaoShield/pull/1) · [中文指南](README.zh-CN.md)
 
@@ -121,7 +121,7 @@ node --test tests/demo.test.cjs
 
 - [Architecture and data flow](docs/architecture.md) · [English quickstart script](scripts/quickstart.py) · [Demo calculations](demo/engine.js)
 - [Native pool reference in Chinese](NATIVE.md) · [Quality methodology in Chinese](QUALITY.md) · [Campaign and site build](docs/reproduction.md)
-- [Release v0.5.0](https://github.com/Shang627/TaoShield/releases/tag/v0.5.0) · [Video download](https://shang627.github.io/TaoShield/walkthrough.mp4) · [English captions](demo/english.srt)
+- [Release v0.6.0](https://github.com/Shang627/TaoShield/releases/tag/v0.6.0) · [Video download](https://shang627.github.io/TaoShield/walkthrough.mp4) · [English captions](demo/english.srt)
 
 Built for the 2026 Bittensor Global Hackathon, Track 2, Developer Tools & Infrastructure.
 
