@@ -10,10 +10,11 @@ from .storage import TRIAL, atomic_write, load
 
 
 def main(argv=None):
-    from . import monitor
+    from . import monitor, study
 
     parser = argparse.ArgumentParser(prog="taoshield")
     sub = parser.add_subparsers(dest="cmd", required=True)
+    study.arguments(sub.add_parser("study", help="Build or follow a local 72-hour SN64 study"))
     monitor.arguments(
         sub.add_parser("monitor", help="Watch a Chutes pool or Subnet Router fallback")
     )
@@ -61,6 +62,8 @@ def main(argv=None):
         sys.stdout.reconfigure(encoding="utf-8")
     if args.cmd == "monitor":
         return monitor.main(args)
+    if args.cmd == "study":
+        return study.main(args)
     try:
         cfg = None
         if args.cmd == "replay":

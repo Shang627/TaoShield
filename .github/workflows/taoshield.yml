@@ -7,6 +7,43 @@ on:
 permissions:
   contents: read
 jobs:
+  subnet-router:
+    name: Subnet Router · proposed retry (historical trial)
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - name: Verify the advisory baseline
+        id: initial
+        uses: ./actions/subnet-router
+        with:
+          config: examples/subnet-router/policy.json
+          mode: trial
+          router-catalog: examples/subnet-router/models.json
+          enforcement: warn
+          artifact-name: router-before
+      - name: Enforce the proposed catalog order
+        id: changed
+        uses: ./actions/subnet-router
+        with:
+          config: examples/subnet-router/policy.json
+          mode: trial
+          router-catalog: examples/subnet-router/proposed.json
+          enforcement: block
+          artifact-name: router-after
+      - name: Verify the predicted retry and both decisions
+        env:
+          BEFORE: ${{ steps.initial.outputs.verdict }}
+          AFTER: ${{ steps.changed.outputs.verdict }}
+          FIRST: ${{ steps.initial.outputs.fallback }}
+          SECOND: ${{ steps.changed.outputs.fallback }}
+        run: |
+          test "$BEFORE" = blocked
+          test "$AFTER" = pass
+          test "$FIRST" = Qwen/Qwen3.5-27B-TEE
+          test "$SECOND" = dealignai/GLM-5.3-Flash-UNCENSORED-TEE
   regression:
     name: Offline regression and repair
     runs-on: ubuntu-latest

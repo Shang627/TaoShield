@@ -1,0 +1,21 @@
+name: TaoShield router pilot
+on:
+  workflow_dispatch:
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  check:
+    name: Review first Chutes fallback (offline)
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - uses: ./vendor/taoshield/actions/subnet-router
+        with:
+          mode: trial
+          enforcement: warn
+          config: vendor/taoshield/examples/subnet-router/policy.json
+          router-catalog: vendor/taoshield/examples/subnet-router/models.json
