@@ -58,7 +58,7 @@ function simulateBody(){
 function simulator(){
  const rows=timeline();
  return title('02　/　Failure Simulator','What survives a miner exit?','Remove a miner from the recorded pool. No real network traffic or miner state is changed.')+
- `<div class="presets">${button('simBefore','Simulate original PR','chip')}${button('simAfter','Simulate repaired pool','chip')}<a href="#benchmarks" class="link">Compare benchmarks →</a></div>
+ `<div class="presets">${button('simBefore','Simulate original PR','chip')}${button('simAfter','Simulate repaired pool','chip')}<a href="#benchmarks" class="link">Compare benchmarks →</a><a class="link" href="#failure">72h Failure Lab →</a></div>
  <div id="simulation" aria-live="polite">${simulateBody()}</div><section class="panel block"><div class="row"><h2>24-hour historical comparison</h2>${dot('Separate study')}</div>
  <p>Each hour, remove Inkling’s largest miner from both pairs. Count snapshots where neither model has a visible instance left.</p>
  <div class="split">${[QWEN,GLM].map((n,i)=>`<div class="miniCard"><b>${pairName(INK,n)}</b><div class="bigstat"><strong class="${i?'mint':'orange'}">${rows.filter(r=>r[i?'afterLoss':'beforeLoss']).length} <small>/ 21</small></strong><span>full losses</span></div>

@@ -47,8 +47,8 @@ function home(){
  const h=timeline(), valid=h.filter(t=>t.valid), lost=valid.filter(t=>t.beforeLoss).length;
  return `<section class="hero"><div class="heroCopy"><div class="eyebrow"><i></i>Bittensor SN64 <span>/</span> Chutes</div>
  <h1>Two models.<br><em>One shared miner.</em></h1>
- <p>Choose a Chutes backup by shared miner risk, price and latency. Compare nine candidates tested on 270 real inference requests.</p>
- <div class="actions"><a href="./advisor.html" class="btn primary">${icon('layers')}Try Fallback Advisor</a><a class="btn plain" href="./advisor.html#strategies">Compare 4 strategies →</a></div>
+ <p>Replay a miner failure across 72 hours of Chutes data. Compare nine backups tested on 270 real inference requests.</p>
+ <div class="actions"><a href="#failure" class="btn primary">${icon('pulse')}Open Failure Lab</a><a href="./advisor.html" class="btn">${icon('layers')}Try Fallback Advisor</a><a class="link" href="./advisor.html#strategies">Compare 4 strategies →</a></div>
  <div class="privacy">${icon('lock')} Recorded data · No API key or paid calls</div></div>
  <div class="panel diagram" id="topology" aria-live="polite">${topology()}</div></section>
  <section class="panel v8trial"><div><div class="eyebrow">v0.8 · Historical replay</div><h2>Which backup shared miners with Inkling?</h2>
