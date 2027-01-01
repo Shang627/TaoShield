@@ -34,6 +34,22 @@ function reportPreview(){
  <a href="#heatmap" class="card"><div class="row">${icon('grid')}<h3>Risk heatmap</h3>${icon('arrow')}</div>
  <div class="checkPath"><b>190 pairs</b><span class="swatch" aria-hidden="true">${reportPairs.slice(0,24).map(p=>`<i style="background:${matrixColor(p.overlap)}"></i>`).join('')}</span></div><p>20 models · compare overlap and coverage</p></a></section>`;
 }
+function independentTrial(){
+ const repo='https://github.com/Goodluckigweze/subnet-router';
+ return `<section class="panel block independent" aria-label="Independent verification by Subnet Router">
+ <div class="row"><div class="eyebrow">Independent verification · Subnet Router</div>${ext(repo+'/pull/2','Subnet Router PR #2','btn small')}</div>
+ <div class="split">
+ <div><h2>First fallback replay</h2>
+ <blockquote>“Both predictions matched retry behaviour and X-Model-Fallback header.”</blockquote>
+ <b>Goodluck (Subnet Router)</b>
+ <p>Goodluck tested the first fallback offline on Subnet Router f26781e with a synthetic catalog, mocked responses and a historical snapshot. Live failover and production adoption are outside this result.</p></div>
+ <div><h2>Separate v0.7.0 Action trial</h2>
+ <p>Goodluck tested two catalog orders on the same historical snapshot. Both jobs succeeded in advisory mode (<code>warn</code>).</p>
+ <div class="trialRow">${ext(repo+'/actions/runs/52988054473','Inkling → Qwen')}<strong class="orange">100% · Blocked</strong></div>
+ <div class="trialRow">${ext(repo+'/actions/runs/52988225579','Inkling → GLM')}<strong class="mint">0% · Pass</strong></div>
+ <small>Shared miner concentration · Test branch only · No provider key</small></div>
+ </div></section>`;
+}
 function prEvidence(){
  return `<section class="intro"><div class="eyebrow">PR #8 / GitHub Actions</div><div class="row"><h1>A different retry cleared the check</h1>${ext(git+'/pull/8','Open merged PR','btn small')}</div>
  <p>One change moved GLM ahead of Qwen. GitHub ran the same zero-overlap rule on both commits, using the same recorded Chutes snapshot.</p></section>
@@ -50,7 +66,8 @@ function prEvidence(){
  <p>The router retries the first different model after an explicit model error. Both jobs used a synthetic catalog, a $0.00118 budget and the historical snapshot from 28 Dec 2026 at 13:18 UTC. PR #1’s 90% result used another snapshot.</p>
  <small>These runs verify the CI policy. The separate live job checks public metadata. No production failover was tested.</small>
  <div class="actions">${ext(git+'/releases/download/v0.7.0/TaoShield-v0.7.0-PR8-evidence.zip','Get both reports','btn primary')}
- <a href="#router" class="btn">Replay the retry →</a>${ext(git+'/blob/v0.7.0/docs/v07.md','Install the Action')}</div></section>`;
+ <a href="#router" class="btn">Replay the retry →</a>${ext(git+'/blob/v0.7.0/docs/v07.md','Install the Action')}</div></section>
+ ${independentTrial()}`;
 }
 function studyReport(){
  const s=totals(series), valid=reportPairs.reduce((n,p)=>n+p.valid,0), n=series.length;
