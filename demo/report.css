@@ -1,8 +1,9 @@
-.independent{margin:20px 0}
+.independent,.prReview{margin:20px 0}
+.prReview figure{margin:0}
 .independent .split{gap:clamp(20px,4vw,54px);margin-bottom:0}
-.independent .row,.trialRow{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px}
-.independent blockquote{border-left:3px solid var(--mint);padding-left:16px;font-size:clamp(17px,1.5vw,21px);line-height:1.45;margin:18px 0 12px}
-.independent p{font-size:15px;margin:12px 0 0}
+.independent .row,.prReview .row,.trialRow{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px}
+.independent blockquote,.prReview blockquote{border-left:3px solid var(--mint);padding-left:16px;font-size:clamp(17px,1.5vw,21px);line-height:1.45;margin:18px 0 12px}
+.independent p,.prReview p{font-size:15px;margin:12px 0 0}
 .trialRow{border-bottom:1px solid var(--line);padding:14px 0}
 .independent small{display:block;margin-top:14px}
 nav{font-size:13px;gap:clamp(12px,1.3vw,21px)}
