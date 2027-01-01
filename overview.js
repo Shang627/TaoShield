@@ -52,6 +52,7 @@ function home(){
  <div class="privacy">${icon('lock')} Recorded data · No API key or paid calls</div></div>
  <div class="panel diagram" id="topology" aria-live="polite">${topology()}</div></section>
  ${reportPreview()}
+ ${independentTrial()}
  ${studyPreview()}
  <section><div class="row sectionTitle"><h2>Evidence at a glance</h2>${button('method','How it’s measured ⓘ','link')}</div>
  <div class="stats">
