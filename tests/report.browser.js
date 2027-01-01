@@ -7,11 +7,20 @@ async page => {
    if(await page.evaluate(()=>document.documentElement.scrollWidth>innerWidth))throw Error('overflow on '+page.url());
  };
  const go=async name=>page.locator('nav a[href="#'+name+'"]').click();
+ const checkReview=async()=>{
+   await expect('.prReview blockquote','“So yes: that evidence would be enough for me to block the merge under a 0% policy.”');
+   await expect('.prReview figcaption','Michael Gasperini (@TheStreamCode)');
+   await expect('.prReview a[href="https://github.com/TheStreamCode"]','@TheStreamCode');
+   await expect('.prReview p','Michael reviewed the recorded PR #1 in the browser demo under a 0% shared-miner policy. His extension does not use TaoShield.');
+   await expect('.prReview a[href="https://github.com/Shang627/TaoShield/pull/1"]','View PR #1');
+ };
  for(const width of [390,1366]){
    await page.setViewportSize({width,height:900});
    await go('overview');await expect('.brand','v0.7');await expect('.v7Preview','190 pairs');
    await expect('.independent','Goodluck (Subnet Router)');
+   await checkReview();
    await go('evidence');await expect('.receipts','100%');
+   await checkReview();
    await expect('.independent blockquote','“Both predictions matched retry behaviour and X-Model-Fallback header.”');
    await expect('.independent','Live failover and production adoption are outside this result.');
    await expect('.independent','Both jobs succeeded in advisory mode');

@@ -27,6 +27,14 @@ In a separate trial on [Subnet Router PR #2](https://github.com/Goodluckigweze/s
 
 Both jobs succeeded because `enforcement: warn` makes the check advisory. The trial stayed on a test branch and used no provider key. [Compare with TaoShield’s enforced check](https://shang627.github.io/TaoShield/#evidence).
 
+### Browser demo review
+
+> “So yes: that evidence would be enough for me to block the merge under a 0% policy.”
+>
+> — Michael Gasperini ([@TheStreamCode](https://github.com/TheStreamCode))
+>
+> Michael reviewed the recorded [PR #1](https://github.com/Shang627/TaoShield/pull/1) in the [browser demo](https://shang627.github.io/TaoShield/#overview) under a 0% shared-miner policy. His extension does not use TaoShield.
+
 ### Continuous monitoring
 
 Install this checkout with `python -m pip install .` and run the following from the repository root.

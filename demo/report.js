@@ -48,7 +48,12 @@ function independentTrial(){
  <div class="trialRow">${ext(repo+'/actions/runs/52988054473','Inkling → Qwen')}<strong class="orange">100% · Blocked</strong></div>
  <div class="trialRow">${ext(repo+'/actions/runs/52988225579','Inkling → GLM')}<strong class="mint">0% · Pass</strong></div>
  <small>Shared miner concentration · Test branch only · No provider key</small></div>
- </div></section>`;
+ </div></section>
+ <section class="panel block prReview" aria-label="Browser demo review">
+ <div class="row"><div class="eyebrow">Browser demo review · PR #1</div>${ext(pr,'View PR #1','btn small')}</div>
+ <figure><blockquote>“So yes: that evidence would be enough for me to block the merge under a 0% policy.”</blockquote>
+ <figcaption><b>Michael Gasperini (<a class="link" href="https://github.com/TheStreamCode" target="_blank" rel="noopener noreferrer">@TheStreamCode</a>)</b></figcaption></figure>
+ <p>Michael reviewed the recorded PR #1 in the browser demo under a 0% shared-miner policy. His extension does not use TaoShield.</p></section>`;
 }
 function prEvidence(){
  return `<section class="intro"><div class="eyebrow">PR #8 / GitHub Actions</div><div class="row"><h1>A different retry cleared the check</h1>${ext(git+'/pull/8','Open merged PR','btn small')}</div>
