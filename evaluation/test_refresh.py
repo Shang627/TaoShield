@@ -81,7 +81,7 @@ def test_single_use_and_version_guard(sample):
     post["models"][names[0]]["version"] = "v2"
     b.run90.save(dest / "postflight.json", post)
     assert list(r.rescore(dest)[1]) == [names[1]]
-    records = r.rows(dest / "results.jsonl")
+    records = b.rows(dest / "results.jsonl")
     records[1].pop("completion_tokens")
     (dest / "results.jsonl").write_text(
         "".join(json.dumps(x) + "\n" for x in records), encoding="utf8"
@@ -101,8 +101,25 @@ def test_denied_does_not_retry(sample, monkeypatch):
     )
     with pytest.raises(ValueError, match="no retries"):
         b.execute("dummy_token", names, Decimal(".35"))
-    assert len(r.rows(dest / "results.jsonl")) == 1
+    assert len(b.rows(dest / "results.jsonl")) == 1
     assert not (dest / "completed.json").exists()
+
+
+def test_advisor_local_refresh_checks_prompts_and_prices(sample):
+    dest, names = sample
+    b.execute("dummy_token", names, Decimal(".35"))
+    plan = r.read(dest / "plan.json")
+    plan["jobs"][0]["text"] = "different"
+    b.run90.save(dest / "plan.json", plan)
+    with pytest.raises(ValueError, match="ticket suite"):
+        r.tickets.rescore(dest)
+    plan.update(b.schedule(names))
+    b.run90.save(dest / "plan.json", plan)
+    check = r.read(dest / "postflight.json")
+    check["models"][names[0]]["rates"]["prompt"] = "0"
+    b.run90.save(dest / "postflight.json", check)
+    with pytest.raises(ValueError, match="Catalog mismatch"):
+        r.tickets.rescore(dest)
 
 
 @pytest.mark.parametrize("subset", [False, True])

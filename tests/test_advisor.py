@@ -66,6 +66,37 @@ def test_rank_and_constraints(tmp_path):
         a.decide(s, "fake", a.Limits())
 
 
+def test_preferences_respect_filters_and_export_guard():
+    s = snap()
+    risk, second, cheap = s["matrix"][P]
+    assert (risk["name"], second["name"], cheap["name"]) == (G, Q, M)
+    risk["cost"] = "0.00118"
+    second.update(
+        shared=0, shared_pct=0, high=0, high_pct=0, mean_pct=0, valid=90, last_pct=0
+    )
+    assert a.decide(s, P, a.Limits(), "risk")["choice"] == G
+    balanced = a.decide(s, P, a.Limits(), "balanced")
+    assert balanced["choice"] == Q and balanced["config"]["model"] == P + "," + Q
+    cost = a.decide(s, P, a.Limits(), "cost")
+    assert cost["choice"] == M and cost["config"] is None
+    for mode in a.MODES:
+        assert a.decide(s, P, a.Limits(budget="0"), mode)["choice"] is None
+        assert a.decide(s, P, a.Limits(accuracy=100), mode)["config"] is None
+
+
+def test_balanced_compares_unrounded_fractions():
+    rows = [dict(cost="2", valid=96, shared=12), dict(cost="1", valid=80, shared=14)]
+    assert a.preference_order(rows, "balanced", 4) == rows
+    assert a.preference_order(rows, "balanced", 5) == rows[::-1]
+    rows[1]["valid"] = 79
+    assert a.preference_order(rows, "balanced", 5) == rows
+    for tol in (-1, 101, False, 1.5):
+        with pytest.raises(ValueError):
+            a.preference_order(rows, "balanced", tol)
+    with pytest.raises(ValueError):
+        a.preference_order(rows, "unknown", 0)
+
+
 @pytest.mark.parametrize(
     "invalid",
     [
@@ -176,6 +207,10 @@ def test_holdout_cannot_affect_selection(campaign):
     base = get()
     assert base["selection"]["choice"] == G
     assert base["experiment"]["results"][-1]["shared_pct"] == 0
+    for mode in a.MODES:
+        alternate = a.build(folder, P, a.Limits(), now, mode=mode, tolerance=100)[0]
+        assert alternate["experiment"] == base["experiment"]
+        assert alternate["selection"] == base["selection"]
     save(96, swapped=True)
     changed = get()
     assert changed["selection"] == base["selection"]

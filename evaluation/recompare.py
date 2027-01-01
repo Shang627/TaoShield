@@ -1,16 +1,15 @@
 """Offline re-score, conditional historical replay and forward-only follow-up."""
 
 import argparse
-from datetime import datetime
 from html import escape
 from itertools import combinations
 import json
 import time
 
 import refresh as batch
-from refresh import run90, ROOT, PRIMARY, OUT
-from score import rows
-from taoshield import advisor as a, study, quality, live
+from refresh import ROOT, PRIMARY, OUT
+from taoshield import advisor as a, study, tickets, live
+from taoshield.tickets import read, stamp
 from taoshield.models import Catalog
 from taoshield.storage import atomic_write
 
@@ -18,96 +17,14 @@ CAMPAIGN = ROOT.parent / "output/watch72"
 DAY = a.DAY
 
 
-def read(path):
-    return json.loads(path.read_bytes())
-
-
-def stamp(value):
-    dt = datetime.fromisoformat(value)
-    if not dt.tzinfo:
-        raise ValueError("Timezone required")
-    return dt.timestamp()
-
-
 def rescore(folder):
     plan = read(folder / "plan.json")
     names = plan["names"]
-    expected = batch.schedule(names)
-    if (
-        not set(names) <= set(batch.FULL)
-        or len(set(names)) != len(names)
-        or any(plan[k] != v for k, v in expected.items())
+    if not set(names) <= set(batch.FULL) or any(
+        plan[k] != v for k, v in batch.schedule(names).items()
     ):
         raise ValueError("Invalid ticket plan")
-    records = rows(folder / "results.jsonl")
-    if [(r["model"], r["id"]) for r in records] != [
-        (r["model"], r["id"]) for r in plan["jobs"]
-    ]:
-        raise ValueError("Incomplete batch or unexpected order")
-    before = read(folder / "preflight.json")
-    after = read(folder / "postflight.json")
-    ended = read(folder / "completed.json")["ended"]
-    if (
-        not stamp(before["at"])
-        <= stamp(plan["started"])
-        < stamp(ended)
-        <= stamp(after["at"])
-    ):
-        raise ValueError("Invalid measurement times")
-    answers = {
-        c["id"]: c["expected"]
-        for c in read(ROOT.parent / "taoshield/static/inference.json")["cases"]
-    }
-    scores = {}
-    table = []
-    for name in names:
-        part = [r for r in records if r["model"] == name]
-        meta = before["models"][name]
-        rate = meta["rates"]
-        if any(r["rates"] != rate for r in part):
-            raise ValueError("Inconsistent pricing")
-        usage = ["prompt_tokens", "completion_tokens"]
-        for r in part:
-            if any(k in r and (type(r[k]) is not int or r[k] < 0) for k in usage):
-                raise ValueError("Invalid usage")
-        unknown = sum(not all(k in r for k in usage) for r in part)
-        tokens = {k: sum(r.get(k, 0) for r in part) for k in usage}
-        known = sum(
-            run90.estimate(rate, r["prompt_tokens"], r["completion_tokens"])
-            for r in part
-            if all(k in r for k in usage)
-        )
-        ceiling = known + unknown * run90.reserve(rate)
-        header = dict(
-            name=name,
-            chute_id=meta["chute_id"],
-            version=meta["version"],
-            started=plan["started"],
-            ended=ended,
-            requests=30,
-            metered_usd=str(ceiling),
-            **tokens,
-        )
-        scored = quality.summarize(header, part, answers)
-        stable = meta == after["models"].get(name)
-        status = (
-            "Verified"
-            if stable and not unknown
-            else ("Missing usage" if stable else "Deployment or price changed")
-        )
-        if status == "Verified":
-            scores[name] = scored
-        table.append(
-            dict(
-                model=name,
-                passed=scored["passed"],
-                p95_ms=scored["p95_ms"],
-                known_list_usd=str(known),
-                missing_usage=unknown,
-                status=status,
-            )
-        )
-    return after, scores, table
+    return tickets.rescore(folder)
 
 
 def evaluate(folder, campaign, now):
@@ -141,21 +58,12 @@ def evaluate(folder, campaign, now):
             historical.append([None] * len(values[0]))
     meta = after["models"]
     catalog = Catalog.model_validate(after["catalog"])
-    if catalog.captured_at.timestamp() > decision:
-        raise ValueError("Catalog timestamp exceeds decision")
     boundary = dict(
         catalog={
             n: dict(id=m["chute_id"], pricing=m["rates"]) for n, m in meta.items()
         },
         observations={n: dict(version=m["version"]) for n, m in meta.items()},
     )
-    for n, m in meta.items():
-        entry = catalog.models[n]
-        if (
-            str(entry.chute_id) != m["chute_id"]
-            or entry.pricing.model_dump(mode="json") != m["rates"]
-        ):
-            raise ValueError("Catalog mismatch")
     models = [PRIMARY, *[r["model"] for r in table]]
     if not set(models) <= set(names):
         raise ValueError("Model outside campaign")

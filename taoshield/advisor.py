@@ -10,10 +10,10 @@ import time
 
 from pydantic import Field
 
-from . import study
+from . import study, tickets
 from .domain import capabilities, price
 from .live import exclusive
-from .models import Model, Policy, PoolConfig, Price, Rates, Task, Usage
+from .models import Catalog, Model, Policy, PoolConfig, Price, Rates, Task, Usage
 from .quality import fixtures
 from .storage import atomic_write, load
 
@@ -21,6 +21,7 @@ DAY = 96
 AGE = 168
 MAX_MEAN = Decimal("0.0006")
 DEFAULT_BUDGET = "0.00118"
+MODES = ("risk", "balanced", "cost")
 
 
 class Limits(Model):
@@ -150,12 +151,30 @@ def assess(row, limits):
     return reasons
 
 
-def decide(snap, primary, limits):
+def preference_order(eligible, mode, tolerance):
+    """Input is already risk-ranked. Keep price ties in that order."""
+    if mode not in MODES or type(tolerance) is not int or not 0 <= tolerance <= 100:
+        raise ValueError("Invalid decision preferences")
+    if not eligible or mode == "risk":
+        return eligible
+    by_price = sorted(eligible, key=lambda row: Decimal(row["cost"]))
+    if mode == "cost":
+        return by_price
+    first = eligible[0]
+    limit = Fraction(first["shared"], first["valid"]) + Fraction(tolerance, 100)
+    near = [r for r in by_price if Fraction(r["shared"], r["valid"]) <= limit]
+    return near + [r for r in eligible if r not in near]
+
+
+def decide(snap, primary, limits, mode="risk", tolerance=0):
     if primary not in snap["matrix"]:
         raise ValueError("Unknown primary")
     ranking = [dict(r, reasons=assess(r, limits)) for r in snap["matrix"][primary]]
     ranking.sort(key=lambda r: bool(r["reasons"]))
-    eligible = [r for r in ranking if not r["reasons"]]
+    eligible = preference_order(
+        [r for r in ranking if not r["reasons"]], mode, tolerance
+    )
+    ranking = eligible + [r for r in ranking if r["reasons"]]
     # All four strategies share the same feasible pool. The release guard is separate.
     pick = eligible[0] if eligible else None
     config = None
@@ -199,7 +218,9 @@ def allocations(decision):
     }
 
 
-def compare(decision, names, values, unchanged, *, offset=DAY, planned=study.SLOTS - DAY):
+def compare(
+    decision, names, values, unchanged, *, offset=DAY, planned=study.SLOTS - DAY
+):
     """Use one complete-case denominator. Integrate the random draw exactly."""
     if len(values) != len(unchanged):
         raise ValueError("Version masks differ")
@@ -258,7 +279,7 @@ def compare(decision, names, values, unchanged, *, offset=DAY, planned=study.SLO
     )
 
 
-def build(folder, primary, limits, now):
+def build(folder, primary, limits, now, *, mode="risk", tolerance=0, refresh=None):
     start, names = study.read_plan(folder)
     split = start + DAY * study.STEP
     if now < split:
@@ -309,7 +330,26 @@ def build(folder, primary, limits, now):
     # The closed campaign can be replayed indefinitely. Old metadata must not
     # authorize a new "latest" export after a whole sampling interval has passed.
     current = samples[-1] if now <= start + len(rows) * study.STEP else {}
+    refreshed = None
+    if refresh is not None:
+        check, scores, results = tickets.rescore(refresh)
+        if tickets.stamp(check["at"]) > now or not {r["model"] for r in results} <= set(
+            names
+        ):
+            raise ValueError("Refresh outside campaign scope")
+        # Use only rechecked scores in the latest window. Never fall back to
+        # a prior run for a model with missing usage or a changed deployment.
+        fresh = Catalog.model_validate(check["catalog"])
+        catalog = catalog.model_copy(
+            update={"models": {**catalog.models, **fresh.models}}
+        )
+        refreshed = dict(at=check["at"], count=30 * len(results), verified=len(scores))
     latest = snapshot(names, rows[-DAY:], current, catalog, scores, now)
+    preferences = {m: decide(latest, primary, limits, m, tolerance) for m in MODES}
+    options = {
+        m: dict(choice=d["choice"], exportable=d["config"] is not None)
+        for m, d in preferences.items()
+    }
     return dict(
         schema="taoshield.advisor.v1",
         exploratory=True,
@@ -322,8 +362,13 @@ def build(folder, primary, limits, now):
         missed=report["missed"],
         catalog_at=catalog.captured_at.isoformat(),
         last_sample=times[-1],
+        current_available=bool(current),
         selection=frozen,
-        latest=decide(latest, primary, limits),
+        refresh=refreshed,
+        mode=mode,
+        tolerance_pp=tolerance,
+        options=options,
+        latest=preferences[mode],
         experiment=experiment,
     ), dict(selection=day1, latest=latest)
 
@@ -409,6 +454,20 @@ def arguments(p):
     p.add_argument("--campaign", type=Path, default=Path("output/watch72"))
     p.add_argument("--primary", default=study.PRIMARY)
     p.add_argument(
+        "--mode", choices=MODES, default="risk", help="Latest-window recommendation"
+    )
+    p.add_argument(
+        "--tolerance-pp",
+        type=int,
+        default=0,
+        help="Balanced mode allows this many extra overlap percentage points (0–100)",
+    )
+    p.add_argument(
+        "--refresh",
+        type=Path,
+        help="Re-score a completed local ticket batch for the latest window only",
+    )
+    p.add_argument(
         "--budget",
         default=DEFAULT_BUDGET,
         help="USD per fallback at 1000 input + 200 output tokens",
@@ -446,6 +505,13 @@ def main(args):
         print("Keep the report separate from the campaign.")
         return 2
     try:
+        if args.refresh and (
+            out.is_relative_to(args.refresh.resolve())
+            or args.refresh.resolve().is_relative_to(out)
+        ):
+            raise ValueError("Keep ticket evidence separate from reports")
+        if args.window == "selection" and args.export and args.mode != "risk":
+            raise ValueError("Historical replay uses the frozen risk rule")
         limits = Limits(
             budget=args.budget,
             p95=args.p95,
@@ -455,6 +521,10 @@ def main(args):
         if args.export and (
             args.follow
             or args.export.resolve().is_relative_to(folder)
+            or (
+                args.refresh
+                and args.export.resolve().is_relative_to(args.refresh.resolve())
+            )
             or args.export.exists()
             or args.export.suffix.lower() != ".json"
             or args.export.resolve() == out / "report.json"
@@ -477,7 +547,15 @@ def main(args):
                     files,
                 )
                 if previous != signature:
-                    result, views = build(folder, args.primary, limits, now)
+                    result, views = build(
+                        folder,
+                        args.primary,
+                        limits,
+                        now,
+                        mode=args.mode,
+                        tolerance=args.tolerance_pp,
+                        refresh=args.refresh,
+                    )
                     if previous and (out / "report.json").exists():
                         saved = json.loads((out / "report.json").read_bytes())
                         if saved["selection"] != result["selection"]:
@@ -492,6 +570,8 @@ def main(args):
                                 final=result["final"],
                                 frozen=result["selection"]["choice"],
                                 latest=result["latest"]["choice"],
+                                mode=args.mode,
+                                options=result["options"],
                                 matched=exp["matched"],
                                 slots=exp["slots"],
                                 stable=exp["stable"],

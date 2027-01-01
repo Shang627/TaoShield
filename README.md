@@ -8,6 +8,8 @@ Choose a primary, set a fallback budget, ticket P95, accuracy and coverage limit
 
 After the first 24 hours of a local watch72 campaign, run `python -m taoshield advisor` and open `output/v08/advisor/index.html`. The offline page separates the historical replay from the latest evidence. [Method, config export and limitations](docs/v08.md).
 
+For a completed local ticket refresh, run `python -m taoshield advisor --refresh output/v08/refresh --mode balanced --out output/v08/modes`. Open `output/v08/modes/index.html` to compare Lowest risk, Balanced and Lowest cost. The default balanced allowance is zero percentage points.
+
 ### v0.7 · Subnet Router and the 72-hour study
 
 The [dedicated GitHub Action](actions/subnet-router/action.yml) resolves the first Chutes retry from catalog order. Start with an advisory check and inspect the downloadable report. [Pilot kit and live configuration](docs/v07.md).

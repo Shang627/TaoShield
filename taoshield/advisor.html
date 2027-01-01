@@ -29,11 +29,18 @@ details summary{cursor:pointer;font-weight:650}details p,footer{font-size:14px}.
 footer{padding:10px 0}a{color:var(--mint)}[hidden]{display:none!important}
 @media(max-width:920px){.filters{grid-template-columns:1fr 1fr}.filters label:first-child{grid-column:1/-1}.two{grid-template-columns:1fr;gap:0}.cards{grid-template-columns:1fr 1fr}.strip{gap:1px}}
 @media(max-width:560px){section,details{padding:16px 14px}main{padding-top:20px}header{gap:6px}.cards{gap:7px}.cards figure{padding:10px}.cards strong{font-size:25px}.cards h3{font-size:14px}nav button{font-size:13px;padding:9px 8px}nav{gap:5px}.answer h2{font-size:26px}.buttons button{font-size:13px}.filters{gap:10px}input,select{padding:8px;font-size:14px}.row h2{font-size:21px}body{font-size:14px}}
+.modes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-bottom:12px}
+.modes button{text-align:left;display:grid;gap:4px;padding:15px 18px;border-radius:13px;background:#0e1a24;border-color:var(--line);overflow-wrap:anywhere}
+.modes button[aria-pressed=true]{background:linear-gradient(115deg,#153b38,#10252b);color:#fff;border-color:var(--mint);font-weight:400}
+.modes button:hover{border-color:var(--mint)}.modes b{font-size:19px;line-height:1.27}.modes small{font-variant-numeric:tabular-nums}
+.modes button[aria-pressed=true] .tag:after{content:"  ✓"}.modes button[aria-pressed=false] .tag{color:var(--soft)}
+.tune{margin:0 0 16px;gap:4px 14px;justify-content:flex-start}.tune input{margin:0 6px;width:75px;padding:6px 8px}
+@media(max-width:760px){.modes{grid-template-columns:1fr;gap:7px}.modes button{padding:11px 14px;gap:3px}.modes b{font-size:16px}.modes small{font-size:12px}}
 </style>
 <header><div class="logo"><svg viewBox="0 0 36 40" fill="none" stroke="#73e4c7" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.8"><path d="M18 2 33 8v10q0 12-15 20Q3 30 3 18V8Z"/><path d="m10 18 6 6 10-12"/></svg>TaoShield <small>v0.8 · SN64</small></div><div class="line" style="margin:0"><small id="stamp"></small><span class="badge" id="phase"></span></div></header>
 <main>
 <div class="row"><div><h1>Fallback Advisor</h1><p>Find a backup that meets your ticket requirements and shares fewer visible miners.</p></div><button id="saveReport">Download study ↓</button></div>
-<nav aria-label="Choose a view"><button data-page="selection">Day 1 replay</button><button data-page="latest">Latest 24 h</button><button data-page="experiment">4 strategies</button></nav>
+<nav aria-label="Choose a view"><button data-page="latest">Latest 24 h</button><button data-page="selection">Day 1 replay</button><button data-page="experiment">Original study</button></nav>
 <div id="advisor">
 <section>
 <div class="row"><div><div id="when" class="tag"></div><p id="scope"></p></div><button id="reset">Reset limits</button></div>
@@ -46,9 +53,18 @@ footer{padding:10px 0}a{color:var(--mint)}[hidden]{display:none!important}
 </div>
 <small>1,000 input + 200 output tokens · 30 tickets per measured model · 10 s deadline · $0.0006 mean ticket cap · 168 h evidence limit</small>
 </section>
+<div id="preferences">
+<div class="modes" role="group" aria-label="Recommendation mode">
+<button data-mode="risk" aria-pressed="false">Lowest risk</button>
+<button data-mode="balanced" aria-pressed="false">Balanced</button>
+<button data-mode="cost" aria-pressed="false">Lowest cost</button>
+</div>
+<div class="line tune"><label for="tolerance">Balanced allowance <input type="number" id="tolerance" min="0" max="100" required value="0"> pp</label>
+<small id="modeHelp"></small></div>
+</div>
 <div id="advice" aria-live="polite"></div>
 <details><summary>How the ranking and export work</summary>
-<p>Only candidates with compatible recorded capabilities, a matching deployment and benchmark version, sufficient coverage and passing price, latency and accuracy qualify. We order these by overlap frequency, frequency at or above 80%, mean concentration, then coverage, cost, P95 and model ID. An unknown reading never counts as zero.</p>
+<p>All modes require compatible capabilities, a matching deployment and benchmark version, sufficient coverage and passing price, latency and accuracy. Lowest risk ranks by overlap frequency, frequency at or above 80%, mean concentration, then coverage, price, P95 and model ID. Lowest cost sorts by price, breaking ties by risk rank. Balanced finds the lowest price within the allowed number of percentage points above the lowest overlap frequency. Zero allows only a tie. An unknown reading never counts as zero.</p>
 <p>We check ticket performance for the backup. The primary is the requested model. Export also requires zero visible overlap in the last slot. The downloaded file is an ordered TaoShield configuration for review. Recheck the current catalog, task prompt, version and quality before release. The file does not change a router.</p>
 <p id="capDate"></p></details>
 </div>
@@ -64,7 +80,16 @@ const utc=x=>x.slice(0,16).replace('T',' ')+' UTC';
 const pct=x=>x==null?'Unknown':Number(x.toFixed(2))+'%';
 const usd=x=>x==null?'Unknown':'$'+Number(x).toFixed(10).replace(/0+$/,'').replace(/\.$/,'');
 const bar=(n,cl)=>'<div class="meter '+cl+'"><div style="width:'+n+'%"></div></div>';
-let view='selection',draft=null;
+let view=R.refresh||R.mode!=='risk'?'latest':'selection',draft=null,mode=R.mode;
+const labels={risk:'Lowest risk',balanced:'Balanced',cost:'Lowest cost'};
+const modes=[...document.querySelectorAll('[data-mode]')];
+function modeCards(picks){
+ for(const b of modes){
+  const m=b.dataset.mode,r=picks[m];
+  b.setAttribute('aria-pressed',m===mode);
+  b.innerHTML='<span class="tag">'+labels[m]+'</span><b>'+(r?short(r.name):'No match')+'</b><small>'+(r?pct(r.shared_pct)+' overlap · '+usd(r.cost)+' / call · '+r.test.p95+' ms':'Check requirements')+'</small>';
+ }
+}
 function save(data,name){
  const url=URL.createObjectURL(new Blob([JSON.stringify(data,null,2)],{type:'application/json'}));
  const a=document.createElement('a');a.href=url;a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(url),1000)
@@ -72,6 +97,7 @@ function save(data,name){
 function table(headers,body){return '<div class="table" tabindex="0"><table><thead><tr>'+headers.map(h=>'<th>'+h+'</th>').join('')+'</tr></thead><tbody>'+body+'</tbody></table></div>'}
 function tr(cells){return '<tr>'+cells.map(x=>'<td>'+x+'</td>').join('')+'</tr>'}
 function reset(){
+ mode=R.mode;$('tolerance').value=R.tolerance_pp;
  $('model').value=R.selection.primary;
  for(const [k,v] of Object.entries(R.selection.limits))$(k).value=v;
  if(view!=='experiment')draw()
@@ -80,8 +106,12 @@ function draw(){
  draft=null;
  const current=DATA.views[view],primary=$('model').value,rows=current.matrix[primary];
  $('when').textContent=(view==='selection'?'Historical decision · ':'Latest observation window · ')+utc(current.at);
- $('scope').textContent=view==='selection'?'Only the first 96 slots inform this replay. Changing limits here leaves the four-strategy study fixed.':'Uses the last 96 slots in this file. Refresh the generated page to see new observations.';
+ $('preferences').hidden=view!=='latest';
+ $('tolerance').disabled=view!=='latest';
+ $('scope').textContent=view==='selection'?'Only the first 96 slots and benchmarks available then inform this replay. The original study stays fixed.':(R.refresh?R.refresh.count+' local requests · '+R.refresh.verified+' verified benchmarks · '+utc(R.refresh.at)+' · ':'')+'Last 96 slots. Reload this file for updated observations.';
+ if(!$('tolerance').validity.valid){modeCards({});$('modeHelp').textContent='';$('advice').innerHTML='<section class="warm">Use a whole allowance from 0 to 100 percentage points.</section>';return}
  if([...document.querySelectorAll('input')].some(x=>!x.validity.valid)||!/^(?:\d{1,6}(?:\.\d{0,16})?|\.\d{1,16})$/.test($('budget').value)){
+   modeCards({});$('modeHelp').textContent='';
    $('advice').innerHTML='<section class="warm">Enter a nonnegative budget with up to 16 decimal places, a positive whole P95 and whole percentages from 1 to 100.</section>';return
  }
  const B=$('budget').valueAsNumber,P=$('p95').valueAsNumber,A=$('accuracy').valueAsNumber,C=$('coverage').valueAsNumber;
@@ -93,33 +123,45 @@ function draw(){
    if(t&&t.passed*100<A*t.n)why.push('Low accuracy');
    return {...r,why}
  });
- const ok=all.filter(r=>!r.why.length),bad=all.filter(r=>r.why.length),best=ok[0],list=ok.concat(bad);
+ const ok=all.filter(r=>!r.why.length),bad=all.filter(r=>r.why.length),risk=ok[0],tol=$('tolerance').valueAsNumber;
+ const byPrice=[...ok].sort((a,b)=>Number(a.cost)-Number(b.cost));
+ const near=byPrice.filter(r=>100*(r.shared*risk.valid-risk.shared*r.valid)<=tol*r.valid*risk.valid);
+ const picks={risk,balanced:near[0],cost:byPrice[0]},active=view==='latest'?mode:'risk';
+ const ordered=active==='risk'?ok:active==='cost'?byPrice:near.concat(ok.filter(r=>!near.includes(r)));
+ const best=ordered[0],list=ordered.concat(bad);
+ modeCards(picks);
+ $('modeHelp').textContent='Choose the cheapest backup within '+tol+' percentage points of the lowest overlap'+(risk?' ('+pct(risk.shared_pct)+').':'.');
  if(best&&best.last_pct===0){
    draft=structuredClone(DATA.base);draft.model=primary+','+best.name;draft.budget_usd=$('budget').value;
    draft.policy.max_p95_ms=P;draft.policy.min_pass_pct=A
  }
- const reason=best?(best.last_pct===0?'Last slot cleared the zero-overlap rule. Recheck before use.':best.last_pct==null?'Last slot unknown. Export paused.':'Last slot exceeds the zero-overlap limit. Export paused.'):'No backup meets every requirement. Export paused.';
+ const reason=view==='latest'&&!R.current_available?'The latest observation is pending, missing or stale. Reload after the next update. Export paused.':best?(best.last_pct===0?'Last slot cleared the zero-overlap rule. Recheck before use.':best.last_pct==null?'Last slot unknown. Export paused.':'Last slot exceeds the zero-overlap limit. Export paused.'):'No backup meets every requirement. Export paused.';
  const mismatch=all.filter(r=>r.quality==='Version mismatch').length;
- const cheapest=[...ok].sort((a,b)=>Number(a.cost)-Number(b.cost))[0];
- const trade=best&&cheapest!==best&&Number(cheapest.cost)>0?
+ const cheapest=byPrice[0];
+ const delta=best?best.test.p95-risk.test.p95:0;
+ const trade=best&&risk!==best&&Number(risk.cost)>0?
+   '<p>Versus '+short(risk.name)+', this saves '+(100*(1-Number(best.cost)/Number(risk.cost))).toFixed(1)+'% per call. '+
+   (risk.shared===0&&best.shared===0?'Neither pair shared a visible miner. ':risk.shared*best.valid===best.shared*risk.valid?'Overlap is unchanged. ':'Overlap rises from '+pct(risk.shared_pct)+' to '+pct(best.shared_pct)+'. ')+
+   (delta?'P95 is '+Math.abs(delta)+' ms '+(delta>0?'slower':'faster')+'.':'P95 is unchanged.')+'</p>':best&&cheapest!==best&&Number(cheapest.cost)>0?
    '<p>Versus '+short(cheapest.name)+', this costs '+(best.cost/cheapest.cost).toFixed(2)+'× as much per backup call. P95 changes from '+cheapest.test.p95+' to '+best.test.p95+' ms.</p>':'';
  const t=best?.test;
  const html='<div class="two"><section class="answer"><div class="tag">'+(draft?'Review candidate':best?'Ranking only':'Insufficient evidence or limits')+'</div><h2>'+(best?short(best.name):'No eligible fallback')+'</h2>'+
  (best?'<code>'+esc(best.name)+'</code><p>'+best.shared+' of '+best.valid+' valid checks shared a miner. '+t.passed+'/'+t.n+' tickets passed on time at '+t.p95+' ms P95.</p>':'<p>'+mismatch+' version mismatches · '+all.filter(r=>r.quality==='No benchmark').length+' without ticket tests. Review the reasons below.</p>')+
- '<p class="'+(draft?'green':'warm')+'">'+reason+'</p><div class="buttons"><button class="primary" id="export" '+(draft?'':'disabled')+'>Download '+(view==='selection'?'replay ':'')+'config ↓</button><button id="results">Compare strategies →</button></div></section>'+
+ '<p class="'+(draft?'green':'warm')+'">'+reason+'</p><div class="buttons"><button class="primary" id="export" '+(draft?'':'disabled')+'>Download '+(view==='selection'?'replay ':'')+'config ↓</button><button id="results">Original study →</button></div></section>'+
  '<section><div class="tag">Decision evidence</div><div class="line"><span>Eligible backups</span><b>'+ok.length+' / '+all.length+'</b></div>'+bar(ok.length/all.length*100,'green')+
  (best?'<div class="line"><span>Overlap frequency</span><b>'+pct(best.shared_pct)+'</b></div>'+bar(best.shared_pct,'warm')+'<div class="line"><span>Coverage</span><b>'+best.valid+' / 96</b></div><div class="line"><span>Estimated backup cost</span><b>'+usd(best.cost)+'</b></div>'+trade:
  '<p>Check the model version before reusing a ticket benchmark. A version change requires fresh evidence. Low coverage and missing readings cannot establish safety.</p>')+'</section></div>';
  const body=list.map((r,i)=>tr(['<b>'+(i<ok.length?(i+1)+' · ':'')+short(r.name)+'</b><code>'+esc(r.name)+'</code>',r.valid+'/96',pct(r.shared_pct),pct(r.high_pct),usd(r.cost),r.test?r.test.p95+' ms':'—',r.test?r.test.passed+'/'+r.test.n:'—','<span class="'+(r.why.length?'warm':'green')+'">'+(r.why.join(' · ')||'Eligible')+'</span>'])).join('');
  $('advice').innerHTML=html+'<section><div class="row"><h2>Candidate evidence</h2><small>Eligible models first · '+bad.length+' excluded</small></div><p>Overlap counts any shared identity. High counts readings at or above 80% concentration. Both use valid slots only.</p>'+
  table(['Backup','Valid','Overlap','High','USD / call','P95','Correct','Decision'],body)+'</section>';
- $('export').onclick=()=>{if(draft)save(draft,'TaoShield-'+view+'.json')};
+ $('export').onclick=()=>{if(draft)save(draft,'TaoShield-'+(view==='latest'?mode:view)+'.json')};
  $('results').onclick=()=>show('experiment')
 }
 function comparison(){
  const s=R.selection,limits=s.limits;
  const head='<section><div class="row"><div><div class="tag">Exploratory backtest · '+(R.final?'window closed':'interim')+'</div><h2>One decision, four selection rules</h2></div><span class="badge">'+E.matched+' matched / '+E.slots+' elapsed</span></div>'+
  '<p>'+esc(s.primary)+' · First 24 h for selection · Next 48 h for evaluation · '+E.slots+' / 192 evaluation slots elapsed.</p>'+
+ '<p>Only evidence available on day one is used for selection. Later ticket measurements and mode changes do not affect these results.</p>'+
  '<p>Frozen at '+utc(R.cutoff)+' · '+s.eligible.length+' eligible backups · '+usd(limits.budget)+' cap · P95 ≤ '+limits.p95+' ms · ≥ '+limits.accuracy+'% correct · ≥ '+limits.coverage+'% coverage</p>';
  if(!E.results.length){$('comparison').innerHTML=head+'<p>No common feasible pool. No comparison is available.</p></section>';return}
  const cards=E.results.map((r,i)=>'<figure><h3>'+r.strategy+'</h3><small>'+(i?short(r.models[0]):'Exact expectation')+'</small><strong>'+pct(r.shared_pct)+'</strong>'+bar(r.shared_pct||0,i===3?'green':'warm')+'<small>'+ (r.shared_expected==null?'No matched data':r.shared_expected+' / '+E.matched+' shared'+(i?'':' expected'))+'</small></figure>').join('');
@@ -139,11 +181,12 @@ function show(name){
  if(name==='experiment')comparison();else draw()
 }
 $('stamp').textContent=utc(R.as_of);$('phase').textContent=(R.final?'Closed':'Interim')+' · '+R.recorded+'/288';
-$('capDate').textContent='Capability metadata comes from the packaged catalog of '+utc(R.catalog_at)+'. Prices and versions use the decision window. Last sample in the study: '+(R.last_sample?utc(R.last_sample):'unknown')+'.';
+$('capDate').textContent='The packaged catalog is dated '+utc(R.catalog_at)+'. '+(R.refresh?'The latest window also uses refreshed capabilities for the tested pool at '+utc(R.refresh.at)+'. ':'')+'Prices and versions use the decision window. The last sample in the study was '+(R.last_sample?utc(R.last_sample):'unavailable')+'.';
 for(const n of Object.keys(DATA.views.selection.matrix))$('model').add(new Option(n,n));
 for(const el of document.querySelectorAll('input,select'))el.addEventListener('input',draw);
 for(const b of document.querySelectorAll('nav button'))b.onclick=()=>show(b.dataset.page);
+for(const b of modes)b.onclick=()=>{mode=b.dataset.mode;draw()};
 $('reset').onclick=reset;$('saveReport').onclick=()=>save(R,'TaoShield-advisor-study.json');
-reset();show('selection');
+reset();show(view);
 </script>
 </html>
