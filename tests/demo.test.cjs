@@ -3,6 +3,20 @@ const assert = require('node:assert/strict');
 const {readFileSync} = require('node:fs');
 const {join} = require('node:path');
 const vm = require('node:vm');
+
+test('public Advisor includes only aggregate results and separates post-selection evidence',()=>{
+  const page=readFileSync(join(__dirname,'..','demo','advisor.html'),'utf8');
+  const data=JSON.parse(page.match(/const DATA=(.*), R=DATA\.report,/)[1]);
+  const {experiment,forward,quality,options}=data.report;
+  assert.deepEqual([experiment.matched,experiment.stable,experiment.excluded],[139,61,41]);
+  assert.deepEqual(experiment.results.map(r=>r.shared_pct),[74.02,100,95.68,0]);
+  assert.deepEqual([forward.matched,forward.planned],[4,12]);
+  assert.equal(quality.reduce((n,t)=>n+t.passed,0),261);
+  assert.equal(quality.length,9);
+  assert.match(options.balanced.choice,/DeepSeek/);
+  assert.equal(options.cost.exportable,false);
+  assert.doesNotMatch(JSON.stringify(data),/miner_hotkey|chute_id|instance_id|observations|owners|bearer |cpk_|[\da-f]{8}-(?:[\da-f]{4}-){3}[\da-f]{12}/i);
+});
 const bundle = ['records', 'engine'].map(name => readFileSync(join(__dirname, '..', 'demo', name + '.js'), 'utf8')).join('\n');
 const {D, INK, GLM, QWEN, parse, pack, pair, audit, survivors, timeline, assess} =
   vm.runInNewContext(bundle + '\n({D:RECORDS,INK,GLM,QWEN,parse,pack,pair,audit,survivors,timeline,assess})');

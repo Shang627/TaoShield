@@ -4,7 +4,11 @@
 
 ### v0.8 · Fallback Advisor
 
-Choose a primary, set a fallback budget, ticket P95, accuracy and coverage limits, then inspect why each candidate qualifies or fails. Compare the recommendation with uniform random, lowest price and lowest P95 on the same future slots.
+[Try the English Advisor](https://shang627.github.io/TaoShield/advisor.html) · [Compare four strategies](https://shang627.github.io/TaoShield/advisor.html#strategies) · [Run the demo offline](demo/advisor.html)
+
+Choose a primary and set a budget, P95, accuracy and coverage limits. Switch between **Lowest risk**, **Balanced** and **Lowest cost** to see why the recommendation changes. A missing or shared last observation blocks configuration export.
+
+Nine backups completed 270 real Chutes requests on synthetic tickets. In a retrospective replay, the cheapest choice shared a visible miner with Inkling in 139 of 139 matched slots. GLM and DeepSeek each shared none. The replay uses later quality measurements. The demo separates subsequent observations and includes a same-version check. Visible overlap cannot establish outage probability.
 
 After the first 24 hours of a local watch72 campaign, run `python -m taoshield advisor` and open `output/v08/advisor/index.html`. The offline page separates the historical replay from the latest evidence. [Method, config export and limitations](docs/v08.md).
 

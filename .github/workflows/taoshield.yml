@@ -58,7 +58,7 @@ jobs:
       - name: Test routing and policy
         run: |
           python -m pip install -e '.[test]'
-          python -m pytest -q tests evaluation/test_run90.py
+          python -m pytest -q tests evaluation
           python scripts/quickstart.py
           node --test tests/demo.test.cjs
       - name: Verify the historical block
