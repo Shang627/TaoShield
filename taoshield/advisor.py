@@ -199,7 +199,7 @@ def allocations(decision):
     }
 
 
-def compare(decision, names, values, unchanged):
+def compare(decision, names, values, unchanged, *, offset=DAY, planned=study.SLOTS - DAY):
     """Use one complete-case denominator. Integrate the random draw exactly."""
     if len(values) != len(unchanged):
         raise ValueError("Version masks differ")
@@ -241,14 +241,14 @@ def compare(decision, names, values, unchanged):
         )
     return dict(
         slots=len(values),
-        planned=study.SLOTS - DAY,
+        planned=planned,
         matched=len(ok),
         excluded=len(values) - len(ok),
         stable=len(stable),
         results=results,
         observations=[
             dict(
-                slot=DAY + i,
+                slot=offset + i,
                 matched=bool(row) and None not in row.values(),
                 same_version=unchanged[i],
                 common_pct=row,
