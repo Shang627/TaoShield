@@ -29,7 +29,8 @@ function method(){
  modal('Reading the evidence',`<p>All calculations run in your browser. Model strings stay here. No prompts or API keys are needed.</p>
  <h3>Shared concentration</h3><p>For each miner hotkey, take the smaller of its two shares of active, verified instances. Use the largest of those values. 5/5 and 9/10 gives 90%. Miner labels are pseudonyms. They do not identify hardware, traffic share or uptime.</p>
  <h3>Different recordings</h3><p>PR #1 used public data from ${date(D.pr.utc)}. The 20-model snapshot comes from the opening round of a separate 72-hour study on ${date(D.watch.utc)}. It does not refresh automatically. The historical chart uses 25 hourly snapshots from Dec 26–27 UTC.</p>
- <h3>Real responses, synthetic tickets</h3><p>Four models handled the same 30 tickets in two batches. A ticket must match all three expected JSON fields within 10 seconds. P95 is the 29th fastest of 30 attempts. Mean costs use rounded Chutes totals. Live CI rechecks deployment, version and age, while this site preserves the recorded results.</p>
+ <h3>Real responses, synthetic tickets</h3><p>Four models handled the original 120 requests. The separate v0.8 refresh tested nine backups on the same 30 tickets each. A ticket must match all three expected JSON fields within 10 seconds. P95 is the 29th fastest of 30 attempts. Advisor uses token counts and catalog rates. Live CI separately checks deployment, version and age against its packaged evidence.</p>
+ <p><a href="./advisor.html#strategies" class="link">Review all four selection rules →</a></p>
  <div class="row">${ext(pr,'PR #1')} ${ext(source.replace('/tree/','/blob/')+'/QUALITY.md','Test method')} ${ext(run,'Quality run')}</div>`);
 }
 function draw(){

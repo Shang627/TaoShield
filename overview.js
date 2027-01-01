@@ -47,10 +47,14 @@ function home(){
  const h=timeline(), valid=h.filter(t=>t.valid), lost=valid.filter(t=>t.beforeLoss).length;
  return `<section class="hero"><div class="heroCopy"><div class="eyebrow"><i></i>Bittensor SN64 <span>/</span> Chutes</div>
  <h1>Two models.<br><em>One shared miner.</em></h1>
- <p>Check your Chutes fallback before merge. Track shared miner risk after release and see how a catalog change affects retries.</p>
- <div class="actions">${button('demo',icon('play')+'Run interactive demo','btn primary')}<a class="btn plain" href="./watch.html">Watch 90s video</a></div>
+ <p>Choose a Chutes backup by shared miner risk, price and latency. Compare nine candidates tested on 270 real inference requests.</p>
+ <div class="actions"><a href="./advisor.html" class="btn primary">${icon('layers')}Try Fallback Advisor</a><a class="btn plain" href="./advisor.html#strategies">Compare 4 strategies →</a></div>
  <div class="privacy">${icon('lock')} Recorded data · No API key or paid calls</div></div>
  <div class="panel diagram" id="topology" aria-live="polite">${topology()}</div></section>
+ <section class="panel v8trial"><div><div class="eyebrow">v0.8 · Historical replay</div><h2>Which backup shared miners with Inkling?</h2>
+ <p>Gemma, the cheapest choice, shared a visible miner with Inkling in 139 of 139 matched slots. GLM and DeepSeek shared none. This replay applies later ticket measurements to historical observations.</p></div>
+ <a class="btn" href="./advisor.html#strategies">Inspect results →</a></section>
+ <div class="v8tools">${button('demo',icon('play')+'Replay PR #1','link')}<a class="link" href="./watch.html">Watch the v0.6 walkthrough · 90s</a></div>
  ${reportPreview()}
  ${independentTrial()}
  ${studyPreview()}
@@ -61,7 +65,7 @@ function home(){
  <a class="card" href="#simulator"><div class="row">${icon('layers')}<h3>Simulated pool loss</h3>${icon('arrow')}</div>
  <strong>${lost}<small> / ${valid.length}</small> <span>→</span> <em>0</em><small> / ${valid.length}</small></strong><div class="ticks">${h.map(t=>`<i class="${!t.valid?'':t.beforeLoss?'amberFill':'greenFill'}"></i>`).join('')}</div><p>Hourly samples with no instances left</p></a>
  <a class="card" href="#benchmarks"><div class="row">${icon('pulse')}<h3>Inference benchmarks</h3>${icon('arrow')}</div>
- <strong>120 <small>requests</small></strong><div class="bar"><b style="width:95%"></b></div><p>114 on-time matches · 4 models × 30 tickets</p></a>
+ <strong>120 <small>earlier requests</small></strong><div class="bar"><b style="width:95%"></b></div><p>Original CI benchmark · 4 models × 30 tickets</p></a>
  </div></section>
  <div class="panel story"><div class="row"><div><div class="eyebrow">Pull request #1</div><h2>From blocked to clear</h2></div>${ext(pr,'Inspect the change')}</div>
  <p>One identity covered all 5 Inkling instances and 9 of 10 Qwen instances. Swapping Qwen for GLM removed the visible overlap, within the same $0.00118 per-request budget.</p>
