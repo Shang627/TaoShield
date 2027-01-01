@@ -3,6 +3,7 @@
 import argparse
 from datetime import datetime
 from html import escape
+from itertools import combinations
 import json
 import time
 
@@ -158,9 +159,19 @@ def evaluate(folder, campaign, now):
     models = [PRIMARY, *[r["model"] for r in table]]
     if not set(models) <= set(names):
         raise ValueError("Model outside campaign")
+    # watch72 stores all 190 pairs in campaign order. The public postflight
+    # catalog intentionally contains only the tested subset, in a different order.
+    indices = {frozenset(pair): i for i, pair in enumerate(combinations(names, 2))}
+    scope_models = [n for n in models if n in catalog.models]
+    columns = [indices[frozenset(pair)] for pair in combinations(scope_models, 2)]
+
+    def project(rows):
+        return [[row[i] for i in columns] for row in rows]
 
     def run(history, validation, first, planned):
-        snap = a.snapshot(names, history, boundary, catalog, scores, decision)
+        snap = a.snapshot(
+            scope_models, project(history), boundary, catalog, scores, decision
+        )
         pick = a.decide(snap, PRIMARY, a.Limits())
         pick["ranking"] = [r for r in pick["ranking"] if r["name"] in models]
         for row in pick["ranking"]:
@@ -176,7 +187,9 @@ def evaluate(folder, campaign, now):
             )
             for i in range(first, first + len(validation))
         ]
-        exp = a.compare(pick, names, validation, mask, offset=first, planned=planned)
+        exp = a.compare(
+            pick, scope_models, project(validation), mask, offset=first, planned=planned
+        )
         return dict(selection=pick, experiment=exp)
 
     return dict(
@@ -275,9 +288,40 @@ def publish(out, data):
             ],
             key + ".csv",
         )
+        start = stamp(data["end"]) - study.SLOTS * study.STEP
+        matched = [s for s in e["observations"] if s["matched"]]
+        atomic_write(
+            out / (key + "-matched.csv"),
+            study.csv_text(
+                ["slot", "scheduled_utc", "same_version", *p["eligible"]],
+                (
+                    [
+                        s["slot"],
+                        study.iso(start + s["slot"] * study.STEP),
+                        s["same_version"],
+                        *[s["common_pct"][n] for n in p["eligible"]],
+                    ]
+                    for s in matched
+                ),
+            ),
+        )
+        html += f'<p><a style="color:#74e9c2" href="{key}-matched.csv">Matched slots (CSV)</a> · <a style="color:#74e9c2" href="{key}.csv">Strategy metrics (CSV)</a></p>'
         html += "<h3>Eligibility and selection history</h3>"
+
+        def shared_count(row):
+            if not matched or row["name"] not in p["eligible"]:
+                return None
+            return sum(s["common_pct"][row["name"]] > 0 for s in matched)
+
         html += table(
-            ["Backup", "Valid / 96", "Shared %", "Estimated USD", "Decision"],
+            [
+                "Backup",
+                "Valid / 96",
+                "History shared %",
+                "Estimated USD",
+                "Decision",
+                "Matched slots with overlap",
+            ],
             [
                 [
                     r["name"],
@@ -285,6 +329,7 @@ def publish(out, data):
                     r["shared_pct"],
                     r["cost"],
                     ", ".join(r["reasons"]) or "Eligible",
+                    shared_count(r),
                 ]
                 for r in p["ranking"]
             ],

@@ -105,13 +105,18 @@ def test_denied_does_not_retry(sample, monkeypatch):
     assert not (dest / "completed.json").exists()
 
 
-def test_forward_boundary(sample, monkeypatch):
+@pytest.mark.parametrize("subset", [False, True])
+def test_forward_boundary(sample, monkeypatch, subset):
     dest, names = sample
     b.execute("dummy_token", names, Decimal(".35"))
     post, scores, table = r.rescore(dest)
     now = r.stamp(post["at"])
     start = int(now) - 100 * 900 - 60
-    monkeypatch.setattr(r.study, "read_plan", lambda _: (start, [b.PRIMARY, *names]))
+    order = [b.PRIMARY, *names]
+    if subset:
+        # The full campaign contains additional models and uses its own order.
+        order = [names[1], "absent/from-test", b.PRIMARY, names[0]]
+    monkeypatch.setattr(r.study, "read_plan", lambda _: (start, order))
 
     def analyze(folder, epoch, models, at, on_sample):
         data = []
@@ -124,7 +129,14 @@ def test_forward_boundary(sample, monkeypatch):
                 observations={n: dict(started_at=stamp, version="v1") for n in models},
             )
             on_sample(i, sample)
-            data.append([0, 90, 0] if i < 101 else [80, 0, 0])
+            if subset:
+                data.append(
+                    [None, 90, 0, None, None, 0]
+                    if i < 101
+                    else [None, 0, 0, None, None, 80]
+                )
+            else:
+                data.append([0, 90, 0] if i < 101 else [80, 0, 0])
             times.append(stamp)
         return (
             dict(
