@@ -2,6 +2,12 @@
 
 **Catch shared miner dependencies before merge and watch the pool after release.**
 
+### v0.8 · Fallback Advisor
+
+Choose a primary, set a fallback budget, ticket P95, accuracy and coverage limits, then inspect why each candidate qualifies or fails. Compare the recommendation with uniform random, lowest price and lowest P95 on the same future slots.
+
+After the first 24 hours of a local watch72 campaign, run `python -m taoshield advisor` and open `output/v08/advisor/index.html`. The offline page separates the historical replay from the latest evidence. [Method, config export and limitations](docs/v08.md).
+
 ### v0.7 · Subnet Router and the 72-hour study
 
 The [dedicated GitHub Action](actions/subnet-router/action.yml) resolves the first Chutes retry from catalog order. Start with an advisory check and inspect the downloadable report. [Pilot kit and live configuration](docs/v07.md).
