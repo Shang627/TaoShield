@@ -1,147 +1,111 @@
 1
-00:00:00,620 --> 00:00:02,284
-Your app has a backup model.
+00:00:00,620 --> 00:00:04,245
+Two models. One miner. What happens if it goes offline?
 
 2
-00:00:02,284 --> 00:00:05,077
-What if both models depend on the same miner?
+00:00:05,149 --> 00:00:07,497
+TaoShield checks your backup on Chutes,
 
 3
-00:00:05,709 --> 00:00:08,231
-TaoShield checks for that risk on Chutes,
+00:00:07,497 --> 00:00:09,542
+Bittensor's subnet 64.
 
 4
-00:00:08,231 --> 00:00:10,315
-Bittensor’s subnet 64.
+00:00:10,447 --> 00:00:13,517
+Here, a shared miner triggered a real GitHub check.
 
 5
-00:00:10,947 --> 00:00:13,813
-One miner covered all 5 Inkling instances
+00:00:13,999 --> 00:00:17,026
+Changing the backup to GLM cleared the block.
 
 6
-00:00:13,813 --> 00:00:15,617
-and 9 of 10 for Qwen.
+00:00:17,415 --> 00:00:18,778
+Would that fix last?
 
 7
-00:00:15,932 --> 00:00:18,274
-Switching to GLM cleared the check.
+00:00:19,714 --> 00:00:22,163
+We checked twenty models every 15 minutes,
 
 8
-00:00:18,274 --> 00:00:20,111
-But would that fix hold up?
+00:00:22,163 --> 00:00:23,531
+for 72 hours.
 
 9
-00:00:20,356 --> 00:00:23,361
-TaoShield checks both pairs every 15 minutes
+00:00:24,217 --> 00:00:26,536
+All 288 checks ran.
 
 10
-00:00:23,361 --> 00:00:24,898
-using public miner data.
+00:00:26,536 --> 00:00:29,399
+31 lacked evidence for this comparison.
 
 11
-00:00:25,553 --> 00:00:27,003
-Here are all 96 checks
-
-12
-00:00:27,003 --> 00:00:28,538
-from day one of our study.
-
-13
-00:00:29,005 --> 00:00:31,610
-See these stripes? We excluded 7 checks
-
-14
-00:00:31,610 --> 00:00:33,782
-because the evidence was incomplete.
-
-15
-00:00:34,649 --> 00:00:36,994
-That leaves 89 matched observations.
-
-16
-00:00:37,567 --> 00:00:38,767
+00:00:30,616 --> 00:00:31,934
 Inkling and Qwen shared a miner
 
+12
+00:00:31,934 --> 00:00:35,564
+in 249 of the remaining checks.
+
+13
+00:00:36,390 --> 00:00:39,140
+With GLM, we saw no shared miners.
+
+14
+00:00:39,888 --> 00:00:41,593
+So how do you choose a backup?
+
+15
+00:00:42,748 --> 00:00:45,754
+We sent thirty support tickets to each of nine models.
+
+16
+00:00:46,455 --> 00:00:48,672
+All nine passed our quality threshold.
+
 17
-00:00:38,767 --> 00:00:40,616
-in 81 of them.
+00:00:49,201 --> 00:00:50,772
+Choose lowest cost. Gemma wins,
 
 18
-00:00:41,130 --> 00:00:42,569
-With GLM, we saw no overlap
+00:00:50,772 --> 00:00:53,807
+but shared capacity blocks the export.
 
 19
-00:00:42,569 --> 00:00:44,798
-in any of the 89.
+00:00:55,040 --> 00:00:58,388
+Choose lowest risk, and the Advisor picks GLM.
 
 20
-00:00:45,617 --> 00:00:47,565
-We’re measuring miner identities.
+00:00:58,964 --> 00:01:00,459
+Balanced picks DeepSeek.
 
 21
-00:00:47,565 --> 00:00:49,775
-Hardware ownership remains unknown.
+00:01:00,459 --> 00:01:04,509
+It costs about thirty percent less per call, with higher latency.
 
 22
-00:00:50,255 --> 00:00:52,792
-Now, which backup will your app actually use?
+00:01:05,398 --> 00:01:09,150
+Now compare four strategies on the same historical data.
 
 23
-00:00:53,142 --> 00:00:55,107
-We tested Subnet Router locally
+00:01:09,805 --> 00:01:12,182
+The cheapest choice always shared a miner.
 
 24
-00:00:55,107 --> 00:00:56,916
-with a simulated provider.
+00:01:12,182 --> 00:01:14,133
+The Advisor's choice never did.
 
 25
-00:00:57,794 --> 00:00:59,045
-Watch what happens when Inkling
+00:01:14,897 --> 00:01:18,821
+We also locked the choices and watched eleven more valid checks.
 
 26
-00:00:59,045 --> 00:01:01,142
-returns a model error.
+00:01:19,491 --> 00:01:22,686
+The pattern held. Shared miners signal exposure,
 
 27
-00:01:01,527 --> 00:01:03,508
-The router retries the first different model
+00:01:22,686 --> 00:01:24,331
+not the odds of an outage.
 
 28
-00:01:03,508 --> 00:01:04,768
-in the catalog.
-
-29
-00:01:05,388 --> 00:01:07,614
-The response header confirms Qwen.
-
-30
-00:01:07,614 --> 00:01:10,634
-In this test, both models rely on one miner.
-
-31
-00:01:11,078 --> 00:01:14,063
-Move GLM to the front and replay the error.
-
-32
-00:01:14,589 --> 00:01:16,684
-The header now confirms GLM.
-
-33
-00:01:16,684 --> 00:01:19,089
-Visible overlap drops to zero.
-
-34
-00:01:19,544 --> 00:01:21,164
-TaoShield flags the risk.
-
-35
-00:01:21,164 --> 00:01:23,148
-You control the routing change.
-
-36
-00:01:23,956 --> 00:01:26,062
-Try both tests in your browser.
-
-37
-00:01:26,062 --> 00:01:28,690
-No sign-up or API key required.
+00:01:25,471 --> 00:01:28,690
+Try TaoShield in your browser. No key required.

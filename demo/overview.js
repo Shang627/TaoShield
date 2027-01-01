@@ -47,14 +47,14 @@ function home(){
  const h=timeline(), valid=h.filter(t=>t.valid), lost=valid.filter(t=>t.beforeLoss).length;
  return `<section class="hero"><div class="heroCopy"><div class="eyebrow"><i></i>Bittensor SN64 <span>/</span> Chutes</div>
  <h1>Two models.<br><em>One shared miner.</em></h1>
- <p>Choose a Chutes backup by shared miner risk, price and latency. Compare nine candidates tested on 270 real inference requests.</p>
- <div class="actions"><a href="./advisor.html" class="btn primary">${icon('layers')}Try Fallback Advisor</a><a class="btn plain" href="./advisor.html#strategies">Compare 4 strategies →</a></div>
+ <p>Replay a miner failure across 72 hours of Chutes data. Compare nine backups tested on 270 real inference requests.</p>
+ <div class="actions"><a href="#failure" class="btn primary">${icon('pulse')}Open Failure Lab</a><a href="./advisor.html" class="btn">${icon('layers')}Try Fallback Advisor</a><a class="link" href="./advisor.html#strategies">Compare 4 strategies →</a></div>
  <div class="privacy">${icon('lock')} Recorded data · No API key or paid calls</div></div>
  <div class="panel diagram" id="topology" aria-live="polite">${topology()}</div></section>
  <section class="panel v8trial"><div><div class="eyebrow">v0.8 · Historical replay</div><h2>Which backup shared miners with Inkling?</h2>
  <p>Gemma, the cheapest choice, shared a visible miner with Inkling in 139 of 139 matched slots. GLM and DeepSeek shared none. This replay applies later ticket measurements to historical observations.</p></div>
  <a class="btn" href="./advisor.html#strategies">Inspect results →</a></section>
- <div class="v8tools">${button('demo',icon('play')+'Replay PR #1','link')}<a class="link" href="./watch.html">Watch the v0.6 walkthrough · 90s</a></div>
+ <div class="v8tools">${button('demo',icon('play')+'Replay PR #1','link')}<a class="link" href="./watch.html">Watch the v0.8 walkthrough · 90s</a></div>
  ${reportPreview()}
  ${independentTrial()}
  ${studyPreview()}

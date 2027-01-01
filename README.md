@@ -2,6 +2,14 @@
 
 **Catch shared miner dependencies before merge and watch the pool after release.**
 
+### v0.9 · Failure Lab
+
+Open [the offline demo](demo/index.html#failure) and select **Failure Lab**. Simulate a miner exit, restore the snapshot and compare four backup rules across identical removals.
+
+Removing the largest Inkling miner from each matched snapshot left both Inkling and Qwen empty in 38 of 257 slots. Pairing Inkling with GLM left zero such slots. These are simulated instance counts. All four strategies tied on full losses in the small follow-up under the same scenario.
+
+[Methods and limitations](docs/v09.md) · [28 results](docs/v09-results.csv) · Recompute offline with `python scripts/build_failure.py --from-demo`.
+
 ### v0.8 · Fallback Advisor
 
 [Try the English Advisor](https://shang627.github.io/TaoShield/advisor.html) · [Compare four strategies](https://shang627.github.io/TaoShield/advisor.html#strategies) · [Run the demo offline](demo/advisor.html)

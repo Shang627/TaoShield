@@ -27,7 +27,7 @@ def rescore(folder):
     return tickets.rescore(folder)
 
 
-def evaluate(folder, campaign, now):
+def evaluate(folder, campaign, now, *, samples_out=None):
     after, scores, table = rescore(folder)
     decision = stamp(after["at"])
     start, names = study.read_plan(campaign)
@@ -40,6 +40,8 @@ def evaluate(folder, campaign, now):
         samples[i] = s
 
     report, times, values = study.analyze(campaign, start, names, now, on_sample=retain)
+    if samples_out is not None:
+        samples_out.clear()
     for i, s in samples.items():
         if stamp(s["finished"]) < stamp(times[i]) or any(
             stamp(o["started_at"]) > stamp(s["finished"])
@@ -48,6 +50,8 @@ def evaluate(folder, campaign, now):
             raise ValueError("Invalid observation time")
         if stamp(s["finished"]) > min(now, end):
             values[i] = [None] * len(values[i])
+        elif samples_out is not None:
+            samples_out[i] = s
     # Every slot scheduled before the verified postflight is historical.
     split = min(study.SLOTS, int((decision - start) // study.STEP) + 1)
     historical = []
