@@ -130,7 +130,7 @@ def matched(rows, before, after):
     )
 
 
-def analyze(folder, start, names, now):
+def analyze(folder, start, names, now, *, on_sample=None):
     keys = list(combinations(names, 2))
     before, after = [
         next(i for i, k in enumerate(keys) if set(k) == {PRIMARY, other})
@@ -144,9 +144,10 @@ def analyze(folder, start, names, now):
             break
         path = folder / "samples" / f"{i:03}.json"
         if path.is_file():
-            stamp, values = sample_values(
-                json.loads(path.read_bytes()), i, epoch, names
-            )
+            sample = json.loads(path.read_bytes())
+            stamp, values = sample_values(sample, i, epoch, names)
+            if on_sample is not None:
+                on_sample(i, sample)
         elif now < epoch + STEP:
             break  # collector may still be writing this slot
         else:

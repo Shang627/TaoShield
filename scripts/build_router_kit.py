@@ -19,12 +19,13 @@ def build(dest):
             "pyproject.toml",
             "actions/subnet-router/action.yml",
             "docs/v07.md",
+            "docs/v08.md",
         )
     ]
     files.extend(
         EXAMPLE / f for f in ("policy.json", "models.json", "models-fixed.json")
     )
-    for pattern in ("*.py", "study.html", "data/*.json", "static/*"):
+    for pattern in ("*.py", "study.html", "advisor.html", "data/*.json", "static/*"):
         files.extend(f for f in sorted(source.glob(pattern)) if f.is_file())
     with ZipFile(dest, "w", compression=ZIP_DEFLATED) as z:
         z.write(
@@ -37,4 +38,4 @@ def build(dest):
 
 
 if __name__ == "__main__":
-    print(build(ROOT / "output/v07/dist/TaoShield-v0.7.0-Subnet-Router.zip"))
+    print(build(ROOT / "output/v08/dist/TaoShield-v0.8.0-Subnet-Router.zip"))

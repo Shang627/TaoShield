@@ -1,0 +1,15 @@
+function comparison(){
+ const h=R.experiment,f=R.forward, renderResults=(e,kind)=>{
+  const cards=e.results.map((r,i)=>'<figure><h3>'+esc(r.strategy)+'</h3><small>'+(i?short(r.models[0]):'Equal weights')+'</small><strong>'+pct(r.shared_pct)+'</strong>'+bar(r.shared_pct||0,i===3?'green':'warm')+'<small>'+(r.shared_expected==null?'Awaiting observations':(i?r.shared_expected:Math.round(r.shared_expected*100)/100)+' / '+e.matched+(i?' shared':' expected'))+'</small></figure>').join('');
+  const body=e.results.map((r,i)=>tr([esc(r.strategy),i?esc(r.models[0]):'Uniform draw',usd(r.expected_cost_usd),pct(r.high_pct),pct(r.mean_pct),pct(r.same_version.shared_pct)])).join('');
+  return '<div class="cards" data-study="'+kind+'">'+cards+'</div>'+
+   table(['Strategy','Selected backup','USD / call','High frequency','Mean concentration','Same-version overlap'],body)+
+   '<p>'+e.stable+' matched slots had the same deployments and versions as the ticket refresh. The last column uses only those slots.</p>'
+ };
+ $('comparison').innerHTML='<section><div class="row"><div class="tag">Historical replay · Inkling as primary</div><span class="badge">'+h.matched+' matched / '+h.slots+' elapsed</span></div>'+
+ '<h2>How often did the backup share a miner?</h2><p>All four rules choose once from the same nine eligible models. Rankings use the first 24 hours. We applied prices and ticket results collected later, so this is an exploratory replay. The controls on the Advisor page leave these results unchanged.</p>'+
+ renderResults(h,'replay')+'<p>We excluded '+h.excluded+' slots with incomplete pair data. Random is the exact expectation over nine possible fixed choices. Lowest P95 uses the 29th fastest of 30 requests. Advisor uses the lowest-risk rule. Both GLM and DeepSeek had zero visible overlap across the matched slots. GLM won on first-day coverage, 91 vs 86 of 96.</p></section>'+
+ '<section><div class="row"><div class="tag">After measurement · interim</div><span class="badge">'+f.matched+' matched / '+f.planned+' scheduled</span></div><h2>What happened after selection?</h2><p>The second test locks the choices at '+utc(R.refresh.at)+' using the preceding 96 slots. Only observations scheduled after this decision count. This early sample is too small for a reliability claim.</p>'+
+ renderResults(f,'forward')+'</section>'+
+ '<section><h2>Reading the comparison</h2><p>Overlap is the fraction of matched 15-minute slots with at least one shared visible miner. High frequency counts slots with at least 80% common concentration. Mean concentration averages the largest shared miner’s smaller instance share per slot. These figures cannot establish physical independence or predict outages.</p><p>Each of nine backups received 30 synthetic tickets on Chutes. Of 270 real requests, 261 were correct within ten seconds, eight were wrong and one reached the length limit. Prices use 1,000 input and 200 output tokens.</p><p><a href="https://github.com/Shang627/TaoShield/blob/v0.8.0/docs/v08.md">Method and limitations ↗</a> · <a href="./index.html#report">72-hour study →</a></p></section>'
+}
