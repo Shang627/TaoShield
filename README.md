@@ -10,6 +10,23 @@ Run `python -m taoshield study --follow` alongside an existing local watch72 cam
 
 **Explore v0.7 online** · [PR #8 evidence](https://shang627.github.io/TaoShield/#evidence) · [72-hour report](https://shang627.github.io/TaoShield/#report) · [190-pair heatmap](https://shang627.github.io/TaoShield/#heatmap). The public report combines the two fallback traces with aggregate counts. The full observation files stay local.
 
+### Independent verification by Subnet Router
+
+> “Both predictions matched retry behaviour and X-Model-Fallback header.”
+>
+> — Goodluck (Subnet Router)
+>
+> Goodluck tested the first fallback offline on Subnet Router f26781e with a synthetic catalog, mocked responses and a historical snapshot. Live failover and production adoption are outside this result.
+
+In a separate trial on [Subnet Router PR #2](https://github.com/Goodluckigweze/subnet-router/pull/2), Goodluck ran the [pinned v0.7.0 Action](https://github.com/Shang627/TaoShield/tree/8178b4e6d0f6b9813775add51d68281f60b8eea1/actions/subnet-router) on two synthetic catalog orders using the same historical snapshot.
+
+| First retry | Shared miner concentration | Policy verdict | GitHub job |
+| --- | ---: | --- | --- |
+| Inkling → Qwen | 100% | Blocked | [Succeeded · run 1](https://github.com/Goodluckigweze/subnet-router/actions/runs/52988054473) |
+| Inkling → GLM | 0% | Pass | [Succeeded · run 2](https://github.com/Goodluckigweze/subnet-router/actions/runs/52988225579) |
+
+Both jobs succeeded because `enforcement: warn` makes the check advisory. The trial stayed on a test branch and used no provider key. [Compare with TaoShield’s enforced check](https://shang627.github.io/TaoShield/#evidence).
+
 ### Continuous monitoring
 
 Install this checkout with `python -m pip install .` and run the following from the repository root.

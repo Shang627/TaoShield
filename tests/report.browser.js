@@ -10,7 +10,14 @@ async page => {
  for(const width of [390,1366]){
    await page.setViewportSize({width,height:900});
    await go('overview');await expect('.brand','v0.7');await expect('.v7Preview','190 pairs');
+   await expect('.independent','Goodluck (Subnet Router)');
    await go('evidence');await expect('.receipts','100%');
+   await expect('.independent blockquote','“Both predictions matched retry behaviour and X-Model-Fallback header.”');
+   await expect('.independent','Live failover and production adoption are outside this result.');
+   await expect('.independent','Both jobs succeeded in advisory mode');
+   for (const path of ['pull/2','actions/runs/52988054473','actions/runs/52988225579']) {
+     if(await page.locator('.independent a[href="https://github.com/Goodluckigweze/subnet-router/'+path+'"]').count()!==1)throw Error('Missing third-party evidence '+path);
+   }
    const checkRiskBar = async selector=>{
      const color=await page.locator(selector+' .amberFill').first().evaluate(b=>getComputedStyle(b).backgroundColor);
      if(color!=='rgb(255, 173, 106)')throw Error('risk bar color '+color);
