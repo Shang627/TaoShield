@@ -54,7 +54,7 @@ function home(){
  <section class="panel v8trial"><div><div class="eyebrow">v0.8 · Historical replay</div><h2>Which backup shared miners with Inkling?</h2>
  <p>Gemma, the cheapest choice, shared a visible miner with Inkling in 139 of 139 matched slots. GLM and DeepSeek shared none. This replay applies later ticket measurements to historical observations.</p></div>
  <a class="btn" href="./advisor.html#strategies">Inspect results →</a></section>
- <div class="v8tools">${button('demo',icon('play')+'Replay PR #1','link')}<a class="link" href="./watch.html">Watch the v0.8 walkthrough · 90s</a></div>
+ <div class="v8tools">${button('demo',icon('play')+'Replay PR #1','link')}<a class="link" href="./watch.html">Watch the v0.9 walkthrough · 90s</a></div>
  ${reportPreview()}
  ${independentTrial()}
  ${studyPreview()}
