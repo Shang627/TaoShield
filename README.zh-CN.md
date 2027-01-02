@@ -1,4 +1,10 @@
-# TaoShield v0.7 中文使用指南
+# TaoShield v0.9 中文使用指南
+
+[打开故障模拟器](https://shang627.github.io/TaoShield/#failure) · [观看 90 秒英文演示](https://shang627.github.io/TaoShield/watch.html) · [查看实验方法](docs/v09.md)
+
+选择 **Simulate Miner Failure**，从同一时段的所有模型中移除承载 Inkling 实例最多的矿工。257 个可比时段中，原路线主备实例同时归零 38 次，改用 GLM 后为 0 次。这是基于可见实例数的离线模拟，无法据此推算线上可用率。运行 `python scripts/build_failure.py --from-demo` 可从脱敏数据复算全部 28 组结果。
+
+## v0.7 的 Subnet Router 集成与监测
 
 新版提供 [Subnet Router 专属 Action](actions/subnet-router/action.yml) 和 [试用接入说明](docs/v07.md)。在仓库根目录运行 `python scripts/build_router_kit.py` 生成试用包。默认工作流只警告，使用离线目录和历史数据。在线检查需配置可信路由地址。启用阻断后，还需要仓库将检查设为必需项才能限制合并。
 

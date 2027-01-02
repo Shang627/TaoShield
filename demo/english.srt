@@ -3,109 +3,117 @@
 Two models. One miner. What happens if it goes offline?
 
 2
-00:00:05,149 --> 00:00:07,497
+00:00:05,001 --> 00:00:07,348
 TaoShield checks your backup on Chutes,
 
 3
-00:00:07,497 --> 00:00:09,542
+00:00:07,348 --> 00:00:09,393
 Bittensor's subnet 64.
 
 4
-00:00:10,447 --> 00:00:13,517
+00:00:10,149 --> 00:00:13,219
 Here, a shared miner triggered a real GitHub check.
 
 5
-00:00:13,999 --> 00:00:17,026
+00:00:13,611 --> 00:00:16,638
 Changing the backup to GLM cleared the block.
 
 6
-00:00:17,415 --> 00:00:18,778
-Would that fix last?
+00:00:16,948 --> 00:00:18,525
+Now open the Failure Lab.
 
 7
-00:00:19,714 --> 00:00:22,163
-We checked twenty models every 15 minutes,
+00:00:19,308 --> 00:00:22,558
+This recorded snapshot shows two Inkling instances
 
 8
-00:00:22,163 --> 00:00:23,531
-for 72 hours.
+00:00:22,558 --> 00:00:23,914
+and nine for Qwen.
 
 9
-00:00:24,217 --> 00:00:26,536
-All 288 checks ran.
+00:00:24,481 --> 00:00:26,231
+Simulate removing the miner
 
 10
-00:00:26,536 --> 00:00:29,399
-31 lacked evidence for this comparison.
+00:00:26,231 --> 00:00:28,639
+hosting the most Inkling instances.
 
 11
-00:00:30,616 --> 00:00:31,934
-Inkling and Qwen shared a miner
+00:00:29,665 --> 00:00:32,266
+Both models lose every visible instance.
 
 12
-00:00:31,934 --> 00:00:35,564
-in 249 of the remaining checks.
+00:00:32,954 --> 00:00:34,468
+With the same miner gone,
 
 13
-00:00:36,390 --> 00:00:39,140
-With GLM, we saw no shared miners.
+00:00:34,468 --> 00:00:36,494
+the GLM backup survives.
 
 14
-00:00:39,888 --> 00:00:41,593
-So how do you choose a backup?
+00:00:37,114 --> 00:00:39,651
+Restore the snapshot. Try a different time.
 
 15
-00:00:42,748 --> 00:00:45,754
-We sent thirty support tickets to each of nine models.
+00:00:40,623 --> 00:00:42,918
+We replayed 72 hours of data.
 
 16
-00:00:46,455 --> 00:00:48,672
-All nine passed our quality threshold.
+00:00:42,918 --> 00:00:45,656
+31 checks lacked complete evidence.
 
 17
-00:00:49,201 --> 00:00:50,772
-Choose lowest cost. Gemma wins,
+00:00:46,237 --> 00:00:48,848
+Across 257 matched checks,
 
 18
-00:00:50,772 --> 00:00:53,807
-but shared capacity blocks the export.
+00:00:48,848 --> 00:00:51,995
+the original pair lost everything 38 times.
 
 19
-00:00:55,040 --> 00:00:58,388
-Choose lowest risk, and the Advisor picks GLM.
+00:00:52,426 --> 00:00:54,878
+With GLM, that count was zero.
 
 20
-00:00:58,964 --> 00:01:00,459
-Balanced picks DeepSeek.
+00:00:55,917 --> 00:00:57,494
+How would you choose a backup?
 
 21
-00:01:00,459 --> 00:01:04,509
-It costs about thirty percent less per call, with higher latency.
+00:00:57,966 --> 00:01:01,932
+We tested nine candidates with 270 real requests.
 
 22
-00:01:05,398 --> 00:01:09,150
-Now compare four strategies on the same historical data.
+00:01:02,675 --> 00:01:04,659
+Then we compared four strategies
 
 23
-00:01:09,805 --> 00:01:12,182
-The cheapest choice always shared a miner.
+00:01:04,659 --> 00:01:06,854
+on the same historical snapshots.
 
 24
-00:01:12,182 --> 00:01:14,133
-The Advisor's choice never did.
+00:01:07,394 --> 00:01:09,739
+The cheapest choice avoided total loss,
 
 25
-00:01:14,897 --> 00:01:18,821
-We also locked the choices and watched eleven more valid checks.
+00:01:09,739 --> 00:01:11,232
+just like the Advisor.
 
 26
-00:01:19,491 --> 00:01:22,686
-The pattern held. Shared miners signal exposure,
+00:01:11,867 --> 00:01:16,271
+But it lost nearly 69% of its backup instances on average.
 
 27
-00:01:22,686 --> 00:01:24,331
-not the odds of an outage.
+00:01:16,271 --> 00:01:17,902
+The Advisor lost none.
 
 28
+00:01:18,455 --> 00:01:22,012
+In 11 later checks, all four tied on total loss.
+
+29
+00:01:22,012 --> 00:01:24,512
+Simulations cannot predict uptime.
+
+30
 00:01:25,471 --> 00:01:28,690
 Try TaoShield in your browser. No key required.

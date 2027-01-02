@@ -20,6 +20,8 @@ def build(dest):
             "actions/subnet-router/action.yml",
             "docs/v07.md",
             "docs/v08.md",
+            "docs/v09.md",
+            "docs/v09-results.csv",
         )
     ]
     files.extend(
@@ -38,4 +40,4 @@ def build(dest):
 
 
 if __name__ == "__main__":
-    print(build(ROOT / "output/v08/dist/TaoShield-v0.8.0-Subnet-Router.zip"))
+    print(build(ROOT / "output/v09/dist/TaoShield-v0.9.0-Subnet-Router.zip"))
