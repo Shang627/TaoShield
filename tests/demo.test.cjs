@@ -162,3 +162,34 @@ test('all 28 browser calculations agree with the published Python table',()=>{
     assert.equal(s.rescuePct==null?'':String(+s.rescuePct.toFixed(2)),rescue?String(+rescue):'');
   }
 });
+test('v0.10 release snapshot pairs all five rules and exposes only aggregate study fields',()=>{
+ const file=name=>readFileSync(join(__dirname,'..','demo',name),'utf8');
+ const src=file('week-data.js');
+ assert.doesNotMatch(src,/chute_id|hotkey|instance_id|started_at|@|bearer|[a-f0-9]{8}-[a-f0-9]{4}-[a-f0-9]{4}-/i);
+ const ctx={window:{}};
+ vm.runInNewContext(src,ctx);
+ const {meta,rows,options,trace}=ctx.window.WEEK_DATA;
+ assert.equal(meta.planned,672);
+ assert.equal(meta.elapsed,meta.recorded+meta.missed+meta.invalid);
+ assert.ok(Date.parse(meta.frozen_at)<Date.parse(meta.start));
+ assert.equal(Object.keys(options).length,3);
+ const csv=file('week.csv').trim().split(/\r?\n/);
+ assert.equal(rows.length+1,csv.length);
+ for(const [i,r] of rows.entries()){
+  const values=csv[i+1].split(',');
+  Object.values(r).forEach((v,k)=>assert.equal(typeof v==='number'?Number(values[k]):values[k],v??''));
+  assert.ok(r.matched+r.excluded<=meta.elapsed);
+  const paired=rows.filter(t=>t.primary===r.primary&&t.shock===r.shock&&t.day===r.day&&t.versions===r.versions);
+  assert.equal(new Set(paired.map(t=>t.strategy)).size,5);
+  assert.ok(paired.every(t=>t.matched===r.matched&&t.excluded===r.excluded));
+ }
+ assert.equal(trace.length,30);
+ vm.runInNewContext(file('week.js').replace(/init\(\);\s*$/,''),ctx);
+ assert.ok(ctx.withinPrice('0.00118','1.18'))
+ assert.ok(!ctx.withinPrice('0.00118','1.179999'))
+ const recovered=(limit,cap)=>trace.filter(([t,ok])=>ctx.outcome(t,ok,limit,cap)==='ok').length;
+ assert.equal(recovered(10000,1288),29);
+ assert.ok(recovered(3000,1288)<29);
+ assert.equal(recovered(10000,1200),0);
+ assert.match(file('index.html'),/week\.html/);
+});

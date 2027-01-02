@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline'; object-src 'none'; base-uri 'none'; form-action 'none'; connect-src 'none'">
+<title>TaoShield v0.10 · Seven-day fallback study</title>
+<meta name="description" content="Compare five backup rules on Chutes. Explore a frozen study snapshot and replay local timeouts with historical ticket responses.">
+<link rel="icon" href="./mark.svg">
+<link rel="stylesheet" href="./week.css?v=10">
+<script defer src="./week-data.js?v=10"></script>
+<script defer src="./week.js?v=10"></script>
+</head>
+<body>
+<header><div class="wrap bar">
+<a class="brand" href="./index.html"><img width="31" height="34" alt="" src="./mark.svg">TaoShield <span>v0.10</span></a>
+<nav aria-label="Explore"><a href="#study">Study</a><a href="#cost">Cost</a><a href="#drill">Timeout drill</a><a href="#pilot">Try it</a></nav>
+<a class="back" href="./index.html">← Overview</a>
+</div></header>
+<main class="wrap">
+<noscript>Enable JavaScript to explore this snapshot.</noscript>
+<div class="intro">
+<div class="kicker">BITTENSOR SN64 &nbsp; / &nbsp; CHUTES</div>
+<h1>Will your backup <em>survive?</em></h1>
+<p>Five rules chose backups before sampling began. Remove the same miner from every pool and see what remains.</p>
+</div>
+<aside>
+<div class="bar"><strong id="progress"></strong><span id="stamp"></span></div>
+<div id="rail"></div><div id="window"></div>
+</aside>
+<section id="study">
+<div class="bar"><h2>Compare the five rules</h2><a href="./week.csv" download>Download CSV ↓</a></div>
+<div class="controls">
+<label>Primary model<select id="model"></select></label>
+<label>Remove<select id="shock"><option value="largest">Largest primary miner</option><option value="all-primary">All primary miners</option></select></label>
+<label>Versions<select id="version"><option value="all">All observations</option><option value="same">Unchanged only</option></select></label>
+<label>Period<select id="period"><option value="0">Cumulative</option></select></label>
+</div>
+<p id="match" aria-live="polite"></p>
+<div class="scroll"><table><thead><tr><th>Rule &amp; backup</th><th>Shared miner</th><th>Mean backup loss</th><th>Both empty</th><th>Backup survives¹</th></tr></thead><tbody id="rows"></tbody></table></div>
+<div class="finding" id="insight"></div>
+<p class="fine">Shared miner shows the fraction of matched slots with any overlap before removal. Mean loss measures the fraction of visible backup instances removed. Uniform random averages all eligible choices.</p>
+<p class="fine">¹ Conditional on the primary losing every instance. A dash means there is no denominator. Adjacent slots can be correlated. Simulated losses cannot establish production uptime.</p>
+<details><summary>Study design and exclusions</summary><p id="method"></p><p id="checks"></p><p id="digest"></p><a href="https://github.com/Shang627/TaoShield/blob/v0.10.0/docs/v010.md">Read the protocol ↗</a></details>
+</section>
+<section id="cost">
+<div class="kicker" id="costTitle"></div>
+<h2>What would lower risk cost?</h2>
+<p>Explore the choices available at selection. Only backups with zero overlap in the decision snapshot enter this comparison. Changing limits here leaves the study unchanged.</p>
+<div class="controls">
+<label>Max historical overlap frequency (%)<input type="number" id="risk" min="0" max="100" step="any" value="0"></label>
+<label>Max P95 (ms)<input type="number" id="speed" min="1" max="6000" value="6000"></label>
+<label>Max USD per 1,000 backup calls<input type="number" id="price" min="0" max="1.18" step="any" value="1.18"></label>
+</div>
+<div class="finding" id="choice" aria-live="polite"></div>
+<div class="scroll"><table><thead><tr><th>Efficient choices</th><th>Shared slots</th><th>Tickets passed</th><th>P95</th><th>USD / 1k calls</th></tr></thead><tbody id="options"></tbody></table></div>
+<p class="fine">A row is omitted if an alternative improves cost, overlap or latency without worsening the other two. Prices assume 1,000 input and 200 output tokens per call. Quality and price reflect selection time only.</p>
+</section>
+<section id="drill">
+<div class="kicker">SEPARATE REPLAY &nbsp; / &nbsp; 30 SYNTHETIC TICKETS</div>
+<h2>What if the primary times out?</h2>
+<p>A local HTTP server stalled each primary request for a 100 ms timeout. We added recorded GLM response latency to the measured local time. Change the deadline or budget to replay the decision.</p>
+<div class="controls">
+<label>End-to-end deadline<select id="sla"><option value="10000">10 seconds</option><option value="5000">5 seconds</option><option value="3000">3 seconds</option></select></label>
+<label>Combined budget per ticket<select id="budget"><option value="1288">$0.001288 · allow retry</option><option value="1200">$0.001200 · tighter cap</option></select></label>
+</div>
+<div id="score" aria-live="polite"></div><div id="tiles"></div><p id="legend"></p>
+<p class="fine">Recovery requires valid JSON, correct fields and an on-time response. The estimate reserves $0.000108 for the primary even on timeout and $0.00118 for GLM. This is a local replay. No live provider failover was performed.</p>
+</section>
+<section id="pilot"><div class="kicker">READ-ONLY PILOT</div><h2>Check a pull request</h2>
+<p>Try the recorded PR #1 repair on one snapshot. The original pool shows 90% shared concentration. Replacing Qwen with GLM brings it to 0% on that snapshot. Your files stay unchanged.</p>
+<pre>python -m taoshield pilot --config examples/pr1/pool.json --snapshot examples/pr1/before.json</pre>
+<div class="bar"><a class="button" href="https://github.com/Shang627/TaoShield/releases/download/v0.10.0/TaoShield-v0.10.0-Pilot.zip">Get the Python pilot kit ↓</a><a href="./index.html#failure">Explore Failure Lab →</a></div>
+<p class="fine">Python 3.11+ required. Follow START-HERE.md. Add <code>--latest</code> to request a fresh public metadata check. No API key or paid inference required.</p></section>
+<footer class="bar"><a href="./index.html">← TaoShield overview</a><a href="https://github.com/Shang627/TaoShield/releases/tag/v0.10.0">Release notes ↗</a></footer>
+</main></body></html>

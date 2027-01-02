@@ -1,6 +1,10 @@
 # TaoShield 中文使用指南
 
-## v0.10 本地开发版
+## v0.10 七天实验与超时演练
+
+[查看英文实验快照](https://shang627.github.io/TaoShield/week.html) · [回放超时演练](https://shang627.github.io/TaoShield/week.html#drill) · [下载只读试用包](https://github.com/Shang627/TaoShield/releases/download/v0.10.0/TaoShield-v0.10.0-Pilot.zip)
+
+线上页面展示发布时的脱敏快照，采集仍在继续。网页演练使用九模型补测批次，命令行默认使用更早的内置批次，结果可能不同。
 
 在当前源码目录运行 `python -m pip install -e .`。以下两条命令可以离线试用，不会修改应用配置或调用付费推理。
 

@@ -6,7 +6,7 @@ from zipfile import ZIP_DEFLATED, ZipFile
 
 ROOT = Path(__file__).resolve().parents[1]
 DIST = ROOT / "output/v10/dist"
-WHEEL = "taoshield-0.10.0.dev0-py3-none-any.whl"
+WHEEL = "taoshield-0.10.0-py3-none-any.whl"
 
 
 def build():
@@ -16,7 +16,7 @@ def build():
             raise ValueError("Incomplete wheel")
     guide = (ROOT / "docs/v010.md").read_text("utf8").split("## Seven-day")[0]
     guide = guide.replace(
-        "Use a trusted checkout of this branch with Python 3.11 or later. Install it once with `python -m pip install -e .`.",
+        "Use a trusted checkout of v0.10.0 with Python 3.11 or later. Install it once with `python -m pip install -e .`.",
         f"Use Python 3.11 or later in a fresh virtual environment. Install with `python -m pip install ./{WHEEL}`. Dependency installation may need internet access.",
     )
     files = {WHEEL: wheel.read_bytes(), "START-HERE.md": guide.encode()}
@@ -27,7 +27,7 @@ def build():
         "examples/pr1/before.json",
     ):
         files[name] = (ROOT / name).read_bytes()
-    dest = DIST / "TaoShield-v0.10-dev-pilot.zip"
+    dest = DIST / "TaoShield-v0.10.0-Pilot.zip"
     with ZipFile(dest, "w", compression=ZIP_DEFLATED) as archive:
         for name, data in files.items():
             archive.writestr(name, data)

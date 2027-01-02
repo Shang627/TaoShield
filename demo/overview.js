@@ -47,10 +47,13 @@ function home(){
  const h=timeline(), valid=h.filter(t=>t.valid), lost=valid.filter(t=>t.beforeLoss).length;
  return `<section class="hero"><div class="heroCopy"><div class="eyebrow"><i></i>Bittensor SN64 <span>/</span> Chutes</div>
  <h1>Two models.<br><em>One shared miner.</em></h1>
- <p>Replay a miner failure across 72 hours of Chutes data. Compare nine backups tested on 270 real inference requests.</p>
- <div class="actions"><a href="#failure" class="btn primary">${icon('pulse')}Open Failure Lab</a><a href="./advisor.html" class="btn">${icon('layers')}Try Fallback Advisor</a><a class="link" href="./advisor.html#strategies">Compare 4 strategies →</a></div>
- <div class="privacy">${icon('lock')} Recorded data · No API key or paid calls</div></div>
+ <p>Would both routes fail together? Compare five backup rules across three Chutes models, then replay a timeout on 30 tickets.</p>
+ <div class="actions"><a href="./week.html" class="btn primary">${icon('pulse')}Explore the 7-day study</a><a href="#failure" class="btn">${icon('layers')}Open Failure Lab</a><a class="link" href="./week.html#drill">Replay a timeout →</a></div>
+ <div class="privacy">${icon('lock')} Interim snapshot · No API key or paid calls</div></div>
  <div class="panel diagram" id="topology" aria-live="polite">${topology()}</div></section>
+ <section class="panel v8trial"><div><div class="eyebrow">v0.10 · Prospective study</div><h2>Does the cheaper backup hold up?</h2>
+ <p>Choose Inkling, Gemma or Qwen4. Compare the Advisor with the cheapest model that showed zero overlap at selection. Prices, latency and risk are shown together.</p></div>
+ <a class="btn" href="./week.html#cost">Compare trade-offs →</a></section>
  <section class="panel v8trial"><div><div class="eyebrow">v0.8 · Historical replay</div><h2>Which backup shared miners with Inkling?</h2>
  <p>Gemma, the cheapest choice, shared a visible miner with Inkling in 139 of 139 matched slots. GLM and DeepSeek shared none. This replay applies later ticket measurements to historical observations.</p></div>
  <a class="btn" href="./advisor.html#strategies">Inspect results →</a></section>
