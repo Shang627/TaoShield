@@ -10,10 +10,11 @@ from .storage import TRIAL, atomic_write, load
 
 
 def main(argv=None):
-    from . import advisor, monitor, study
+    from . import advisor, lab, monitor, study
 
     parser = argparse.ArgumentParser(prog="taoshield")
     sub = parser.add_subparsers(dest="cmd", required=True)
+    lab.arguments(sub)
     advisor.arguments(sub.add_parser("advisor", help="Rank fallbacks and backtest four strategies locally"))
     study.arguments(sub.add_parser("study", help="Build or follow a local 72-hour SN64 study"))
     monitor.arguments(
@@ -68,6 +69,8 @@ def main(argv=None):
     if args.cmd == "study":
         return study.main(args)
     try:
+        if args.cmd in ("week", "drill", "pilot"):
+            return lab.main(args)
         cfg = None
         if args.cmd == "replay":
             raw = load(args.bundle)

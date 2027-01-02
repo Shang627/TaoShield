@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "taoshield"
-version = "0.9.0"
+version = "0.10.0"
 readme = "README.md"
 license = {file = "LICENSE"}
 description = "Reproducible SN64 Chutes model pool preflight checks"
@@ -24,4 +24,4 @@ testpaths = ["tests", "evaluation"]
 packages = ["taoshield"]
 
 [tool.setuptools.package-data]
-taoshield = ["data/*.json", "static/*", "study.html", "advisor.html"]
+taoshield = ["data/*.json", "static/*", "study.html", "advisor.html", "week.html"]

@@ -1,4 +1,23 @@
-# TaoShield v0.9 中文使用指南
+# TaoShield 中文使用指南
+
+## v0.10 七天实验与超时演练
+
+[查看英文实验快照](https://shang627.github.io/TaoShield/week.html) · [回放超时演练](https://shang627.github.io/TaoShield/week.html#drill) · [下载只读试用包](https://github.com/Shang627/TaoShield/releases/download/v0.10.0/TaoShield-v0.10.0-Pilot.zip)
+
+线上页面展示发布时的脱敏快照，采集仍在继续。网页演练使用九模型补测批次，命令行默认使用更早的内置批次，结果可能不同。
+
+在当前源码目录运行 `python -m pip install -e .`。以下两条命令可以离线试用，不会修改应用配置或调用付费推理。
+
+```sh
+python -m taoshield pilot --config examples/pr1/pool.json --snapshot examples/pr1/before.json
+python -m taoshield drill
+```
+
+第一条在同一份快照上复查修复建议。加上 `--latest` 可以读取最新公开元数据复验。第二条让本机 HTTP 主请求超时，回放 30 条历史工单，分别统计格式、准确率和时限。回放无法证明线上切换成功率。
+
+在采集电脑上运行 `python -m taoshield week`，打开 `output/v10/index.html` 查看 7 天多模型前瞻实验。可按实验日、主模型、矿工移除范围和版本筛选。备用模型报价和质量以选型时为准。详见[实验与试用说明](docs/v010.md)。
+
+## v0.9 在线故障模拟器
 
 [打开故障模拟器](https://shang627.github.io/TaoShield/#failure) · [观看 90 秒英文演示](https://shang627.github.io/TaoShield/watch.html) · [查看实验方法](docs/v09.md)
 

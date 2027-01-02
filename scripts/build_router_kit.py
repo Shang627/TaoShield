@@ -21,13 +21,14 @@ def build(dest):
             "docs/v07.md",
             "docs/v08.md",
             "docs/v09.md",
+            "docs/v010.md",
             "docs/v09-results.csv",
         )
     ]
     files.extend(
         EXAMPLE / f for f in ("policy.json", "models.json", "models-fixed.json")
     )
-    for pattern in ("*.py", "study.html", "advisor.html", "data/*.json", "static/*"):
+    for pattern in ("*.py", "study.html", "advisor.html", "week.html", "data/*.json", "static/*"):
         files.extend(f for f in sorted(source.glob(pattern)) if f.is_file())
     with ZipFile(dest, "w", compression=ZIP_DEFLATED) as z:
         z.write(
@@ -40,4 +41,4 @@ def build(dest):
 
 
 if __name__ == "__main__":
-    print(build(ROOT / "output/v09/dist/TaoShield-v0.9.0-Subnet-Router.zip"))
+    print(build(ROOT / "output/v10/dist/TaoShield-v0.10.0-Subnet-Router.zip"))

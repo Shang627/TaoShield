@@ -1,0 +1,121 @@
+day,primary,strategy,backup,versions,shock,shared_pct,matched,excluded,choices,primary_empty,empty_slots,empty_pct,backup_loss_pct,backup_survives_given_primary_empty_pct
+0,thinkingmachines/Inkling-2-Mini-TEE,Uniform random,uniform,all,largest,57.14,12,0,7,9,0.0,0.0,44.88,100.0
+0,thinkingmachines/Inkling-2-Mini-TEE,Lowest price,Qwen/Qwen4-35B-A3B-TEE,all,largest,100.0,12,0,1,9,0.0,0.0,87.5,100.0
+0,thinkingmachines/Inkling-2-Mini-TEE,Lowest P95,orcarouter/Qwen3.8-27B-Uncensored-TEE,all,largest,0.0,12,0,1,9,0.0,0.0,0.0,100.0
+0,thinkingmachines/Inkling-2-Mini-TEE,Latest zero then cheapest,orcarouter/Qwen3.8-27B-Uncensored-TEE,all,largest,0.0,12,0,1,9,0.0,0.0,0.0,100.0
+0,thinkingmachines/Inkling-2-Mini-TEE,Fallback Advisor,dealignai/GLM-5.3-Flash-UNCENSORED-TEE,all,largest,0.0,12,0,1,9,0.0,0.0,0.0,100.0
+0,thinkingmachines/Inkling-2-Mini-TEE,Uniform random,uniform,all,all-primary,57.14,12,0,7,12,0.8571,7.14,46.01,92.86
+0,thinkingmachines/Inkling-2-Mini-TEE,Lowest price,Qwen/Qwen4-35B-A3B-TEE,all,all-primary,100.0,12,0,1,12,0.0,0.0,87.5,100.0
+0,thinkingmachines/Inkling-2-Mini-TEE,Lowest P95,orcarouter/Qwen3.8-27B-Uncensored-TEE,all,all-primary,0.0,12,0,1,12,0.0,0.0,0.0,100.0
+0,thinkingmachines/Inkling-2-Mini-TEE,Latest zero then cheapest,orcarouter/Qwen3.8-27B-Uncensored-TEE,all,all-primary,0.0,12,0,1,12,0.0,0.0,0.0,100.0
+0,thinkingmachines/Inkling-2-Mini-TEE,Fallback Advisor,dealignai/GLM-5.3-Flash-UNCENSORED-TEE,all,all-primary,0.0,12,0,1,12,0.0,0.0,0.0,100.0
+0,thinkingmachines/Inkling-2-Mini-TEE,Uniform random,uniform,same,largest,57.14,12,0,7,9,0.0,0.0,44.88,100.0
+0,thinkingmachines/Inkling-2-Mini-TEE,Lowest price,Qwen/Qwen4-35B-A3B-TEE,same,largest,100.0,12,0,1,9,0.0,0.0,87.5,100.0
+0,thinkingmachines/Inkling-2-Mini-TEE,Lowest P95,orcarouter/Qwen3.8-27B-Uncensored-TEE,same,largest,0.0,12,0,1,9,0.0,0.0,0.0,100.0
+0,thinkingmachines/Inkling-2-Mini-TEE,Latest zero then cheapest,orcarouter/Qwen3.8-27B-Uncensored-TEE,same,largest,0.0,12,0,1,9,0.0,0.0,0.0,100.0
+0,thinkingmachines/Inkling-2-Mini-TEE,Fallback Advisor,dealignai/GLM-5.3-Flash-UNCENSORED-TEE,same,largest,0.0,12,0,1,9,0.0,0.0,0.0,100.0
+0,thinkingmachines/Inkling-2-Mini-TEE,Uniform random,uniform,same,all-primary,57.14,12,0,7,12,0.8571,7.14,46.01,92.86
+0,thinkingmachines/Inkling-2-Mini-TEE,Lowest price,Qwen/Qwen4-35B-A3B-TEE,same,all-primary,100.0,12,0,1,12,0.0,0.0,87.5,100.0
+0,thinkingmachines/Inkling-2-Mini-TEE,Lowest P95,orcarouter/Qwen3.8-27B-Uncensored-TEE,same,all-primary,0.0,12,0,1,12,0.0,0.0,0.0,100.0
+0,thinkingmachines/Inkling-2-Mini-TEE,Latest zero then cheapest,orcarouter/Qwen3.8-27B-Uncensored-TEE,same,all-primary,0.0,12,0,1,12,0.0,0.0,0.0,100.0
+0,thinkingmachines/Inkling-2-Mini-TEE,Fallback Advisor,dealignai/GLM-5.3-Flash-UNCENSORED-TEE,same,all-primary,0.0,12,0,1,12,0.0,0.0,0.0,100.0
+0,google/gemma-4-26B-A4B-it-TEE,Uniform random,uniform,all,largest,71.43,12,0,7,0,0.0,0.0,44.88,
+0,google/gemma-4-26B-A4B-it-TEE,Lowest price,Qwen/Qwen4-35B-A3B-TEE,all,largest,100.0,12,0,1,0,0.0,0.0,87.5,
+0,google/gemma-4-26B-A4B-it-TEE,Lowest P95,orcarouter/Qwen3.8-27B-Uncensored-TEE,all,largest,100.0,12,0,1,0,0.0,0.0,0.0,
+0,google/gemma-4-26B-A4B-it-TEE,Latest zero then cheapest,dealignai/DeepSeek-V4.1-Flash-1214-UNCENSORED-TEE,all,largest,0.0,12,0,1,0,0.0,0.0,0.0,
+0,google/gemma-4-26B-A4B-it-TEE,Fallback Advisor,dealignai/GLM-5.3-Flash-UNCENSORED-TEE,all,largest,0.0,12,0,1,0,0.0,0.0,0.0,
+0,google/gemma-4-26B-A4B-it-TEE,Uniform random,uniform,all,all-primary,71.43,12,0,7,12,7.1429,59.52,65.48,40.48
+0,google/gemma-4-26B-A4B-it-TEE,Lowest price,Qwen/Qwen4-35B-A3B-TEE,all,all-primary,100.0,12,0,1,12,12.0,100.0,100.0,0.0
+0,google/gemma-4-26B-A4B-it-TEE,Lowest P95,orcarouter/Qwen3.8-27B-Uncensored-TEE,all,all-primary,100.0,12,0,1,12,2.0,16.67,58.33,83.33
+0,google/gemma-4-26B-A4B-it-TEE,Latest zero then cheapest,dealignai/DeepSeek-V4.1-Flash-1214-UNCENSORED-TEE,all,all-primary,0.0,12,0,1,12,0.0,0.0,0.0,100.0
+0,google/gemma-4-26B-A4B-it-TEE,Fallback Advisor,dealignai/GLM-5.3-Flash-UNCENSORED-TEE,all,all-primary,0.0,12,0,1,12,0.0,0.0,0.0,100.0
+0,google/gemma-4-26B-A4B-it-TEE,Uniform random,uniform,same,largest,71.43,12,0,7,0,0.0,0.0,44.88,
+0,google/gemma-4-26B-A4B-it-TEE,Lowest price,Qwen/Qwen4-35B-A3B-TEE,same,largest,100.0,12,0,1,0,0.0,0.0,87.5,
+0,google/gemma-4-26B-A4B-it-TEE,Lowest P95,orcarouter/Qwen3.8-27B-Uncensored-TEE,same,largest,100.0,12,0,1,0,0.0,0.0,0.0,
+0,google/gemma-4-26B-A4B-it-TEE,Latest zero then cheapest,dealignai/DeepSeek-V4.1-Flash-1214-UNCENSORED-TEE,same,largest,0.0,12,0,1,0,0.0,0.0,0.0,
+0,google/gemma-4-26B-A4B-it-TEE,Fallback Advisor,dealignai/GLM-5.3-Flash-UNCENSORED-TEE,same,largest,0.0,12,0,1,0,0.0,0.0,0.0,
+0,google/gemma-4-26B-A4B-it-TEE,Uniform random,uniform,same,all-primary,71.43,12,0,7,12,7.1429,59.52,65.48,40.48
+0,google/gemma-4-26B-A4B-it-TEE,Lowest price,Qwen/Qwen4-35B-A3B-TEE,same,all-primary,100.0,12,0,1,12,12.0,100.0,100.0,0.0
+0,google/gemma-4-26B-A4B-it-TEE,Lowest P95,orcarouter/Qwen3.8-27B-Uncensored-TEE,same,all-primary,100.0,12,0,1,12,2.0,16.67,58.33,83.33
+0,google/gemma-4-26B-A4B-it-TEE,Latest zero then cheapest,dealignai/DeepSeek-V4.1-Flash-1214-UNCENSORED-TEE,same,all-primary,0.0,12,0,1,12,0.0,0.0,0.0,100.0
+0,google/gemma-4-26B-A4B-it-TEE,Fallback Advisor,dealignai/GLM-5.3-Flash-UNCENSORED-TEE,same,all-primary,0.0,12,0,1,12,0.0,0.0,0.0,100.0
+0,Qwen/Qwen4-35B-A3B-TEE,Uniform random,uniform,all,largest,66.67,12,0,6,0,0.0,0.0,37.78,
+0,Qwen/Qwen4-35B-A3B-TEE,Lowest price,Qwen/Qwen3.8-27B-TEE,all,largest,100.0,12,0,1,0,0.0,0.0,95.0,
+0,Qwen/Qwen4-35B-A3B-TEE,Lowest P95,orcarouter/Qwen3.8-27B-Uncensored-TEE,all,largest,100.0,12,0,1,0,0.0,0.0,0.0,
+0,Qwen/Qwen4-35B-A3B-TEE,Latest zero then cheapest,dealignai/DeepSeek-V4.1-Flash-1214-UNCENSORED-TEE,all,largest,0.0,12,0,1,0,0.0,0.0,0.0,
+0,Qwen/Qwen4-35B-A3B-TEE,Fallback Advisor,dealignai/GLM-5.3-Flash-UNCENSORED-TEE,all,largest,0.0,12,0,1,0,0.0,0.0,0.0,
+0,Qwen/Qwen4-35B-A3B-TEE,Uniform random,uniform,all,all-primary,66.67,12,0,6,12,0.0,0.0,53.06,100.0
+0,Qwen/Qwen4-35B-A3B-TEE,Lowest price,Qwen/Qwen3.8-27B-TEE,all,all-primary,100.0,12,0,1,12,0.0,0.0,95.0,100.0
+0,Qwen/Qwen4-35B-A3B-TEE,Lowest P95,orcarouter/Qwen3.8-27B-Uncensored-TEE,all,all-primary,100.0,12,0,1,12,0.0,0.0,50.0,100.0
+0,Qwen/Qwen4-35B-A3B-TEE,Latest zero then cheapest,dealignai/DeepSeek-V4.1-Flash-1214-UNCENSORED-TEE,all,all-primary,0.0,12,0,1,12,0.0,0.0,0.0,100.0
+0,Qwen/Qwen4-35B-A3B-TEE,Fallback Advisor,dealignai/GLM-5.3-Flash-UNCENSORED-TEE,all,all-primary,0.0,12,0,1,12,0.0,0.0,0.0,100.0
+0,Qwen/Qwen4-35B-A3B-TEE,Uniform random,uniform,same,largest,66.67,12,0,6,0,0.0,0.0,37.78,
+0,Qwen/Qwen4-35B-A3B-TEE,Lowest price,Qwen/Qwen3.8-27B-TEE,same,largest,100.0,12,0,1,0,0.0,0.0,95.0,
+0,Qwen/Qwen4-35B-A3B-TEE,Lowest P95,orcarouter/Qwen3.8-27B-Uncensored-TEE,same,largest,100.0,12,0,1,0,0.0,0.0,0.0,
+0,Qwen/Qwen4-35B-A3B-TEE,Latest zero then cheapest,dealignai/DeepSeek-V4.1-Flash-1214-UNCENSORED-TEE,same,largest,0.0,12,0,1,0,0.0,0.0,0.0,
+0,Qwen/Qwen4-35B-A3B-TEE,Fallback Advisor,dealignai/GLM-5.3-Flash-UNCENSORED-TEE,same,largest,0.0,12,0,1,0,0.0,0.0,0.0,
+0,Qwen/Qwen4-35B-A3B-TEE,Uniform random,uniform,same,all-primary,66.67,12,0,6,12,0.0,0.0,53.06,100.0
+0,Qwen/Qwen4-35B-A3B-TEE,Lowest price,Qwen/Qwen3.8-27B-TEE,same,all-primary,100.0,12,0,1,12,0.0,0.0,95.0,100.0
+0,Qwen/Qwen4-35B-A3B-TEE,Lowest P95,orcarouter/Qwen3.8-27B-Uncensored-TEE,same,all-primary,100.0,12,0,1,12,0.0,0.0,50.0,100.0
+0,Qwen/Qwen4-35B-A3B-TEE,Latest zero then cheapest,dealignai/DeepSeek-V4.1-Flash-1214-UNCENSORED-TEE,same,all-primary,0.0,12,0,1,12,0.0,0.0,0.0,100.0
+0,Qwen/Qwen4-35B-A3B-TEE,Fallback Advisor,dealignai/GLM-5.3-Flash-UNCENSORED-TEE,same,all-primary,0.0,12,0,1,12,0.0,0.0,0.0,100.0
+1,thinkingmachines/Inkling-2-Mini-TEE,Uniform random,uniform,all,largest,57.14,12,0,7,9,0.0,0.0,44.88,100.0
+1,thinkingmachines/Inkling-2-Mini-TEE,Lowest price,Qwen/Qwen4-35B-A3B-TEE,all,largest,100.0,12,0,1,9,0.0,0.0,87.5,100.0
+1,thinkingmachines/Inkling-2-Mini-TEE,Lowest P95,orcarouter/Qwen3.8-27B-Uncensored-TEE,all,largest,0.0,12,0,1,9,0.0,0.0,0.0,100.0
+1,thinkingmachines/Inkling-2-Mini-TEE,Latest zero then cheapest,orcarouter/Qwen3.8-27B-Uncensored-TEE,all,largest,0.0,12,0,1,9,0.0,0.0,0.0,100.0
+1,thinkingmachines/Inkling-2-Mini-TEE,Fallback Advisor,dealignai/GLM-5.3-Flash-UNCENSORED-TEE,all,largest,0.0,12,0,1,9,0.0,0.0,0.0,100.0
+1,thinkingmachines/Inkling-2-Mini-TEE,Uniform random,uniform,all,all-primary,57.14,12,0,7,12,0.8571,7.14,46.01,92.86
+1,thinkingmachines/Inkling-2-Mini-TEE,Lowest price,Qwen/Qwen4-35B-A3B-TEE,all,all-primary,100.0,12,0,1,12,0.0,0.0,87.5,100.0
+1,thinkingmachines/Inkling-2-Mini-TEE,Lowest P95,orcarouter/Qwen3.8-27B-Uncensored-TEE,all,all-primary,0.0,12,0,1,12,0.0,0.0,0.0,100.0
+1,thinkingmachines/Inkling-2-Mini-TEE,Latest zero then cheapest,orcarouter/Qwen3.8-27B-Uncensored-TEE,all,all-primary,0.0,12,0,1,12,0.0,0.0,0.0,100.0
+1,thinkingmachines/Inkling-2-Mini-TEE,Fallback Advisor,dealignai/GLM-5.3-Flash-UNCENSORED-TEE,all,all-primary,0.0,12,0,1,12,0.0,0.0,0.0,100.0
+1,thinkingmachines/Inkling-2-Mini-TEE,Uniform random,uniform,same,largest,57.14,12,0,7,9,0.0,0.0,44.88,100.0
+1,thinkingmachines/Inkling-2-Mini-TEE,Lowest price,Qwen/Qwen4-35B-A3B-TEE,same,largest,100.0,12,0,1,9,0.0,0.0,87.5,100.0
+1,thinkingmachines/Inkling-2-Mini-TEE,Lowest P95,orcarouter/Qwen3.8-27B-Uncensored-TEE,same,largest,0.0,12,0,1,9,0.0,0.0,0.0,100.0
+1,thinkingmachines/Inkling-2-Mini-TEE,Latest zero then cheapest,orcarouter/Qwen3.8-27B-Uncensored-TEE,same,largest,0.0,12,0,1,9,0.0,0.0,0.0,100.0
+1,thinkingmachines/Inkling-2-Mini-TEE,Fallback Advisor,dealignai/GLM-5.3-Flash-UNCENSORED-TEE,same,largest,0.0,12,0,1,9,0.0,0.0,0.0,100.0
+1,thinkingmachines/Inkling-2-Mini-TEE,Uniform random,uniform,same,all-primary,57.14,12,0,7,12,0.8571,7.14,46.01,92.86
+1,thinkingmachines/Inkling-2-Mini-TEE,Lowest price,Qwen/Qwen4-35B-A3B-TEE,same,all-primary,100.0,12,0,1,12,0.0,0.0,87.5,100.0
+1,thinkingmachines/Inkling-2-Mini-TEE,Lowest P95,orcarouter/Qwen3.8-27B-Uncensored-TEE,same,all-primary,0.0,12,0,1,12,0.0,0.0,0.0,100.0
+1,thinkingmachines/Inkling-2-Mini-TEE,Latest zero then cheapest,orcarouter/Qwen3.8-27B-Uncensored-TEE,same,all-primary,0.0,12,0,1,12,0.0,0.0,0.0,100.0
+1,thinkingmachines/Inkling-2-Mini-TEE,Fallback Advisor,dealignai/GLM-5.3-Flash-UNCENSORED-TEE,same,all-primary,0.0,12,0,1,12,0.0,0.0,0.0,100.0
+1,google/gemma-4-26B-A4B-it-TEE,Uniform random,uniform,all,largest,71.43,12,0,7,0,0.0,0.0,44.88,
+1,google/gemma-4-26B-A4B-it-TEE,Lowest price,Qwen/Qwen4-35B-A3B-TEE,all,largest,100.0,12,0,1,0,0.0,0.0,87.5,
+1,google/gemma-4-26B-A4B-it-TEE,Lowest P95,orcarouter/Qwen3.8-27B-Uncensored-TEE,all,largest,100.0,12,0,1,0,0.0,0.0,0.0,
+1,google/gemma-4-26B-A4B-it-TEE,Latest zero then cheapest,dealignai/DeepSeek-V4.1-Flash-1214-UNCENSORED-TEE,all,largest,0.0,12,0,1,0,0.0,0.0,0.0,
+1,google/gemma-4-26B-A4B-it-TEE,Fallback Advisor,dealignai/GLM-5.3-Flash-UNCENSORED-TEE,all,largest,0.0,12,0,1,0,0.0,0.0,0.0,
+1,google/gemma-4-26B-A4B-it-TEE,Uniform random,uniform,all,all-primary,71.43,12,0,7,12,7.1429,59.52,65.48,40.48
+1,google/gemma-4-26B-A4B-it-TEE,Lowest price,Qwen/Qwen4-35B-A3B-TEE,all,all-primary,100.0,12,0,1,12,12.0,100.0,100.0,0.0
+1,google/gemma-4-26B-A4B-it-TEE,Lowest P95,orcarouter/Qwen3.8-27B-Uncensored-TEE,all,all-primary,100.0,12,0,1,12,2.0,16.67,58.33,83.33
+1,google/gemma-4-26B-A4B-it-TEE,Latest zero then cheapest,dealignai/DeepSeek-V4.1-Flash-1214-UNCENSORED-TEE,all,all-primary,0.0,12,0,1,12,0.0,0.0,0.0,100.0
+1,google/gemma-4-26B-A4B-it-TEE,Fallback Advisor,dealignai/GLM-5.3-Flash-UNCENSORED-TEE,all,all-primary,0.0,12,0,1,12,0.0,0.0,0.0,100.0
+1,google/gemma-4-26B-A4B-it-TEE,Uniform random,uniform,same,largest,71.43,12,0,7,0,0.0,0.0,44.88,
+1,google/gemma-4-26B-A4B-it-TEE,Lowest price,Qwen/Qwen4-35B-A3B-TEE,same,largest,100.0,12,0,1,0,0.0,0.0,87.5,
+1,google/gemma-4-26B-A4B-it-TEE,Lowest P95,orcarouter/Qwen3.8-27B-Uncensored-TEE,same,largest,100.0,12,0,1,0,0.0,0.0,0.0,
+1,google/gemma-4-26B-A4B-it-TEE,Latest zero then cheapest,dealignai/DeepSeek-V4.1-Flash-1214-UNCENSORED-TEE,same,largest,0.0,12,0,1,0,0.0,0.0,0.0,
+1,google/gemma-4-26B-A4B-it-TEE,Fallback Advisor,dealignai/GLM-5.3-Flash-UNCENSORED-TEE,same,largest,0.0,12,0,1,0,0.0,0.0,0.0,
+1,google/gemma-4-26B-A4B-it-TEE,Uniform random,uniform,same,all-primary,71.43,12,0,7,12,7.1429,59.52,65.48,40.48
+1,google/gemma-4-26B-A4B-it-TEE,Lowest price,Qwen/Qwen4-35B-A3B-TEE,same,all-primary,100.0,12,0,1,12,12.0,100.0,100.0,0.0
+1,google/gemma-4-26B-A4B-it-TEE,Lowest P95,orcarouter/Qwen3.8-27B-Uncensored-TEE,same,all-primary,100.0,12,0,1,12,2.0,16.67,58.33,83.33
+1,google/gemma-4-26B-A4B-it-TEE,Latest zero then cheapest,dealignai/DeepSeek-V4.1-Flash-1214-UNCENSORED-TEE,same,all-primary,0.0,12,0,1,12,0.0,0.0,0.0,100.0
+1,google/gemma-4-26B-A4B-it-TEE,Fallback Advisor,dealignai/GLM-5.3-Flash-UNCENSORED-TEE,same,all-primary,0.0,12,0,1,12,0.0,0.0,0.0,100.0
+1,Qwen/Qwen4-35B-A3B-TEE,Uniform random,uniform,all,largest,66.67,12,0,6,0,0.0,0.0,37.78,
+1,Qwen/Qwen4-35B-A3B-TEE,Lowest price,Qwen/Qwen3.8-27B-TEE,all,largest,100.0,12,0,1,0,0.0,0.0,95.0,
+1,Qwen/Qwen4-35B-A3B-TEE,Lowest P95,orcarouter/Qwen3.8-27B-Uncensored-TEE,all,largest,100.0,12,0,1,0,0.0,0.0,0.0,
+1,Qwen/Qwen4-35B-A3B-TEE,Latest zero then cheapest,dealignai/DeepSeek-V4.1-Flash-1214-UNCENSORED-TEE,all,largest,0.0,12,0,1,0,0.0,0.0,0.0,
+1,Qwen/Qwen4-35B-A3B-TEE,Fallback Advisor,dealignai/GLM-5.3-Flash-UNCENSORED-TEE,all,largest,0.0,12,0,1,0,0.0,0.0,0.0,
+1,Qwen/Qwen4-35B-A3B-TEE,Uniform random,uniform,all,all-primary,66.67,12,0,6,12,0.0,0.0,53.06,100.0
+1,Qwen/Qwen4-35B-A3B-TEE,Lowest price,Qwen/Qwen3.8-27B-TEE,all,all-primary,100.0,12,0,1,12,0.0,0.0,95.0,100.0
+1,Qwen/Qwen4-35B-A3B-TEE,Lowest P95,orcarouter/Qwen3.8-27B-Uncensored-TEE,all,all-primary,100.0,12,0,1,12,0.0,0.0,50.0,100.0
+1,Qwen/Qwen4-35B-A3B-TEE,Latest zero then cheapest,dealignai/DeepSeek-V4.1-Flash-1214-UNCENSORED-TEE,all,all-primary,0.0,12,0,1,12,0.0,0.0,0.0,100.0
+1,Qwen/Qwen4-35B-A3B-TEE,Fallback Advisor,dealignai/GLM-5.3-Flash-UNCENSORED-TEE,all,all-primary,0.0,12,0,1,12,0.0,0.0,0.0,100.0
+1,Qwen/Qwen4-35B-A3B-TEE,Uniform random,uniform,same,largest,66.67,12,0,6,0,0.0,0.0,37.78,
+1,Qwen/Qwen4-35B-A3B-TEE,Lowest price,Qwen/Qwen3.8-27B-TEE,same,largest,100.0,12,0,1,0,0.0,0.0,95.0,
+1,Qwen/Qwen4-35B-A3B-TEE,Lowest P95,orcarouter/Qwen3.8-27B-Uncensored-TEE,same,largest,100.0,12,0,1,0,0.0,0.0,0.0,
+1,Qwen/Qwen4-35B-A3B-TEE,Latest zero then cheapest,dealignai/DeepSeek-V4.1-Flash-1214-UNCENSORED-TEE,same,largest,0.0,12,0,1,0,0.0,0.0,0.0,
+1,Qwen/Qwen4-35B-A3B-TEE,Fallback Advisor,dealignai/GLM-5.3-Flash-UNCENSORED-TEE,same,largest,0.0,12,0,1,0,0.0,0.0,0.0,
+1,Qwen/Qwen4-35B-A3B-TEE,Uniform random,uniform,same,all-primary,66.67,12,0,6,12,0.0,0.0,53.06,100.0
+1,Qwen/Qwen4-35B-A3B-TEE,Lowest price,Qwen/Qwen3.8-27B-TEE,same,all-primary,100.0,12,0,1,12,0.0,0.0,95.0,100.0
+1,Qwen/Qwen4-35B-A3B-TEE,Lowest P95,orcarouter/Qwen3.8-27B-Uncensored-TEE,same,all-primary,100.0,12,0,1,12,0.0,0.0,50.0,100.0
+1,Qwen/Qwen4-35B-A3B-TEE,Latest zero then cheapest,dealignai/DeepSeek-V4.1-Flash-1214-UNCENSORED-TEE,same,all-primary,0.0,12,0,1,12,0.0,0.0,0.0,100.0
+1,Qwen/Qwen4-35B-A3B-TEE,Fallback Advisor,dealignai/GLM-5.3-Flash-UNCENSORED-TEE,same,all-primary,0.0,12,0,1,12,0.0,0.0,0.0,100.0

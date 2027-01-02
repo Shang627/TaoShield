@@ -2,6 +2,23 @@
 
 **Catch shared miner dependencies before merge and watch the pool after release.**
 
+### v0.10 · Seven-day study and timeout drill
+
+[Explore the interim study](https://shang627.github.io/TaoShield/week.html) · [Replay 30 timeouts](https://shang627.github.io/TaoShield/week.html#drill) · [Download the pilot kit](https://github.com/Shang627/TaoShield/releases/download/v0.10.0/TaoShield-v0.10.0-Pilot.zip) · [Offline demo](https://github.com/Shang627/TaoShield/releases/download/v0.10.0/TaoShield-v0.10.0-English-Demo.zip)
+
+Compare five fixed strategies on Inkling, Gemma and Qwen4. The public snapshot shows the collection cutoff. All three Advisor groups chose GLM, so the groups share a backup. No uptime claim follows from the simulations.
+
+From this checkout with Python 3.11+, install with `python -m pip install -e .`. Try a read-only repair review and a loopback timeout drill.
+
+```sh
+python -m taoshield pilot --config examples/pr1/pool.json --snapshot examples/pr1/before.json
+python -m taoshield drill
+```
+
+The pilot compares both routes on one snapshot. Add `--latest` to check the proposal against current public metadata. The drill replays historical ticket responses after an injected local timeout. Neither command sends inference requests. [Pilot and experiment guide](docs/v010.md).
+
+On the collecting PC, run `python -m taoshield week` and open `output/v10/index.html`. Compare five frozen strategies across three primaries. The public timeout drill uses the later ticket refresh. The default CLI replays the earlier packaged batch.
+
 ### v0.9 · Failure Lab
 
 [Open Failure Lab](https://shang627.github.io/TaoShield/#failure) · [Watch the 90-second walkthrough](https://shang627.github.io/TaoShield/watch.html) · [Download the offline demo](https://github.com/Shang627/TaoShield/releases/download/v0.9.0/TaoShield-v0.9.0-English-Demo.zip)
@@ -91,7 +108,7 @@ The browser runs on frozen observations. No sign-in, API key or paid inference i
 Use Python 3.11+ and Git. Start in a fresh folder. Package installation needs internet access. The replay itself works offline.
 
 ```sh
-git clone --depth 1 --branch v0.5.0 https://github.com/Shang627/TaoShield.git
+git clone --depth 1 --branch v0.10.0 https://github.com/Shang627/TaoShield.git
 cd TaoShield
 python -m venv .venv
 ```
@@ -146,7 +163,7 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
         with:
           persist-credentials: false
-      - uses: Shang627/TaoShield@v0.7.0
+      - uses: Shang627/TaoShield@a2a5025039387b313f773b18de684e6bde07c5ea # v0.9.0, pinned CI example
         with:
           config: chutes.json
           mode: live

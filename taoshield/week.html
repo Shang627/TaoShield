@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'unsafe-inline' file:; style-src 'unsafe-inline'">
+<title>TaoShield · Seven-day study</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f3f5f1;color:#172c2b;font:15px/1.5 system-ui,sans-serif;font-variant-numeric:tabular-nums}
+header{background:#112d2c;color:#fff;padding:23px 0 36px}main,header>div{width:min(1180px,93%);margin:auto}nav,.row{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+nav{font-weight:700}nav small,header a{color:#a8e8d1}header a{text-decoration:none;border:1px solid #609889;padding:8px 15px;border-radius:7px}
+h1{letter-spacing:-.04em;font-size:clamp(30px,4vw,46px);margin:25px 0 0;line-height:1.14}header p{color:#bad6cf;margin:9px 0 20px}
+section{background:white;border:1px solid #dfe5df;border-radius:15px;margin:18px 0;padding:clamp(14px,2.3vw,28px)}
+h2{font-size:21px;margin:0}p{margin:8px 0;color:#506366}small,label,th{font-weight:650;font-size:12px;letter-spacing:.025em}
+select,input{display:block;background:white;border:1px solid #bac9c2;border-radius:6px;padding:9px;font:14px system-ui;max-width:100%;margin-top:5px;color:#163331}
+label{flex:auto;min-width:0}select{width:100%}label:first-child{flex-grow:2}input{width:115px}
+#track{display:flex;gap:5px}#track div{flex:1;background:#45605f;height:5px}#track i{display:block;height:100%;background:#7ae4b9}
+#numbers{font-size:16px;margin-bottom:12px}#info,#note{white-space:pre-line;overflow-wrap:anywhere}#info{color:#ffe1ad}
+.scroll{overflow:auto;margin:18px 0}table{border-collapse:collapse;width:100%;font-size:14px}td,th{padding:13px 12px;text-align:right;white-space:nowrap;border-bottom:1px solid #e4eae5}
+th{color:#425855;background:#f4f6f4}td:first-child,th:first-child{text-align:left}td:first-child{font-weight:650}
+td small{display:block;color:#526969;font-weight:400}tr.focus{background:#e6f7ef;color:#006b53}
+.meter{width:114px;background:#e4eae6;height:5px;margin:5px 0 0 auto;border-radius:5px}.meter i{display:block;background:#d27642;height:100%;border-radius:5px}
+#pick{background:#eff6f3;padding:12px;color:#095b4e;border-radius:6px}details{margin:15px 0 40px;color:#435c58}summary{cursor:pointer;font-weight:650}
+@media(max-width:660px){label{flex-basis:44%}label:first-child{flex-basis:100%}td,th{padding:9px 6px}body{font-size:14px}}
+</style></head>
+<body><header><div>
+<nav><span>◈ &nbsp; TaoShield &nbsp; <small>SN64 / v0.10</small></span><a href="metrics.csv" download>Download CSV ↓</a></nav>
+<h1>Seven days of fallback risk</h1>
+<p id="range">Local report · Load status.js and options.js beside this page.</p>
+<div class="row" id="numbers"></div><div id="track"></div><div id="info"></div>
+</div></header>
+<main>
+<section>
+<div class="row">
+<label>Primary model<select id="model"></select></label>
+<label>Window<select id="day"><option value="0">Cumulative</option></select></label>
+<label>Remove from every pool<select id="shock"><option value="largest">Largest primary miner</option><option value="all-primary">All primary miners</option></select></label>
+<label>Deployment filter<select id="version"><option value="all">All observations</option><option value="same">Unchanged only</option></select></label>
+</div></section>
+<section><h2>Five fixed strategies</h2><p id="match"></p>
+<div class="scroll"><table><thead><tr><th>Rule / backup</th><th>Any overlap</th><th>Mean backup loss</th><th>Both empty</th><th>Backup survives¹</th></tr></thead><tbody id="results"></tbody></table></div>
+<p>¹ Conditional on the primary becoming empty. A dash indicates no denominator. Uniform random averages every eligible fixed choice. Consecutive slots may be correlated.</p>
+<p>Overlap uses visible miner identities before removal. Loss uses simulated instance counts. Neither measures production downtime.</p>
+</section>
+<section><h2>What did a safer choice cost?</h2><p id="base"></p>
+<div class="row"><label>Max historical overlap frequency (%)<input id="risk" type="number" min="0" max="100" value="0" step="any"></label><label>Max P95 (ms)<input id="speed" type="number" min="1" max="6000" value="6000"></label><label>Max USD per backup call<input id="cost" type="number" min="0" max=".00118" step="any" value=".00118"></label></div>
+<p id="pick"></p>
+<div class="scroll"><table><thead><tr><th>Efficient choices at freeze</th><th>Shared slots</th><th>Tickets passed</th><th>P95</th><th>USD / 1k calls</th></tr></thead><tbody id="options"></tbody></table></div>
+<p>Only candidates with zero visible overlap at selection are shown. A cheaper, faster or lower-overlap alternative removes a row if no other objective worsens. Estimates use 1,000 input and 200 output tokens per call. Controls never change study assignments.</p>
+</section>
+<details open><summary>Observation quality and protocol</summary><p id="note"></p><p>Refresh to load the latest saved file. New results are generated on the collecting PC every 15 minutes.</p></details>
+</main>
+<script src="status.js"></script><script src="options.js"></script>
+<script>
+'use strict'
+const $=id=>document.getElementById(id), w=window.WEEK, b=window.OPTIONS
+function el(parent,tag,value){const n=document.createElement(tag);n.textContent=value;parent.appendChild(n);return n}
+function time(s){return new Date(s).toLocaleString('en-GB',{dateStyle:'medium',timeStyle:'short'})}
+function pct(v){return v==null?'—':v.toFixed(2)+'%'}
+function render(){
+ const primary=$('model').value, day=+$('day').value
+ const rows=w.metrics.filter(r=>r.primary===primary&&r.day===day&&r.shock===$('shock').value&&r.versions===$('version').value)
+ const r=rows[0]
+ $('match').textContent=r?r.matched+' matched slots · '+r.excluded+' excluded · Primary empty in '+r.primary_empty+' matched slots':'No observations in this window.'
+ $('results').replaceChildren()
+ for(const x of rows){
+  const tr=el($('results'),'tr','')
+  if(x.strategy==='Fallback Advisor')tr.className='focus'
+  el(el(tr,'td',x.strategy),'small',x.backup==='uniform'?x.choices+' eligible backups':x.backup)
+  el(tr,'td',pct(x.shared_pct))
+  const cell=el(tr,'td',pct(x.backup_loss_pct))
+  if(x.backup_loss_pct!=null){const bar=el(cell,'div','');bar.className='meter';el(bar,'i','').style.width=x.backup_loss_pct+'%'}
+  el(tr,'td',x.matched?x.empty_slots+' / '+x.matched+' · '+pct(x.empty_pct):'—')
+  el(tr,'td',pct(x.backup_survives_given_primary_empty_pct))
+ }
+ const valid=['risk','speed','cost'].every(k=>$(k).value!==''&&$(k).checkValidity())
+ const options=b.options[primary].slice().sort((x,y)=>x.cost-y.cost||x.p95-y.p95)
+ const pick=valid&&options.find(x=>100*x.shared<=+$('risk').value*x.valid&&x.p95<=+$('speed').value&&+x.cost<=+$('cost').value)
+ $('pick').textContent=pick?'Lowest estimated price within these limits at selection · '+pick.name+' · $'+pick.cost:valid?'No qualifying backup at selection.':'Check your limits. You can tighten the frozen constraints.'
+ $('options').replaceChildren()
+ for(const x of options){
+  const tr=el($('options'),'tr','');if(x===pick)tr.className='focus'
+  for(const v of [x.name,x.shared+' / '+x.valid,x.passed+' / '+x.n,x.p95+' ms','$'+(1000*x.cost).toFixed(3)])el(tr,'td',v)
+ }
+}
+if(w&&b&&b.plan===w.plan){
+ $('range').textContent=time(w.start)+' – '+time(w.end)+' · Local time · Updated '+time(w.as_of)
+ for(const v of [w.final?'Window closed':'Interim results',w.recorded+' / '+w.planned+' recorded',w.missed+' missed',w.invalid.length+' invalid'])el($('numbers'),'strong',v)
+ for(let i=0;i<7;i++){
+  el(el($('track'),'div',''),'i','').style.width=Math.min(100,Math.max(0,(w.elapsed-i*96)/.96))+'%'
+  if(i*96<w.elapsed)$('day').add(new Option('Day '+(i+1),i+1))
+ }
+ for(const g of w.groups)$('model').add(new Option(g.primary,g.primary))
+ $('base').textContent='Frozen '+time(b.decision)+' · Historical window ended '+time(b.baseline_end)+'. These estimates cannot authorize deployment.'
+ $('info').textContent=[!w.final&&Date.now()-Date.parse(w.as_of)>1200000?'Report is over 20 minutes old. Check the collecting PC.':'',Date.now()>Date.parse(w.expired_after)?'Quality evidence has aged past seven days. Re-test before use.':''].filter(Boolean).join('\n')
+ const counts=obj=>Object.entries(obj).map(([k,v])=>k+' × '+v).join(', ')||'none'
+ $('note').textContent=['Capture errors · '+counts(w.errors),'Deployment or version changed · '+counts(w.changes.changed),'Missing bindings · '+counts(w.changes.missing),'Price changes · '+counts(w.changes.repriced),'Ticket evidence starts expiring · '+time(w.expired_after),'Frozen plan SHA-256 · '+w.plan].join('\n')
+ document.querySelectorAll('select,input').forEach(n=>n.addEventListener('input',render))
+ render()
+}else $('info').textContent='Matching report files required. Run python -m taoshield week.'
+</script></body></html>
