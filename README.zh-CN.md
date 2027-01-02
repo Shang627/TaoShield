@@ -1,4 +1,19 @@
-# TaoShield v0.9 中文使用指南
+# TaoShield 中文使用指南
+
+## v0.10 本地开发版
+
+在当前源码目录运行 `python -m pip install -e .`。以下两条命令可以离线试用，不会修改应用配置或调用付费推理。
+
+```sh
+python -m taoshield pilot --config examples/pr1/pool.json --snapshot examples/pr1/before.json
+python -m taoshield drill
+```
+
+第一条在同一份快照上复查修复建议。加上 `--latest` 可以读取最新公开元数据复验。第二条让本机 HTTP 主请求超时，回放 30 条历史工单，分别统计格式、准确率和时限。回放无法证明线上切换成功率。
+
+在采集电脑上运行 `python -m taoshield week`，打开 `output/v10/index.html` 查看 7 天多模型前瞻实验。可按实验日、主模型、矿工移除范围和版本筛选。备用模型报价和质量以选型时为准。详见[实验与试用说明](docs/v010.md)。
+
+## v0.9 在线故障模拟器
 
 [打开故障模拟器](https://shang627.github.io/TaoShield/#failure) · [观看 90 秒英文演示](https://shang627.github.io/TaoShield/watch.html) · [查看实验方法](docs/v09.md)
 
