@@ -47,7 +47,11 @@ def generate():
     now = datetime.fromisoformat(AS_OF).timestamp()
     folder = ROOT / "output/watch72"
     refresh = ROOT / "output/v08/refresh"
-    trial = recompare.evaluate(refresh, folder, now)
+    # Keep the recorded interactive recommendation. Close the separate follow-up window.
+    end = datetime.fromisoformat("2027-01-01T15:36:59+00:00").timestamp()
+    trial = recompare.evaluate(refresh, folder, end)
+    if not trial["final"]:
+        raise ValueError("Expected the completed campaign")
     r, views = a.build(
         folder, study.PRIMARY, a.Limits(), now, mode="balanced", refresh=refresh
     )
@@ -60,7 +64,7 @@ def generate():
         h["stable"],
         f["matched"],
         sum(t["passed"] for t in trial["quality"]),
-    ) != (280, 9, 139, 61, 4, 261):
+    ) != (280, 9, 139, 61, 11, 261):
         raise ValueError("Unexpected release snapshot")
     matrix = {
         n: [candidate(x) for x in items]
@@ -114,8 +118,9 @@ def generate():
         .replace(" local requests ·", " requests ·")
         .replace(
             "Last 96 slots. Reload this file for updated observations.",
-            "Recorded 24 h · Review proposals before use.",
+            "Recorded 24 h · Sample only. See Four strategies for the completed study.",
         )
+        .replace("(R.final?'Closed':'Interim')+' · '+R.recorded+'/288'", "'Recorded demo · slot '+R.recorded+'/288'")
         .replace("DATA.views.selection.matrix", "DATA.views.latest.matrix")
     )
     page = page.replace("Download study ↓", "Download summary ↓").replace(

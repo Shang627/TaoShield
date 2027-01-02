@@ -10,7 +10,7 @@ test('public Advisor includes only aggregate results and separates post-selectio
   const {experiment,forward,quality,options}=data.report;
   assert.deepEqual([experiment.matched,experiment.stable,experiment.excluded],[139,61,41]);
   assert.deepEqual(experiment.results.map(r=>r.shared_pct),[74.02,100,95.68,0]);
-  assert.deepEqual([forward.matched,forward.planned],[4,12]);
+  assert.deepEqual([forward.matched,forward.planned],[11,12]);
   assert.equal(quality.reduce((n,t)=>n+t.passed,0),261);
   assert.equal(quality.length,9);
   assert.match(options.balanced.choice,/DeepSeek/);
@@ -77,9 +77,9 @@ test('ticket totals and adjustable thresholds', () => {
 });
 
 const demo = vm.runInNewContext(
-  ['records','engine','study','contract','demo','monitor','router','report','overview','pool','bench']
+  ['records','engine','study','contract','demo','monitor','router','report','overview','pool','bench','failure-data','failure']
     .map(name => readFileSync(join(__dirname,'..','demo',name+'.js'),'utf8')).join('\n')+
-    '\n({STUDY,CONTRACT,retryCheck,totals,transitions,home,riskMonitor,routerDemo,routerView,prEvidence,studyReport,heatmap,publicReport,ranked,matrixColor})',
+    '\n({STUDY,CONTRACT,retryCheck,totals,transitions,home,riskMonitor,routerDemo,routerView,prEvidence,studyReport,heatmap,publicReport,ranked,matrixColor,FAILURE,impact,stressSummary,failureLab,lab})',
   {document:{querySelector:()=>({addEventListener(){}}),addEventListener(){}},window:{addEventListener(){}}}
 );
 test('the 190-pair aggregate preserves unavailable evidence and cloud run links',()=>{
@@ -122,5 +122,43 @@ test('router replay independently verifies the observed header, calls and respon
     Object.assign(demo.routerView,{order:i,played:true});
     assert.ok(demo.routerDemo().includes(record.header));
     assert.equal(record.pct,[100,0][i]);
+  }
+});
+test('failure lab matches study gaps and uses the same primary shock across pools',()=>{
+  const {FAILURE:f,STUDY:s,lab,failureLab}=demo;
+  assert.match(failureLab(),/Simulate Miner Failure/);
+  assert.equal(lab.slot+1,36);
+  assert.equal(f.routes.rows.length,288);
+  assert.doesNotMatch(JSON.stringify(f),/hotkey|chute_id|instance_id|owners|bearer |cpk_|[a-z0-9]{40}/i);
+  s.rows.forEach(([,a,b],i)=>assert.equal(!!f.routes.rows[i],a!=null&&b!=null));
+  for(const pool of [f.replay,f.forward]){
+    pool.rows.forEach((row,i)=>{
+      if(!row)return;
+      const pair=f.routes.rows[pool.first+i];
+      f.routes.models.forEach((model,j)=>assert.deepEqual(pair[j],row[pool.models.indexOf(model)]));
+      for(const [total,one,all] of row)assert.ok(total>0&&total>=all&&all>=one&&one>=0);
+    });
+  }
+  assert.ok((f.start+f.forward.first*f.step)*1000>Date.parse(f.decision));
+  lab.phase='down';
+  assert.match(failureLab(),/No survivors/);
+  lab.phase='restored';
+  assert.doesNotMatch(failureLab(),/No survivors/);
+});
+
+test('all 28 browser calculations agree with the published Python table',()=>{
+  const lines=readFileSync(join(__dirname,'..','docs','v09-results.csv'),'utf8').trimEnd().split(/\r?\n/).slice(1);
+  assert.equal(lines.length,28);
+  for(const line of lines){
+    const [window,shock,name,n,excluded,k,primary,empty,pct,loss,rescue]=line.split(',');
+    const stable=window==='stable';
+    const pool=demo.FAILURE[stable?'replay':window];
+    const d=demo.stressSummary(pool,shock==='largest'?1:2,stable);
+    const s=d.results.find(r=>r.strategy===name);
+    assert.deepEqual([d.matched,d.excluded,s.models.length,d.primaryEmpty],[+n,+excluded,+k,+primary]);
+    assert.equal(+s.emptySlots.toFixed(4),+empty);
+    assert.equal(+s.emptyPct.toFixed(2),+pct);
+    assert.equal(+s.backupLossPct.toFixed(2),+loss);
+    assert.equal(s.rescuePct==null?'':String(+s.rescuePct.toFixed(2)),rescue?String(+rescue):'');
   }
 });

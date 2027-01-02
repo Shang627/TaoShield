@@ -34,7 +34,7 @@ function method(){
  <div class="row">${ext(pr,'PR #1')} ${ext(source.replace('/tree/','/blob/')+'/QUALITY.md','Test method')} ${ext(run,'Quality run')}</div>`);
 }
 function draw(){
- const routes={overview:home,evidence:prEvidence,report:studyReport,heatmap:heatmap,monitor:riskMonitor,router:routerDemo,analyzer:analyzer,simulator:simulator,benchmarks:benchmarks};
+ const routes={overview:home,failure:failureLab,evidence:prEvidence,report:studyReport,heatmap:heatmap,monitor:riskMonitor,router:routerDemo,analyzer:analyzer,simulator:simulator,benchmarks:benchmarks};
  const slug=location.hash.slice(1);
  const route=Object.hasOwn(routes,slug)?slug:'overview';
  document.querySelectorAll('nav a').forEach(a=>a.hash==='#'+route?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));

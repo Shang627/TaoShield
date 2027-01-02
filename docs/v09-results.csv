@@ -1,0 +1,29 @@
+window,shock,strategy,matched,excluded,choices,primary_empty,empty_slots,empty_pct,backup_loss_pct,backup_survives_given_primary_empty_pct
+routes,largest,Original,257,31,1,137,38.0,14.79,60.79,72.26
+routes,largest,Repaired,257,31,1,137,0.0,0.0,0.0,100.0
+routes,all-primary,Original,257,31,1,257,66.0,25.68,69.62,74.32
+routes,all-primary,Repaired,257,31,1,257,0.0,0.0,0.0,100.0
+replay,largest,Uniform random,139,41,9,58,8.2222,5.92,42.33,85.82
+replay,largest,Lowest price,139,41,1,58,0.0,0.0,68.53,100.0
+replay,largest,Lowest P95,139,41,1,58,19.0,13.67,50.72,67.24
+replay,largest,Fallback Advisor,139,41,1,58,0.0,0.0,0.0,100.0
+replay,all-primary,Uniform random,139,41,9,139,23.4444,16.87,53.37,83.13
+replay,all-primary,Lowest price,139,41,1,139,37.0,26.62,87.09,73.38
+replay,all-primary,Lowest P95,139,41,1,139,41.0,29.5,62.23,70.5
+replay,all-primary,Fallback Advisor,139,41,1,139,0.0,0.0,0.0,100.0
+stable,largest,Uniform random,61,119,9,7,0.0,0.0,30.27,100.0
+stable,largest,Lowest price,61,119,1,7,0.0,0.0,50.15,100.0
+stable,largest,Lowest P95,61,119,1,7,0.0,0.0,30.6,100.0
+stable,largest,Fallback Advisor,61,119,1,7,0.0,0.0,0.0,100.0
+stable,all-primary,Uniform random,61,119,9,61,5.4444,8.93,50.7,91.07
+stable,all-primary,Lowest price,61,119,1,61,21.0,34.43,84.38,65.57
+stable,all-primary,Lowest P95,61,119,1,61,1.0,1.64,45.36,98.36
+stable,all-primary,Fallback Advisor,61,119,1,61,0.0,0.0,0.0,100.0
+forward,largest,Uniform random,11,1,9,0,0.0,0.0,13.75,
+forward,largest,Lowest price,11,1,1,0,0.0,0.0,9.38,
+forward,largest,Lowest P95,11,1,1,0,0.0,0.0,40.91,
+forward,largest,Fallback Advisor,11,1,1,0,0.0,0.0,0.0,
+forward,all-primary,Uniform random,11,1,9,11,0.6667,6.06,19.73,93.94
+forward,all-primary,Lowest price,11,1,1,11,0.0,0.0,21.47,100.0
+forward,all-primary,Lowest P95,11,1,1,11,0.0,0.0,40.91,100.0
+forward,all-primary,Fallback Advisor,11,1,1,11,0.0,0.0,0.0,100.0

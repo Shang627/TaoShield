@@ -8,4 +8,4 @@ The license does not grant rights to third-party dependencies or services, model
 
 - The PR #1 snapshots contain public Chutes deployment observations including public miner identifiers. The interactive demo uses numbered miner labels.
 - The benchmark uses synthetic tickets. Model outputs are preserved for inspection.
-- The walkthrough combines recorded product and GitHub views with animated annotations, synthetic English narration and an original synthesized score. The recording predates the addition of the video link on the homepage.
+- The walkthrough combines recorded product and GitHub views with animated annotations, synthetic English narration and an original synthesized score. The v0.9 Failure Lab scenes simulate miner removal using recorded instance counts.

@@ -4,14 +4,14 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#090f14">
-<meta name="description" content="Watch TaoShield compare 96 Chutes checks and verify two Subnet Router retries in a 90-second English demo.">
-<meta property="og:title" content="TaoShield v0.6 · 90-second walkthrough">
-<meta property="og:image" content="https://shang627.github.io/TaoShield/cover.png?v=06">
+<meta name="description" content="Watch TaoShield simulate a miner failure and compare four fallback strategies on recorded Chutes data in a 90-second English demo.">
+<meta property="og:title" content="TaoShield v0.9 · 90-second walkthrough">
+<meta property="og:image" content="https://shang627.github.io/TaoShield/cover.png?v=09">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline'; object-src 'none'; base-uri 'none'; form-action 'none'">
-<title>TaoShield v0.6 · 90-second walkthrough</title>
+<title>TaoShield v0.9 · 90-second walkthrough</title>
 <link rel="icon" href="./mark.svg">
 <link rel="stylesheet" href="./demo.css">
-<script defer src="./watch.js?v=06"></script>
+<script defer src="./watch.js?v=09"></script>
 <style>
 .wrap{max-width:1040px}
 header .top{height:72px;min-height:0;padding:0}
@@ -32,37 +32,36 @@ summary{cursor:pointer;font-weight:600}
 </head>
 <body>
 <header><div class="wrap top">
-<a class="brand" href="./"><img alt="" src="./mark.svg" width="31" height="34">TaoShield <span>v0.6</span></a>
+<a class="brand" href="./index.html"><img alt="" src="./mark.svg" width="31" height="34">TaoShield <span>v0.9</span></a>
 <a class="btn small" href="https://github.com/Shang627/TaoShield">GitHub ↗</a>
 </div></header>
 <main class="wrap">
 <div class="intro"><div class="eyebrow"><i></i> Bittensor SN64 &nbsp; / &nbsp; 90 seconds</div>
-<h1>Does your fallback share the same miner?</h1></div>
-<video controls playsinline preload="metadata" poster="./cover.png?v=06" aria-label="TaoShield product walkthrough with English narration and open captions">
-<source src="./walkthrough.mp4?v=06" type="video/mp4">
-<a href="./walkthrough.mp4?v=06">Download the video</a>
+<h1>What survives a miner failure?</h1></div>
+<video controls playsinline preload="metadata" poster="./cover.png?v=09" aria-label="TaoShield product walkthrough with English narration and open captions">
+<source src="./walkthrough.mp4?v=09" type="video/mp4">
+<a href="./walkthrough.mp4?v=09">Download the video</a>
 </video>
 <div class="chapters" role="group" aria-label="Jump to chapter">
-<button class="chip" data-start="0"><span>00:00</span> Shared miner</button>
-<button class="chip" data-start="20"><span>00:20</span> Risk monitor</button>
-<button class="chip" data-start="50"><span>00:50</span> Subnet Router</button>
-<button class="chip" data-start="65"><span>01:05</span> Retry headers</button>
+<button class="chip" data-start="0"><span>00:00</span> PR block &amp; fix</button>
+<button class="chip" data-start="16.81"><span>00:17</span> Failure Lab</button>
+<button class="chip" data-start="40.28"><span>00:40</span> 72-hour replay</button>
+<button class="chip" data-start="55.77"><span>00:56</span> Four strategies</button>
 </div>
-<p class="studyNote">The video uses the first 24 hours of a 72-hour study. The dashboard may show newer data. The router replay uses the upstream code with a simulated provider and a separate trial snapshot.</p>
+<p class="studyNote">The Failure Lab removes visible instances from recorded snapshots. In 257 matched slots, simulated removal of the largest Inkling miner left both models empty 38 times with Qwen and zero times with GLM. Surviving instances do not guarantee service.</p>
 <div class="actions">
-<a href="./#monitor" class="btn primary">Explore risk monitor →</a>
-<a class="link" href="./#router">Replay Subnet Router →</a>
-<a class="link" href="https://github.com/Shang627/TaoShield/pull/1">Inspect PR #1 ↗</a>
-<a class="link" download href="./walkthrough.mp4?v=06">MP4 ↓</a>
-<a class="link" download href="./english.srt?v=06">English SRT ↓</a>
+<a href="./index.html#failure" class="btn primary">Open Failure Lab →</a>
+<a class="link" href="./index.html#report">72-hour report →</a>
+<a class="link" href="./advisor.html#strategies">Selection rules →</a>
+<a class="link" download href="./walkthrough.mp4?v=09">MP4 ↓</a>
+<a class="link" download href="./english.srt?v=09">English SRT ↓</a>
 </div>
 <details class="panel"><summary>English transcript</summary>
-<p>Your app has a backup model. What if both models depend on the same miner? TaoShield checks for that risk on Chutes, Bittensor’s subnet 64. One miner covered all 5 Inkling instances and 9 of 10 for Qwen. Switching to GLM cleared the check. But would that fix hold up?</p>
-<p>TaoShield checks both pairs every 15 minutes using public miner data. Here are all 96 checks from day one of our study. See these stripes? We excluded 7 checks because the evidence was incomplete. That leaves 89 matched observations.</p>
-<p>Inkling and Qwen shared a miner in 81 of them. With GLM, we saw no overlap in any of the 89. We’re measuring miner identities. Hardware ownership remains unknown.</p>
-<p>Now, which backup will your app actually use? We tested Subnet Router locally with a simulated provider. Watch what happens when Inkling returns a model error. The router retries the first different model in the catalog.</p>
-<p>The response header confirms Qwen. In this test, both models rely on one miner. Move GLM to the front and replay the error. The header now confirms GLM. Visible overlap drops to zero.</p>
-<p>TaoShield flags the risk. You control the routing change. Try both tests in your browser. No sign-up or API key required.</p>
+<p>Two models. One miner. What happens if it goes offline? TaoShield checks your backup on Chutes, Bittensor&#x27;s subnet 64. Here, a shared miner triggered a real GitHub check. Changing the backup to GLM cleared the block.</p>
+<p>Now open the Failure Lab. This recorded snapshot shows two Inkling instances and nine for Qwen. Simulate removing the miner hosting the most Inkling instances. Both models lose every visible instance. With the same miner gone, the GLM backup survives.</p>
+<p>Restore the snapshot. Try a different time. We replayed 72 hours of data. 31 checks lacked complete evidence. Across 257 matched checks, the original pair lost everything 38 times. With GLM, that count was zero.</p>
+<p>How would you choose a backup? We tested nine candidates with 270 real requests. Then we compared four strategies on the same historical snapshots. The cheapest choice avoided total loss, just like the Advisor. But it lost nearly 69% of its backup instances on average. The Advisor lost none.</p>
+<p>In 11 later checks, all four tied on total loss. Simulations cannot predict uptime. Try TaoShield in your browser. No key required.</p>
 </details>
 </main>
 </body>

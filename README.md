@@ -2,6 +2,16 @@
 
 **Catch shared miner dependencies before merge and watch the pool after release.**
 
+### v0.9 · Failure Lab
+
+[Open Failure Lab](https://shang627.github.io/TaoShield/#failure) · [Watch the 90-second walkthrough](https://shang627.github.io/TaoShield/watch.html) · [Download the offline demo](https://github.com/Shang627/TaoShield/releases/download/v0.9.0/TaoShield-v0.9.0-English-Demo.zip)
+
+Select **Simulate Miner Failure** in the opening snapshot. Restore the snapshot and compare four backup rules across identical removals.
+
+Removing the largest Inkling miner from each matched snapshot left both Inkling and Qwen empty in 38 of 257 slots. Pairing Inkling with GLM left zero such slots. These are simulated instance counts. All four strategies tied on full losses in the small follow-up under the same scenario.
+
+[Methods and limitations](docs/v09.md) · [28 results](docs/v09-results.csv) · Recompute offline with `python scripts/build_failure.py --from-demo`.
+
 ### v0.8 · Fallback Advisor
 
 [Try the English Advisor](https://shang627.github.io/TaoShield/advisor.html) · [Compare four strategies](https://shang627.github.io/TaoShield/advisor.html#strategies) · [Run the demo offline](demo/advisor.html)
@@ -57,7 +67,7 @@ python -m taoshield monitor --config chutes.json --out output/watch --interval 9
 
 Open `output/watch/index.html` locally. The monitor tracks changes, missing observations and recovery, with replayable evidence and a rolling event log. Ctrl+C stops it. [Monitor guide and Subnet Router adapter](docs/monitor.md) · [Offline integration example](examples/subnet-router/).
 
-The [risk monitor](https://shang627.github.io/TaoShield/#monitor) compares matched 15-minute observations. [Subnet Router replay](https://shang627.github.io/TaoShield/#router) lets you switch catalog order and verify the recorded retry header. The v0.6 video covers the first 96 checks and two offline router retries.
+The [risk monitor](https://shang627.github.io/TaoShield/#monitor) compares matched 15-minute observations. [Subnet Router replay](https://shang627.github.io/TaoShield/#router) lets you switch catalog order and verify the recorded retry header. The v0.9 video demonstrates the offline stress test.
 
 [Try the interactive demo](https://shang627.github.io/TaoShield/) · [Watch the 90-second walkthrough](https://shang627.github.io/TaoShield/watch.html) · [Inspect PR #1](https://github.com/Shang627/TaoShield/pull/1) · [中文指南](README.zh-CN.md)
 
@@ -166,7 +176,7 @@ node --test tests/demo.test.cjs
 
 - [Architecture and data flow](docs/architecture.md) · [English quickstart script](scripts/quickstart.py) · [Demo calculations](demo/engine.js)
 - [Native pool reference in Chinese](NATIVE.md) · [Quality methodology in Chinese](QUALITY.md) · [Campaign and site build](docs/reproduction.md)
-- [Release v0.6.0](https://github.com/Shang627/TaoShield/releases/tag/v0.6.0) · [Video download](https://shang627.github.io/TaoShield/walkthrough.mp4) · [English captions](demo/english.srt)
+- [Release v0.9.0](https://github.com/Shang627/TaoShield/releases/tag/v0.9.0) · [Video download](https://shang627.github.io/TaoShield/walkthrough.mp4) · [English captions](demo/english.srt)
 
 Built for the 2026 Bittensor Global Hackathon, Track 2, Developer Tools & Infrastructure.
 
